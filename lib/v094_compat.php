@@ -92,7 +92,7 @@ if (!function_exists('hrm_theme')) {
 }
 if (!function_exists('hrm_theme_css')) {
     function hrm_theme_css():string {
-        $css='<link rel="stylesheet" href="'.e(url('assets/theme-v094.css')).'"><link rel="stylesheet" href="'.e(url('assets/theme-classic.css?v=1192')).'">'; if(hrm_effective_theme()==='anmirai')$css.='<link rel="stylesheet" href="'.e(url('assets/admin-theme-anmirai.css?v=2')).'">'; return $css;
+        $css='<link rel="stylesheet" href="'.e(url('assets/theme-v094.css')).'"><link rel="stylesheet" href="'.e(url('assets/theme-classic.css?v=1192')).'">'; if(hrm_effective_theme()==='anmirai')$css.='<link rel="stylesheet" href="'.e(url('assets/admin-theme-anmirai.css?v=3')).'">'; return $css;
     }
 }
 /** Use on public modules whose existing core.php site_head cannot be rewritten by the built-in updater. */
