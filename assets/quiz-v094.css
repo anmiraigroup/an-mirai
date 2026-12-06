@@ -1,0 +1,13 @@
+/* v0.9.4: exam cards in a compact horizontal grid and smaller accessible answer buttons. */
+.esco-exam-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px;margin:14px 0 22px}
+.esco-exam-tiles .esco-exam-tile{margin:0;min-width:0;padding:17px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.esco-exam-tile h2{font-size:16px;line-height:1.45;margin:0 0 5px;overflow-wrap:anywhere}
+.esco-exam-tile p{font-size:12px;margin:0 0 7px;line-height:1.45}
+.esco-exam-tile .btn{padding:7px 11px;font-size:12px;margin-top:auto}
+.quiz-choice-row.quiz-choice-compact{display:grid;grid-template-columns:repeat(2,minmax(0,132px));width:min(100%,274px);gap:10px;margin:9px 0 0}
+.quiz-choice-row.quiz-choice-compact .quiz-choice{margin:0;min-width:0}
+.quiz-choice-row.quiz-choice-compact .quiz-choice span{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 8px;min-height:36px;font-size:12px;white-space:nowrap;border-radius:8px}
+.quiz-choice-row.quiz-choice-compact .quiz-choice span svg{height:16px;width:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.quiz-choice-row.quiz-choice-compact .quiz-choice:first-child input:checked+span{background:#e7f7ef;border-color:#17865a;color:#176747;box-shadow:inset 0 0 0 1px #17865a}
+.quiz-choice-row.quiz-choice-compact .quiz-choice:last-child input:checked+span{background:#fff0f1;border-color:#c54450;color:#a82d3a;box-shadow:inset 0 0 0 1px #c54450}
+@media(max-width:420px){.esco-exam-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.esco-exam-tile h2{font-size:14px}.esco-exam-tiles .esco-exam-tile{padding:12px}.quiz-choice-row.quiz-choice-compact{grid-template-columns:repeat(2,minmax(0,1fr));max-width:274px;width:100%}}

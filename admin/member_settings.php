@@ -1,0 +1,31 @@
+<?php
+require __DIR__.'/_init.php';must_superadmin();require_once __DIR__.'/../lib/member_accounts.php';require_once __DIR__.'/../lib/login_2fa.php';require_once __DIR__.'/../lib/account_mail.php';
+$error='';$ja=lang()==='ja';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_csrf();
+ try{
+  $enabled=isset($_POST['password_reset_enabled']);$registrationEnabled=isset($_POST['member_registration_enabled']);$twoFactorEnabled=isset($_POST['email_2fa_enabled']);$twoFactorWasEnabled=site_setting('member_email_2fa_enabled','0')==='1';$raw=(string)($_POST['default_password']??'');
+  if($twoFactorEnabled&&!esco_gmail_smtp_configured())throw new RuntimeException($ja?'二段階認証を有効にする前に、一般設定でGmail SMTPを設定してください。':'Hãy cấu hình Gmail SMTP trong Thiết lập hệ thống trước khi bật xác thực 2 bước.');
+  login_2fa_ensure_schema();
+  $stored=site_setting('member_default_password_encrypted','');$encrypted=$stored;
+  if($raw!==''){
+   if(char_len($raw)<8||strlen($raw)>72)throw new RuntimeException($ja?'既定パスワードは8文字以上、72バイト以下にしてください。':'Mật khẩu mặc định cần ít nhất 8 ký tự và tối đa 72 byte.');
+   $encrypted=member_default_password_encrypted($raw);
+  }
+  if($encrypted==='')$encrypted=member_default_password_encrypted('esco2026');
+  hrm_ensure_settings();$s=$pdo->prepare('INSERT INTO mg_app_settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
+  $pdo->beginTransaction();$s->execute(['member_registration_enabled',$registrationEnabled?'1':'0']);$s->execute(['member_password_reset_enabled',$enabled?'1':'0']);$s->execute(['member_email_2fa_enabled',$twoFactorEnabled?'1':'0']);$s->execute(['member_default_password_encrypted',$encrypted]);if($twoFactorWasEnabled&&!$twoFactorEnabled){$pdo->exec('DELETE FROM mg_login_2fa_challenges');$pdo->exec('DELETE FROM mg_login_2fa_trusted_devices');}$pdo->commit();go_module('admin','member_settings',['ok'=>1]);
+ }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();error_log('Member settings save failed: '.$e->getMessage());$error=$e instanceof PDOException?t('save_failed'):$e->getMessage();}
+}
+$current=member_default_password();
+require __DIR__.'/_layout.php';admin_begin('user_module','member_settings');
+?>
+<link rel="stylesheet" href="<?=e(url('assets/member-admin.css?v=0981'))?>">
+<div class="admin-content member-admin"><section class="admin-card member-settings-card"><div class="member-page-heading"><div><span class="member-eyebrow"><?=e($ja?'会員管理':'QUẢN LÝ THÀNH VIÊN')?></span><h1><?=e($ja?'会員設定':'Cài đặt thành viên')?></h1><p class="muted"><?=e($ja?'会員のパスワード再設定と初期パスワードを設定します。':'Cấu hình việc thành viên tự lấy lại mật khẩu và mật khẩu mặc định do Admin cấp.')?></p></div><a class="button-plain" href="<?=e(module_url('admin','users'))?>">← <?=e($ja?'会員一覧':'Danh sách thành viên')?></a></div>
+<?php if($error):?><p class="msg-err" role="alert"><?=e($error)?></p><?php endif;?><?php result_message('saved');?>
+<form method="post" class="member-settings-form"><?=csrf_field()?>
+<section class="member-setting-block"><div class="member-setting-icon" aria-hidden="true">♙</div><div class="member-setting-content"><h2><?=e($ja?'新規会員登録':'Đăng ký thành viên mới')?></h2><p class="muted"><?=e($ja?'公開サイトで会員の新規登録を受け付けるか設定します。停止中も既存アカウントの有効化リンクは利用できます。':'Cho phép hoặc tạm dừng thành viên tự đăng ký ở trang chủ. Khi tắt, link kích hoạt của các tài khoản đã đăng ký vẫn dùng được.')?></p><label class="member-toggle"><input type="checkbox" name="member_registration_enabled" value="1" <?=site_setting('member_registration_enabled','1')==='1'?'checked':''?>><span><?=e($ja?'新規会員登録を許可':'Cho phép đăng ký thành viên mới')?></span></label></div></section>
+<section class="member-setting-block"><div class="member-setting-icon" aria-hidden="true">🔐</div><div class="member-setting-content"><h2><?=e($ja?'メールによる二段階認証':'Xác thực đăng nhập 2 bước qua email')?></h2><p class="muted"><?=e($ja?'初回または新しい端末からのログイン時に、登録メールへ6桁の確認コードを送信します。確認済み端末は30日間信頼されます。':'Khi đăng nhập lần đầu hoặc từ thiết bị mới, hệ thống gửi mã 6 số tới email đăng ký. Thiết bị xác thực được ghi nhớ trong 30 ngày.')?></p><label class="member-toggle"><input type="checkbox" name="email_2fa_enabled" value="1" <?=site_setting('member_email_2fa_enabled','0')==='1'?'checked':''?>><span><?=e($ja?'メールの二段階認証を有効にする':'Bật xác thực 2 bước qua email')?></span></label><p class="member-help"><?=e($ja?'利用する前に「システム設定 → 有効化メール」でGmail SMTPを設定してください。':'Cần cấu hình Gmail SMTP tại Thiết lập hệ thống → Email kích hoạt thành viên trước khi bật. Áp dụng cho thành viên và tài khoản quản trị.')?></p></div></section>
+<section class="member-setting-block"><div class="member-setting-icon" aria-hidden="true">✉</div><div class="member-setting-content"><h2><?=e($ja?'メールでパスワードを再設定':'Tự lấy lại mật khẩu qua email')?></h2><p class="muted"><?=e($ja?'有効にすると、会員は登録メール宛ての有効時間30分のリンクから新しいパスワードを設定できます。':'Khi bật, thành viên dùng email đã đăng ký để nhận liên kết reset có hiệu lực 30 phút.')?></p><label class="member-toggle"><input type="checkbox" name="password_reset_enabled" value="1" <?=site_setting('member_password_reset_enabled','0')==='1'?'checked':''?>><span><?=e($ja?'会員のパスワード再設定を許可':'Bật chức năng reset mật khẩu cho thành viên')?></span></label><p class="member-help"><?=e($ja?'メール送信には「システム設定 → メール有効化」でGmail SMTPを設定してください。':'Hãy cấu hình Gmail SMTP tại Thiết lập hệ thống → Email kích hoạt thành viên để gửi thư.')?></p></div></section>
+<section class="member-setting-block"><div class="member-setting-icon" aria-hidden="true">⌑</div><div class="member-setting-content"><h2><?=e($ja?'初期パスワード':'Mật khẩu mặc định')?></h2><p class="muted"><?=e($ja?'管理者が初期パスワードを設定した会員は、ログイン後に新しいパスワードへ変更するまで他の画面を利用できません。':'Khi Admin đặt mật khẩu này cho tài khoản, thành viên buộc phải đổi mật khẩu sau khi đăng nhập mới dùng tiếp được.')?></p><label><?=e($ja?'初期パスワード':'Mật khẩu mặc định')?><input type="password" name="default_password" value="<?=e($current)?>" autocomplete="new-password" minlength="8" maxlength="72" required></label><p class="member-help"><?=e($ja?'初期値は esco2026 です。変更後は暗号化して保存します。':'Mặc định ban đầu là esco2026. Mật khẩu được mã hóa khi lưu; có thể sửa tại đây.')?></p><button type="submit" class="button-main"><?=e($ja?'設定を保存':'Lưu cấu hình')?></button></div></section>
+</form></section></div><?php admin_end(); ?>

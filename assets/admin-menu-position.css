@@ -1,0 +1,124 @@
+/* Optional Admin navigation layout and compact appearance settings. */
+body.esco-tabler.admin-menu-top .app-shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+body.admin-menu-top .main-wrap{width:100%;min-width:0}
+body.admin-menu-top .topbar{position:relative;z-index:40}
+.esco-admin-topnav{position:relative;z-index:30;background:var(--card-bg,#fff);border-bottom:1px solid var(--border-color,#dce1e7);box-shadow:0 2px 8px #14233d0a}
+.esco-admin-topnav>.nav{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;padding:7px 22px;overflow:visible;white-space:nowrap}
+.esco-admin-topnav .nav-link{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;font-size:12px;white-space:nowrap}
+.esco-admin-topnav .nav-menu-group{position:relative;flex:0 0 auto}
+.esco-admin-topnav .nav-menu-group>summary{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;color:var(--text,#24344d);font-weight:650;cursor:pointer;list-style:none;white-space:nowrap}
+.esco-admin-topnav .nav-menu-group>summary::-webkit-details-marker{display:none}
+.esco-admin-topnav .nav-menu-group>summary::after{content:'⌄';font-size:12px;opacity:.65}
+.esco-admin-topnav .nav-menu-group[open]>summary{background:#ecf3ff;color:#2364d4}
+.esco-admin-topnav .nav-menu-group>.nav-submenu{position:absolute;left:0;top:calc(100% + 2px);min-width:220px;max-height:min(70vh,520px);overflow:auto;display:grid;gap:3px;padding:7px;background:var(--card-bg,#fff);border:1px solid var(--border-color,#dce1e7);border-radius:9px;box-shadow:0 12px 30px #14233d2b;z-index:50}
+.esco-admin-topnav .nav-submenu>.nav-sub-link{display:block;padding:9px 11px;border-radius:6px;font-size:12px;white-space:normal}
+.esco-admin-topnav .nav-submenu>.nav-sub-link:hover,.esco-admin-topnav .nav-submenu>.nav-sub-link.active{background:#ecf3ff;color:#2364d4}
+.esco-admin-topnav .admin-nav-more{position:relative;display:none;flex:0 0 auto}
+.esco-admin-topnav .admin-nav-more>summary{display:grid;place-items:center;width:40px;height:38px;border:1px solid var(--border-color,#dce1e7);border-radius:8px;background:var(--card-bg,#fff);font-size:19px;cursor:pointer;list-style:none}
+.esco-admin-topnav .admin-nav-more>summary::-webkit-details-marker{display:none}
+.esco-admin-topnav .admin-nav-more>.nav-submenu{position:absolute;right:0;top:calc(100% + 5px);width:min(300px,85vw);max-height:min(70vh,520px);overflow:auto;padding:7px;background:var(--card-bg,#fff);border:1px solid var(--border-color,#dce1e7);border-radius:9px;box-shadow:0 12px 30px #14233d2b;z-index:55}
+.esco-admin-topnav .admin-nav-more>.nav-submenu>.nav-link{display:flex;width:100%;white-space:normal}
+.esco-admin-topnav .admin-nav-more>.nav-submenu>.nav-menu-group{display:block}
+.esco-admin-topnav .admin-nav-more>.nav-submenu>.nav-menu-group>summary{white-space:normal}
+.esco-admin-topnav .admin-nav-more>.nav-submenu>.nav-menu-group>.nav-submenu{position:static;max-height:none;min-width:0;box-shadow:none;border:0;border-left:2px solid #dbeafe;border-radius:0;margin:0 0 4px 12px;padding:3px 5px}
+body.admin-menu-top .esco-sidebar-pin{display:none}
+.admin-appearance{position:relative;display:flex;align-items:center}
+.admin-appearance-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border-color,#dce1e7);border-radius:9px;background:var(--card-bg,#fff);color:var(--text,#24344d);padding:0}
+.admin-appearance-toggle:hover,.admin-appearance-toggle[aria-expanded="true"]{background:#edf4ff;color:#2364d4}
+.admin-appearance-panel{position:absolute;right:0;top:calc(100% + 11px);z-index:100;width:min(310px,calc(100vw - 24px));padding:13px;background:var(--card-bg,#fff);color:var(--text,#24344d);border:1px solid var(--border-color,#dce1e7);border-radius:12px;box-shadow:0 16px 42px #14233d30}
+.admin-appearance-panel[hidden]{display:none}
+.admin-appearance-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.admin-appearance-head button{border:0;background:none;color:inherit;font-size:22px;line-height:1}
+.admin-appearance-menu{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:7px;padding:11px 0;border-top:1px solid var(--border-color,#dce1e7);border-bottom:1px solid var(--border-color,#dce1e7)}
+.admin-appearance-menu>span{font-weight:700}
+.admin-appearance-menu label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.admin-appearance-style{display:grid;gap:6px;padding-top:12px}
+.admin-appearance-style label{font-weight:700}
+.admin-appearance-style select{width:100%;min-height:38px;padding:7px 9px;border:1px solid var(--border-color,#cbd5e1);border-radius:7px;background:var(--card-bg,#fff);color:var(--text,#24344d)}
+@media(max-width:760px){
+  .esco-admin-topnav>.nav{display:none;white-space:normal;padding:10px 14px;max-height:70vh;overflow-y:auto;align-items:stretch;flex-direction:column;gap:2px}
+  .esco-admin-topnav>.nav.show{display:flex}
+  .esco-admin-topnav .nav-menu-group>summary,.esco-admin-topnav .nav-link{width:100%;justify-content:flex-start}
+  .esco-admin-topnav .nav-menu-group>.nav-submenu{position:static;max-height:none;min-width:0;box-shadow:none;border:0;border-left:2px solid #dbeafe;border-radius:0;margin:0 0 4px 12px;padding:3px 5px}
+  .esco-admin-topnav .admin-nav-more{display:none!important}
+  .admin-appearance-panel{right:-45px;top:calc(100% + 8px)}
+}
+
+.esco-admin-topnav details:not([open])>.nav-submenu{display:none!important}
+
+/* Opaque themed surfaces keep navigation readable above page content. */
+body.esco-tabler .esco-admin-topnav{background:var(--esco-t-card,#fff);background-image:linear-gradient(180deg,#ffffff14,#00000004);border-bottom:1px solid var(--esco-t-line,#dce1e7);box-shadow:0 4px 14px #14233d18}
+body.esco-tabler .esco-admin-topnav .nav-link,body.esco-tabler .esco-admin-topnav summary{color:var(--esco-t-ink,#24344d)}
+body.esco-tabler .esco-admin-topnav .nav-menu-group>.nav-submenu,body.esco-tabler .esco-admin-topnav .admin-nav-more>.nav-submenu,body.esco-tabler .admin-appearance-panel{background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#24344d);border:1px solid var(--esco-t-line,#dce1e7);border-radius:12px;box-shadow:0 16px 38px #14233d30,0 3px 8px #14233d1a}
+body.esco-tabler .esco-admin-topnav .nav-link:hover,body.esco-tabler .esco-admin-topnav .nav-link.active,body.esco-tabler .esco-admin-topnav .nav-menu-group[open]>summary{background:var(--esco-t-soft,#ecf3ff);color:var(--esco-t-blue,#2364d4)}
+body.esco-tabler .admin-appearance-toggle,body.esco-tabler .admin-appearance-style select{background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#24344d);border-color:var(--esco-t-line,#dce1e7)}
+body.esco-tabler .esco-admin-topnav .admin-nav-more>.nav-submenu>.nav-menu-group>.nav-submenu{box-shadow:none;border-radius:0;border-width:0 0 0 2px;background:var(--esco-t-soft,#f0f4fa)}
+html[data-theme=dark] body.esco-tabler .esco-admin-topnav,html[data-theme=dark] body.esco-tabler .esco-admin-topnav .nav-menu-group>.nav-submenu,html[data-theme=dark] body.esco-tabler .esco-admin-topnav .admin-nav-more>.nav-submenu{box-shadow:0 12px 32px #0007}
+@media(max-width:760px){body.esco-tabler .esco-admin-topnav .nav-menu-group>.nav-submenu{box-shadow:none;border-radius:7px;background:var(--esco-t-soft,#f0f4fa)}}
+body.esco-tabler .admin-appearance-toggle{background:transparent!important;color:var(--esco-t-muted);border:1px solid var(--esco-t-line);border-radius:6px;box-shadow:none}body.esco-tabler .admin-appearance-toggle:hover,body.esco-tabler .admin-appearance-toggle[aria-expanded="true"]{background:var(--esco-t-soft)!important;color:var(--esco-t-blue)}
+
+/* v0.9.90: responsive appearance controls and mobile layout. */
+.admin-appearance-display{display:grid;gap:7px;padding:11px 0;border-bottom:1px solid var(--border-color,#dce1e7)}
+.admin-appearance-display>strong{font-weight:700}
+.admin-display-options{display:grid;grid-template-columns:1fr;gap:5px}
+.admin-display-options label{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:7px;cursor:pointer}
+.admin-display-options label:has(input:checked){background:var(--esco-t-soft,#edf4ff);color:var(--esco-t-blue,#2364d4);font-weight:650}
+@media(max-width:760px){
+ .admin-appearance-panel{right:0!important;top:calc(100% + 7px);width:min(310px,calc(100vw - 16px));max-height:calc(100dvh - 82px);overflow-y:auto}
+ .esco-topbar-actions{min-width:0;gap:6px}
+ .esco-topbar-actions>.admin-label{display:none!important}
+ .esco-topbar-actions>a:last-child{font-size:12px;white-space:nowrap}
+}
+body.admin-display-mobile{--esco-popup-max-width:min(460px,calc(100vw - 24px));overflow-x:hidden}
+body.admin-display-mobile .app-shell{display:block!important;width:100%!important;min-width:0!important;margin:0 auto!important}
+body.admin-display-mobile .main-wrap{width:min(100%,480px)!important;min-width:0!important;margin:0 auto!important}
+body.admin-display-mobile .sidebar{position:fixed!important;left:0;top:0;bottom:0;width:min(290px,85vw)!important;transform:translateX(-105%);z-index:1000;overflow:auto}
+body.admin-display-mobile .sidebar.show{transform:translateX(0)}
+body.admin-display-mobile .mobile-menu{display:block!important}
+body.admin-display-mobile .topbar{height:auto!important;min-height:56px;padding:8px 10px!important;gap:6px}
+body.admin-display-mobile .top-left{display:flex;flex:1 1 auto;min-width:0;gap:7px}
+body.admin-display-mobile .top-left>strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.admin-display-mobile .top-right{display:flex;flex:0 0 auto;min-width:0;gap:5px}
+body.admin-display-mobile .admin-label{display:none!important}
+body.admin-display-mobile .content{padding:14px 10px!important;min-width:0!important;width:100%!important}
+body.admin-display-mobile .admin-content{max-width:100%!important;width:100%!important;min-width:0!important}
+body.admin-display-mobile .admin-card{min-width:0!important;max-width:100%!important;padding:13px!important;margin-bottom:12px!important}
+body.admin-display-mobile .admin-form,body.admin-display-mobile .unified-form,body.admin-display-mobile .quiz-fields-two,body.admin-display-mobile .form-grid,body.admin-display-mobile .stats-grid,body.admin-display-mobile .stat-grid,body.admin-display-mobile .section-grid,body.admin-display-mobile .company-grid{grid-template-columns:minmax(0,1fr)!important}
+body.admin-display-mobile .admin-form .wide,body.admin-display-mobile .unified-form .full,body.admin-display-mobile .employee-detail-form .employee-note-field{grid-column:1!important}
+body.admin-display-mobile .admin-actions,body.admin-display-mobile .unified-top,body.admin-display-mobile .employee-page-heading{align-items:stretch!important;flex-direction:column!important}
+body.admin-display-mobile .admin-actions .button-group,body.admin-display-mobile .admin-actions .filters{width:100%;max-width:100%}
+body.admin-display-mobile .admin-actions .button-group>*{max-width:100%}
+body.admin-display-mobile .filters{align-items:stretch;flex-direction:column}
+body.admin-display-mobile .filters input,body.admin-display-mobile .filters select,body.admin-display-mobile .admin-form input,body.admin-display-mobile .admin-form select,body.admin-display-mobile .admin-form textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body.admin-display-mobile .table-scroll,body.admin-display-mobile .unified-table-wrap,body.admin-display-mobile .table-responsive{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+body.admin-display-mobile img,body.admin-display-mobile canvas,body.admin-display-mobile video{max-width:100%;height:auto}
+body.admin-display-mobile .admin-appearance-panel{position:fixed;top:58px;right:8px;width:min(310px,calc(100vw - 16px));max-height:calc(100dvh - 70px);overflow-y:auto}
+body.admin-display-mobile.admin-menu-top .esco-admin-topnav{width:100%;max-width:480px;margin:0 auto}
+body.admin-display-mobile.admin-menu-top .esco-admin-topnav>.nav{display:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;white-space:normal;max-height:70dvh;overflow-y:auto;padding:10px 12px}
+body.admin-display-mobile.admin-menu-top .esco-admin-topnav>.nav.show{display:flex}
+body.admin-display-mobile.admin-menu-top .esco-admin-topnav .nav-menu-group{position:static}
+body.admin-display-mobile.admin-menu-top .esco-admin-topnav .nav-menu-group>.nav-submenu{position:static;max-height:none;min-width:0;box-shadow:none;border:0;border-left:2px solid #dbeafe;border-radius:0;margin:0 0 4px 12px;padding:3px 5px}
+@media(max-width:760px){body.admin-display-desktop .admin-appearance-panel{right:8px!important}}
+
+/* v0.9.91: device status and quick display switch in the Admin footer. */
+body.esco-tabler .admin-device-footer{display:flex;justify-content:center;padding:12px 16px 16px;color:var(--esco-t-muted,#6b7788);font-size:12px}
+.admin-device-switch{position:relative;z-index:45}
+.admin-device-switch>summary{list-style:none;cursor:pointer;text-align:center;padding:7px 12px;border:1px solid var(--esco-t-line,#dce1e7);border-radius:8px;background:var(--esco-t-card,#fff);color:var(--esco-t-muted,#6b7788);transition:background .15s,border-color .15s}
+.admin-device-switch>summary::-webkit-details-marker{display:none}
+.admin-device-switch>summary:hover,.admin-device-switch[open]>summary{background:var(--esco-t-soft,#f2f6fc);border-color:var(--esco-t-blue,#75a5df);color:var(--esco-t-ink,#24344d)}
+.admin-device-switch-options{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:min(250px,calc(100vw - 24px));padding:10px;background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#24344d);border:1px solid var(--esco-t-line,#dce1e7);border-radius:10px;box-shadow:0 12px 32px #14233d2b}
+.admin-device-switch-options>strong{display:block;padding:4px 7px 8px}
+.admin-device-switch-options form{margin:0}
+.admin-device-switch-options button{width:100%;text-align:left;border:0;border-radius:7px;padding:8px;background:transparent;color:inherit;cursor:pointer}
+.admin-device-switch-options button:hover,.admin-device-switch-options button[aria-current=true]{background:var(--esco-t-soft,#edf4ff);color:var(--esco-t-blue,#2364d4)}
+body.admin-display-mobile .admin-device-footer{padding:10px 8px 12px;font-size:11px}
+
+html[data-theme=classic] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary{color:#c3c4c7}
+html[data-theme=classic] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group[open]>summary,html[data-theme=classic] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary:hover{background:#2271b1;color:#fff}
+
+/* Keep the overflow control as a bare hamburger in every admin style. */
+.esco-admin-topnav .admin-nav-more>summary{display:grid;place-items:center;width:auto;height:auto;min-width:0;padding:6px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:inherit;font-size:24px;line-height:1;cursor:pointer;list-style:none}
+.esco-admin-topnav .admin-nav-more>summary:hover,.esco-admin-topnav .admin-nav-more[open]>summary{background:transparent!important;box-shadow:none!important;opacity:.78}
+.esco-admin-topnav .admin-nav-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body.esco-tabler .esco-admin-topnav .admin-nav-more>summary{border:0!important;background:transparent!important;color:inherit;box-shadow:none!important}
+

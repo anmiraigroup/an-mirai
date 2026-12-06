@@ -1,0 +1,398 @@
+/* Scope all new styles to 外泊届 modules: v0.9.6 */
+.ov-page{--ov-line:var(--border,#dfe5ef);--ov-bg:var(--surface,#fff);--ov-ink:var(--text,#1b2840)}
+.ov-page h1{font-size:1.6rem;margin:0 0 7px}.ov-page h2{font-size:1.2rem}.ov-head,.ov-toolbar,.ov-filters,.ov-export-config,.ov-row-actions,.ov-pagination{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ov-head,.ov-pagination{justify-content:space-between;margin:18px 0}
+.ov-card{border:1px solid var(--ov-line);border-radius:13px;padding:20px;margin:22px 0;background:var(--ov-bg)}
+.ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}
+.ov-grid label,.ov-dialog label,.ov-export-config label,.ov-small label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:.88rem}
+.ov-grid input,.ov-grid select,.ov-grid textarea,.ov-dialog input,.ov-dialog textarea,.ov-dialog select,.ov-export-config input,.ov-export-config select{border:1px solid var(--ov-line);background:var(--ov-bg);color:var(--ov-ink);border-radius:8px;padding:10px 11px;min-height:39px;font:inherit;width:100%;box-sizing:border-box}
+.ov-grid input[readonly]{background:var(--panel,#f2f5f9);opacity:.84}
+.ov-full{grid-column:1/-1}.ov-button{border:1px solid var(--esco-t-blue,#206bc4);border-radius:8px;padding:10px 17px;font-size:.92rem;font-weight:650;background:var(--esco-t-blue,#206bc4);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3}
+.ov-button:hover{background:var(--esco-t-blue-hover,#1c5da8);border-color:var(--esco-t-blue-hover,#1c5da8);filter:none}.ov-secondary{background:var(--esco-t-card,var(--panel,#edf3fa));border-color:var(--esco-t-line,var(--ov-line));color:var(--esco-t-ink,var(--ov-ink))}.ov-secondary:hover{background:var(--esco-t-soft,var(--panel,#edf3fa));border-color:var(--esco-t-line,var(--ov-line));color:var(--esco-t-ink,var(--ov-ink))}.ov-error{border-left:4px solid #bb2732;background:#ffedef;padding:12px;color:#8b1b22}.ov-ok{border-left:4px solid #14935d;background:#e9f8ef;padding:12px;color:#17643a}
+.ov-status{display:inline-block;border-radius:99px;padding:4px 10px;font-weight:650;font-size:.78rem;white-space:nowrap}.ov-pending{color:#8d6200;background:#fff1c9}.ov-invalid{color:#a42323;background:#ffe1e1}.ov-done{color:#13663b;background:#d8f8e6}
+.ov-filters{margin:16px 0}.ov-filters input,.ov-filters select{max-width:230px;min-height:37px}.ov-table{width:100%}.ov-row-actions button,.ov-edit-option,.ov-edit-stamp{border:1px solid var(--ov-line);background:transparent;color:var(--ov-ink);padding:5px 9px;cursor:pointer;border-radius:6px}.ov-row-actions{gap:6px}
+.ov-dialog{border:1px solid var(--ov-line);border-radius:14px;max-width:min(800px,96vw);width:100%;max-height:88vh;overflow:auto;background:var(--ov-bg);color:var(--ov-ink);padding:23px;box-shadow:0 20px 80px #0004}.ov-dialog::backdrop{background:#081c3490}.ov-small{max-width:540px}.ov-dialog label{margin:10px 0}.ov-inline{flex-direction:row!important;align-items:center}.ov-inline input{width:auto!important;min-height:0!important}.ov-danger{color:#bf1d29;background:transparent;border:1px solid #d74b55;padding:8px 14px;border-radius:7px;cursor:pointer;margin-top:12px}.ov-export-config{align-items:end;gap:18px;margin:20px 0}.ov-export-config label{min-width:185px;flex:1}.ov-pagination{font-size:.9rem}
+html[data-theme="dark"] .ov-page,html[data-theme="dark"] .ov-dialog{--ov-bg:#16243a;--ov-ink:#eaf0f9;--ov-line:#35465c}html[data-theme="dark"] .ov-secondary{background:#2b3f5b;color:#fff}
+@media(max-width:700px){.ov-grid{grid-template-columns:1fr}.ov-card{padding:13px}.ov-dialog{padding:12px}.ov-head{align-items:start}.ov-export-config{flex-direction:column;align-items:stretch}}
+.ov-details{min-width:120px;position:relative}.ov-details summary{cursor:pointer;color:#2570bd;white-space:nowrap}.ov-details[open]{background:var(--ov-bg);padding:10px;border:1px solid var(--ov-line);border-radius:8px;max-width:320px}.ov-details>div{margin:7px 0;overflow-wrap:anywhere;font-size:.85rem}
+.ov-place-warning{margin:5px 0 15px;border-left:3px solid #d99c2e;background:#fff5d8;padding:10px 12px;color:#795113;font-size:.86rem}.ov-place-warning[hidden]{display:none}
+
+/* v0.9.7: Popups must be opaque and readable, independent of parent .ov-page */
+html .ov-dialog,html[data-theme="light"] .ov-dialog{
+ --ov-bg:#fff;--ov-ink:#14253d;--ov-line:#c8d3e1;
+ color-scheme:light;background-color:#fff!important;color:#14253d!important;
+ border:1px solid #c8d3e1;box-shadow:0 24px 80px rgba(9,25,45,.42);
+}
+html .ov-dialog h2,html .ov-dialog label,html .ov-dialog p{color:var(--ov-ink)!important}
+html .ov-dialog input,html .ov-dialog select,html .ov-dialog textarea{
+ background-color:var(--ov-bg)!important;color:var(--ov-ink)!important;
+ border:1px solid var(--ov-line)!important;opacity:1!important;
+}
+html .ov-dialog option{background-color:var(--ov-bg);color:var(--ov-ink)}
+html .ov-dialog .ov-button{color:#fff!important}
+html .ov-dialog .ov-secondary{background:#eaf0f7!important;color:#17283e!important}
+html .ov-dialog::backdrop{background:rgba(8,18,35,.74)}
+html[data-theme="dark"] .ov-dialog{
+ --ov-bg:#1a2940;--ov-ink:#f1f6ff;--ov-line:#566781;
+ color-scheme:dark;background-color:#1a2940!important;color:#f1f6ff!important;
+ border-color:#566781;
+}
+html[data-theme="dark"] .ov-dialog .ov-secondary{background:#344762!important;color:#fff!important}
+.ov-conditional[hidden]{display:none!important}
+.ov-dialog .ov-grid label{color:var(--ov-ink)!important}
+.ov-dialog :focus-visible,.ov-page :focus-visible{outline:3px solid #61a5f4;outline-offset:2px}
+.ov-export-config .ov-stamp-date-group{min-width:175px;flex:1}
+.ov-export-config .ov-stamp-date-group[hidden]{display:none!important}
+
+/* v0.9.8: all Admin modal popups use consistent opaque surfaces in both themes. */
+body > dialog.ov-dialog, dialog.ov-dialog {
+ background-color:#fff !important;color:#17283d !important;color-scheme:light;
+ border:1px solid #c5d3e4!important;box-shadow:0 24px 80px rgba(6,20,43,.45)!important;
+ padding:24px!important;min-width:0;z-index:10000;
+}
+dialog.ov-dialog:not([open]){display:none!important}
+dialog.ov-dialog[open]{display:block!important}
+dialog.ov-dialog::backdrop{background:rgba(3,14,31,.75)!important}
+dialog.ov-dialog h2,dialog.ov-dialog label,dialog.ov-dialog p{color:inherit!important}
+dialog.ov-dialog input:not([type="checkbox"]),dialog.ov-dialog select,dialog.ov-dialog textarea {
+ background:#f8fbff!important;color:#14253b!important;border:1px solid #aebfd4!important;opacity:1!important;
+}
+dialog.ov-dialog input:focus,dialog.ov-dialog select:focus,dialog.ov-dialog textarea:focus{outline:2px solid #3386e5;outline-offset:1px}
+dialog.ov-dialog .ov-toolbar{margin-top:18px}
+html[data-theme="dark"] dialog.ov-dialog {
+ background:#18283c!important;color:#f1f6ff!important;color-scheme:dark;border-color:#566b86!important;
+}
+html[data-theme="dark"] dialog.ov-dialog input:not([type="checkbox"]),html[data-theme="dark"] dialog.ov-dialog select,html[data-theme="dark"] dialog.ov-dialog textarea{
+ background:#233a55!important;color:#f8fbff!important;border:1px solid #7389a4!important;
+}
+.ov-stamp-config{display:grid;gap:13px;margin:18px 0}
+.ov-stamp-line{display:flex;align-items:end;gap:16px;flex-wrap:wrap;padding:12px 15px;border:1px solid var(--ov-line,#d3dce8);border-radius:10px;background:var(--panel,#f4f7fc)}
+.ov-stamp-line label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem;min-width:0}
+.ov-stamp-line .ov-stamp-picker{flex:2 1 300px}
+.ov-stamp-line .ov-stamp-date-group{flex:1 1 185px}
+.ov-stamp-line .ov-stamp-date-group[hidden]{display:none!important}
+.ov-stamp-line select,.ov-stamp-line input{width:100%;height:43px;padding:8px 10px;border:1px solid var(--ov-line,#aebfd4);border-radius:8px;background:var(--ov-bg,#fff);color:var(--ov-ink,#17283d);font:inherit}
+html[data-theme="dark"] .ov-stamp-line{background:#23364f;color:#eef5ff}
+@media(max-width:600px){.ov-stamp-line{align-items:stretch;flex-direction:column}.ov-stamp-line label{width:100%!important;flex:auto!important}}
+
+/* v0.9.88: list, PDF and request preview share one admin screen. */
+.ov-page .ov-admin-table{min-width:1120px}.ov-page .ov-admin-table th,.ov-page .ov-admin-table td{vertical-align:middle}.ov-page .ov-admin-table td:nth-last-child(2){white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.88rem}.ov-name-preview{border:0;padding:0;background:none;color:var(--esco-t-blue,#1769b3);font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;cursor:pointer}.ov-name-preview:hover{text-decoration-color:currentColor}.ov-status-button{border:0;padding:0;background:transparent;cursor:pointer}.ov-status-button:focus-visible{outline:2px solid #3482c7;outline-offset:3px;border-radius:6px}.ov-stamps-details{margin:14px 0;border:1px solid var(--ov-line);border-radius:10px;background:var(--ov-bg)}.ov-stamps-details>summary{padding:10px 13px;color:var(--ov-ink);font-weight:700;cursor:pointer}.ov-stamps-details[open]>summary{border-bottom:1px solid var(--ov-line)}.ov-stamps-details .ov-stamp-config{padding:0 12px;margin:12px 0}.ov-stamps-details>p{margin:0 14px 12px}.ov-page #ovPdfPreview:disabled{opacity:.58;cursor:wait}.ov-detail-dialog{width:min(1120px,calc(100vw - 32px))!important;max-width:1120px!important}.ov-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.ov-detail-heading h2{margin:0 0 4px}.ov-dialog-close{width:36px;height:36px;border:1px solid var(--ov-line);border-radius:8px;background:var(--ov-bg);color:var(--ov-ink);font-size:22px;cursor:pointer}.ov-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:start;gap:16px}.ov-request-document{border:1px solid #9ba9b8;background:#fff;color:#172333;padding:20px;box-shadow:0 3px 12px #14294314}.ov-document-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #263a50}.ov-document-title strong{font-size:1.5rem;letter-spacing:.12em}.ov-document-title span{color:#506174;font-size:.9rem}.ov-request-document table{width:100%;border-collapse:collapse;table-layout:fixed;color:#172333}.ov-request-document th,.ov-request-document td{border:1px solid #8999aa;padding:10px 11px;vertical-align:top;overflow-wrap:anywhere}.ov-request-document th{width:17%;background:#edf2f7;text-align:left;font-weight:700}.ov-request-document td{width:33%;min-height:42px}.ov-detail-long{white-space:pre-wrap;min-height:62px}.ov-detail-status-panel{position:sticky;top:10px;padding:15px;border:1px solid var(--ov-line);border-radius:10px;background:var(--ov-bg)}.ov-detail-status-panel h3{margin:0 0 10px;font-size:1rem}.ov-detail-review-note{margin:12px 0;color:#9a2a2a;white-space:pre-wrap;overflow-wrap:anywhere}.ov-detail-status-panel .ov-button{width:100%;margin-top:8px}
+@media(max-width:760px){.ov-detail-dialog{padding:12px!important}.ov-detail-layout{grid-template-columns:1fr}.ov-detail-status-panel{position:static;order:-1}.ov-request-document{padding:9px}.ov-document-title{align-items:flex-start;flex-direction:column}.ov-request-document th,.ov-request-document td{padding:7px 6px;font-size:.82rem}.ov-request-document th{width:22%}.ov-request-document td{width:28%}.ov-page .ov-admin-table{min-width:1050px}}
+
+/* v0.9.9: all choice options visible, not a dropdown */
+.ov-option-group{border:1px solid var(--ov-line,#b4c3d6);border-radius:11px;grid-column:1 / -1;padding:10px 12px;margin:0;background:var(--ov-bg,#fff);color:var(--ov-ink,#17283d)}
+.ov-option-group legend{font-weight:700;padding:0 6px}.ov-option-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}
+.ov-option-choice{display:flex!important;align-items:center;gap:8px;border:1px solid var(--ov-line,#bac6d7);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--ov-panel,#f3f6fb);color:var(--ov-ink,#16263f)!important;font-weight:500!important}
+.ov-option-choice:has(input:checked){border-color:#287bd4;background:#e6f2ff;color:#183453!important}.ov-option-choice input{width:auto!important;flex:0 0 auto;accent-color:#2571c0;margin:0!important}
+html[data-theme=dark] .ov-option-group{background:#1d2c42;color:#eaf2ff}html[data-theme=dark] .ov-option-choice{background:#273b54;color:#eaf2ff!important}html[data-theme=dark] .ov-option-choice:has(input:checked){background:#174977;color:#fff!important}
+
+/* v0.9.11: compact native select and horizontal status tabs */
+.ov-grid .ov-option-select{appearance:auto;max-width:100%;width:100%;min-width:0;min-height:42px;line-height:1.4}
+.ov-grid .ov-conditional[hidden]{display:none!important}
+.ov-status-tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 6px}
+.ov-status-tab{display:inline-flex;gap:11px;align-items:center;justify-content:center;border:1px solid var(--ov-line,#c9d5e6);background:var(--ov-bg,#fff);color:var(--ov-ink,#16263f);border-radius:9px;text-decoration:none;padding:9px 13px;font-weight:650;font-size:.9rem;min-height:40px;transition:background .15s}
+.ov-status-count{display:inline-block;background:var(--panel,#edf2f8);border-radius:20px;padding:3px 9px;font-size:.8rem;color:var(--ov-ink,#16263f)}
+.ov-status-tab.is-active{border-color:#1769b3;background:#1769b3;color:#fff}
+.ov-status-tab.is-active .ov-status-count{background:rgba(255,255,255,.2);color:#fff}
+html[data-theme="dark"] .ov-status-tab:not(.is-active){background:#1d3048;color:#eff4ff;border-color:#4c6080}
+html[data-theme="dark"] .ov-status-count{background:#32465f;color:#f1f5fd}
+@media(max-width:600px){.ov-status-tabs{gap:6px}.ov-status-tab{padding:8px 10px;flex:1 1 calc(50% - 10px);font-size:.83rem}}
+
+/* v0.9.13: PDF export selection column: prevent global .hrm-table input
+   min-width:130px from forcing a checkbox into adjacent content. */
+.ov-page .ov-table { width:100%; table-layout:auto; }
+.ov-page .ov-table col.ov-select-col-col { width:48px; }
+.ov-page .ov-table th.ov-select-col,
+.ov-page .ov-table td.ov-select-col {
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  padding:8px 6px!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  box-sizing:border-box;
+}
+.ov-page .ov-table .ov-select-col input[type="checkbox"] {
+  display:block!important;
+  appearance:auto;
+  width:18px!important;
+  min-width:18px!important;
+  max-width:18px!important;
+  height:18px!important;
+  min-height:18px!important;
+  max-height:18px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  margin:0 auto!important;
+  border:0;
+  position:static!important;
+  transform:none!important;
+  vertical-align:middle;
+  accent-color:#1769b3;
+  cursor:pointer;
+}
+.ov-page .ov-table tbody tr.ov-export-selected>td{background-color:#dcecff!important;color:#142b45!important;transition:background-color .15s}
+.ov-page .ov-table tbody tr.ov-export-selected:hover>td{background-color:#c9e3ff!important}
+html[data-theme="dark"] .ov-page .ov-table tbody tr.ov-export-selected>td{background-color:#224c68!important;color:#f3f8ff!important}
+html[data-theme="dark"] .ov-page .ov-table tbody tr.ov-export-selected:hover>td{background-color:#2a5c7e!important}
+.ov-sort-link{display:inline-flex;align-items:center;gap:4px;color:inherit!important;text-decoration:none;font-weight:700;white-space:nowrap}
+.ov-sort-link:hover{text-decoration:underline}.ov-sort-link:focus-visible{outline:2px solid #2884dd;outline-offset:2px}
+
+/* v0.9.19 — stable category/stamp dialogs, company-first filter for long stamp lists. */
+.ov-page .ov-stamp-line .ov-stamp-company-filter{flex:2 1 260px}
+.ov-page .ov-stamp-line .ov-stamp-picker{flex:2 1 240px}
+.ov-page .ov-stamp-line .ov-stamp-date-group{flex:1 1 180px}
+.ov-page .ov-stamp-line select:disabled{opacity:.65;cursor:not-allowed}
+.ov-stamp-section{margin-bottom:18px}
+.ov-link-warning{display:block;color:#a95b12;font-weight:600;margin-top:4px}
+.ov-dialog form[hidden],#ovDeleteOption[hidden],#ovDeleteStamp[hidden],#ovStampCompanyWrap[hidden]{display:none!important}
+@media(max-width:720px){.ov-page .ov-stamp-line{display:grid;grid-template-columns:1fr}.ov-page .ov-stamp-line .ov-stamp-picker,.ov-page .ov-stamp-line .ov-stamp-company-filter{min-width:0}}
+
+/* v0.9.24: batch select, horizontal review states and contact filtering. */
+.ov-archived{color:#3d566f;background:#e1e8f2}
+.ov-person-filter{max-width:300px!important;min-width:190px}
+.ov-review-choices{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 16px}
+.ov-review-choices label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:0!important;padding:9px 11px;border:1px solid var(--ov-line);border-radius:9px;cursor:pointer;min-height:42px;font-weight:600}
+.ov-review-choices label:has(input:checked){background:#e4f0ff;border-color:#347cc4;color:#174d87!important}
+.ov-review-choices input[type=radio]{appearance:auto;width:17px!important;height:17px!important;min-height:17px!important;min-width:17px!important;margin:0!important;padding:0!important;accent-color:#1769b3}
+.ov-dialog .ov-review-note-wrap[hidden]{display:none!important}
+.ov-review-note-wrap textarea{width:100%;box-sizing:border-box}
+.ov-bulk-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.ov-bulk-toolbar .ov-button:disabled{opacity:.48;cursor:not-allowed}
+.ov-table tr.ov-batch-selected>td{background:#dcecff!important;color:#142b45!important}
+html[data-theme=dark] .ov-table tr.ov-batch-selected>td{background:#224c68!important;color:#f3f8ff!important}
+html[data-theme=dark] .ov-review-choices label:has(input:checked){background:#214d74;color:#eff6ff!important}
+@media(max-width:700px){.ov-person-filter{max-width:none!important;flex:1 1 100%}.ov-review-choices label{flex:1 1 42%}}
+
+/* v0.9.25: align PDF export layout, searchable filters and sorting with the overnight request list. */
+.ov-page .ov-export-filters{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:16px 0 7px}
+.ov-page .ov-export-filters label{display:flex;flex:1 1 190px;max-width:320px;min-width:0;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem;color:var(--ov-ink)}
+.ov-page .ov-export-filters .ov-export-search-label{flex:1.4 1 220px}
+.ov-page .ov-export-filters input[type=search],.ov-page .ov-export-filters select{box-sizing:border-box;display:block;width:100%;max-width:none;min-width:0;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid var(--ov-line);background:var(--ov-bg);color:var(--ov-ink);font:inherit}
+.ov-page .ov-export-filters .ov-person-filter{max-width:none!important;min-width:0}
+.ov-page .ov-export-filters .ov-reset-filters{align-self:center;color:#1769b3;font-size:.9rem;text-decoration:underline;white-space:nowrap}
+.ov-page .ov-export-note{margin:6px 0 14px;line-height:1.55}
+.ov-page .ov-export-selection-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ov-page .ov-export-table th,.ov-page .ov-export-table td{white-space:normal;vertical-align:middle}
+.ov-page .ov-export-table .ov-select-col{white-space:nowrap}
+html[data-theme=dark] .ov-page .ov-export-filters .ov-reset-filters{color:#8abfff}
+@media(max-width:700px){.ov-page .ov-export-filters label,.ov-page .ov-export-filters .ov-export-search-label{flex:1 1 100%;max-width:none}.ov-page .ov-export-filters .button-plain{flex:1}.ov-page .ov-export-table{min-width:950px}}
+
+/* v0.9.31 - The member's 外泊届 page now follows the wood theme.
+   All selectors are wood-only so Light/Dark remain unchanged. */
+html[data-theme="wood"] body.esco-tabler-public .ov-page {
+ --ov-bg:#fffaf3;--ov-line:#d9c5ac;--ov-ink:#392b20;
+ --ov-wood-primary:#75502e;--ov-wood-hover:#5e3c21;
+ color:var(--ov-ink);
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page :is(h1,h2,h3){color:#392b20}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .muted{color:#716051}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-card{
+ background:#fffaf3;border-color:#d9c5ac;box-shadow:0 1px 5px #54371b10;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page :is(.ov-grid input,.ov-grid select,.ov-grid textarea,.ov-filters input,.ov-filters select,.ov-export-config input,.ov-export-config select){
+ background:#fffdf9;color:#392b20;border-color:#cbb496;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-grid input[readonly]{background:#f2e7d8}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-button:not(.ov-secondary){
+ background:#75502e!important;color:#fffaf3!important;-webkit-text-fill-color:#fffaf3!important;
+ border:1px solid #75502e;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-button:not(.ov-secondary):hover{
+ background:#5e3c21!important;border-color:#5e3c21;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-button.ov-secondary{
+ background:#f1e4d3!important;color:#4d321c!important;-webkit-text-fill-color:#4d321c!important;
+ border:1px solid #cfb89b;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page :is(.ov-table th,.hrm-table th){
+ background:#f0e4d5!important;color:#503b28!important;border-color:#d9c5ac!important;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page :is(.ov-table td,.hrm-table td){border-color:#e4d6c5!important}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-details summary{color:#684321}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-status-tab.is-active{
+ background:#75502e!important;border-color:#75502e!important;color:#fffaf3!important;
+}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-status-tab:not(.is-active){background:#fbf3e8;border-color:#d9c5ac;color:#392b20}
+html[data-theme="wood"] body.esco-tabler-public .ov-page .ov-status-tab.is-active .ov-status-count{color:#fffaf3}
+html[data-theme="wood"] .ov-dialog{--ov-bg:#fffaf3;--ov-ink:#392b20;--ov-line:#d9c5ac}
+html[data-theme="wood"] dialog.ov-dialog[open]{background:#fffaf3!important;color:#392b20!important;border-color:#d9c5ac!important;color-scheme:light}
+html[data-theme="wood"] dialog.ov-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#fffdf9!important;color:#392b20!important;border-color:#cbb496!important}
+html[data-theme="wood"] dialog.ov-dialog .ov-button:not(.ov-secondary){background:#75502e!important;color:#fffaf3!important;-webkit-text-fill-color:#fffaf3!important}
+html[data-theme="wood"] dialog.ov-dialog .ov-secondary{background:#f1e4d3!important;color:#4d321c!important}
+
+/* v0.9.32 - Theme propagation on BOTH portal and Admin overnight pages.
+   The public HTML data-theme is set by v094_site_head (not protected site_head).
+   Admin uses the same .ov-page class but body.esco-tabler, not esco-tabler-public.
+   All colors are scoped to html[data-theme=wood] so light/dark remain unaffected.
+*/
+html[data-theme="wood"] .ov-page,
+html[data-theme="wood"] dialog.ov-dialog {
+ --ov-bg:#fffaf3;
+ --ov-ink:#392b20;
+ --ov-line:#d6c1a8;
+ --ov-panel:#f1e4d3;
+ --panel:#f1e4d3;
+ --surface:#fffaf3;
+ --border:#d6c1a8;
+ --text:#392b20;
+ --blue:#805637;
+ color:var(--ov-ink);
+ color-scheme:light;
+}
+html[data-theme="wood"] .ov-page :is(h1,h2,h3,h4,label,legend) {color:#392b20}
+html[data-theme="wood"] .ov-page :is(.ov-card,.admin-card,.ov-option-group) {
+ background:#fffaf3!important;color:#392b20!important;border-color:#d6c1a8!important;
+}
+html[data-theme="wood"] .ov-page :is(.ov-stamp-line,.ov-option-choice,.ov-export-config,.ov-details[open]) {
+ background:#f5eadb!important;color:#392b20!important;border-color:#d6c1a8!important;
+}
+html[data-theme="wood"] .ov-page :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html[data-theme="wood"] .ov-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+ background:#fffdf9!important;color:#392b20!important;
+ -webkit-text-fill-color:#392b20!important;border:1px solid #c9ad8b!important;
+ color-scheme:light;
+}
+html[data-theme="wood"] .ov-page :is(input,textarea)::placeholder,
+html[data-theme="wood"] .ov-dialog :is(input,textarea)::placeholder {color:#806d59!important;opacity:1}
+html[data-theme="wood"] .ov-page :is(input,select,textarea):disabled {
+ background:#ede2d3!important;color:#6b5d4e!important;opacity:1;
+}
+html[data-theme="wood"] .ov-page :is(button.ov-button,a.ov-button,.ov-status-tab.is-active):not(.ov-secondary),
+html[data-theme="wood"] .ov-dialog button.ov-button:not(.ov-secondary) {
+ background:#75502e!important;color:#fffaf3!important;-webkit-text-fill-color:#fffaf3!important;
+ border-color:#75502e!important;
+}
+html[data-theme="wood"] .ov-page :is(button.ov-button,a.ov-button):not(.ov-secondary):hover,
+html[data-theme="wood"] .ov-dialog button.ov-button:not(.ov-secondary):hover {
+ background:#59391e!important;border-color:#59391e!important;
+}
+html[data-theme="wood"] .ov-page :is(button.ov-button,a.ov-button).ov-secondary,
+html[data-theme="wood"] .ov-dialog .ov-button.ov-secondary {
+ background:#f1e4d3!important;color:#4b321f!important;-webkit-text-fill-color:#4b321f!important;
+ border-color:#cbb496!important;
+}
+html[data-theme="wood"] .ov-page .ov-table th,
+html[data-theme="wood"] .ov-page .hrm-table th {
+ background:#efe0cd!important;color:#503b28!important;border-color:#d6c1a8!important;
+}
+html[data-theme="wood"] .ov-page .ov-table td,
+html[data-theme="wood"] .ov-page .hrm-table td {
+ background:#fffaf3;color:#392b20;border-color:#e4d6c5!important;
+}
+html[data-theme="wood"] .ov-page .ov-status-tab:not(.is-active){
+ background:#fbf1e5!important;color:#4b3421!important;border-color:#cfb89b!important;
+}
+html[data-theme="wood"] .ov-page .ov-status-tab.is-active .ov-status-count{
+ background:#a47a52!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html[data-theme="wood"] .ov-page .ov-status-tab:not(.is-active) .ov-status-count{
+ background:#e9d8c1!important;color:#4b3421!important;
+}
+html[data-theme="wood"] .ov-page .ov-review-choices label:has(input:checked),
+html[data-theme="wood"] .ov-page .ov-option-choice:has(input:checked){
+ background:#e9d2b5!important;color:#51371c!important;border-color:#9b6e3e!important;
+}
+html[data-theme="wood"] .ov-page .ov-table tr.ov-export-selected>td,
+html[data-theme="wood"] .ov-page .ov-table tr.ov-batch-selected>td{
+ background:#e7d5bb!important;color:#392b20!important;
+}
+html[data-theme="wood"] .ov-page .ov-table tr.ov-export-selected:hover>td,
+html[data-theme="wood"] .ov-page .ov-table tr.ov-batch-selected:hover>td{
+ background:#dec3a0!important;
+}
+html[data-theme="wood"] .ov-page :is(.ov-reset-filters,.ov-sort-link,.ov-details summary){
+ color:#704627!important;
+}
+html[data-theme="wood"] .ov-page :is(input[type=checkbox],input[type=radio]),
+html[data-theme="wood"] .ov-dialog :is(input[type=checkbox],input[type=radio]){accent-color:#805637}
+html[data-theme="wood"] dialog.ov-dialog,
+html[data-theme="wood"] dialog.ov-dialog[open] {
+ background:#fffaf3!important;color:#392b20!important;border:1px solid #cbb496!important;
+ color-scheme:light;
+}
+html[data-theme="wood"] dialog.ov-dialog :is(label,legend,h2,h3,p){color:#392b20!important}
+html[data-theme="wood"] .ov-page .ov-export-filters .ov-reset-filters{color:#704627!important}
+.ov-page .ov-preview-actions{align-items:center;margin:14px 0}.ov-page #ovPdfSubmit:disabled,.ov-page #ovPdfPreview:disabled{opacity:.58;cursor:not-allowed}.ov-pdf-preview{margin:14px 0 22px;padding:12px;border:1px solid var(--ov-line);border-radius:12px;background:var(--ov-bg);box-shadow:0 6px 22px color-mix(in srgb,var(--ov-ink) 9%,transparent)}.ov-pdf-preview[hidden]{display:none!important}.ov-pdf-preview>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ov-pdf-preview iframe{display:block;width:100%;height:min(78vh,1000px);border:1px solid var(--ov-line);border-radius:8px;background:#fff}.ov-pdf-preview[data-stale="1"]{border-color:#d2a15a}.ov-pdf-preview[data-stale="1"]>div{color:#865619}.ov-export-filters+.ov-export-note{margin-top:12px}
+
+/* v0.9.87: compact action buttons and bounded admin dialogs. */
+.ov-page .admin-actions>.button-group{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap}.ov-row-actions{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px;white-space:nowrap}.ov-row-actions button{flex:0 0 auto;white-space:nowrap}
+
+/* v0.9.194: merged PDF and bulk controls; full-width, editable request details. */
+.ov-page .ov-preview-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:14px 0}
+.ov-page .ov-preview-primary{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ov-page .ov-preview-actions .ov-add-button{margin-left:auto}
+.ov-page #ovBulkReview:disabled{opacity:.48;cursor:not-allowed}
+.ov-detail-heading-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ov-detail-dialog .ov-detail-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);min-width:0}
+.ov-detail-dialog #ovDetailEditForm{display:block;width:100%;max-width:100%;min-width:0}
+.ov-detail-dialog #ovDetailReadView,.ov-detail-dialog #ovDetailEditForm{grid-column:1;grid-row:1}
+.ov-detail-dialog .ov-detail-status-panel{grid-column:2;grid-row:1}
+.ov-detail-dialog .ov-request-document,.ov-detail-dialog .ov-detail-edit-form{min-width:0;max-width:100%;box-sizing:border-box}
+.ov-detail-dialog .ov-detail-table-wrap{width:100%;min-width:0;overflow-x:auto}
+.ov-detail-dialog .ov-request-document table{width:100%;min-width:0;table-layout:fixed}
+.ov-detail-dialog .ov-request-document th,.ov-detail-dialog .ov-request-document td{min-width:0;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;line-height:1.5}
+.ov-detail-dialog .ov-request-document th{white-space:normal}
+.ov-detail-dialog .ov-detail-edit-form[hidden]{display:none!important}
+.ov-detail-dialog .ov-detail-edit-form{padding:16px;border:1px solid #9ba9b8;border-radius:10px;background:#fff;color:#172333}
+.ov-detail-dialog #ovDetailEditForm[data-mode="view"] [data-edit-control]{display:none!important}
+.ov-detail-dialog #ovDetailEditForm[data-mode="edit"] [data-read-control]{display:none!important}
+.ov-detail-dialog #ovDetailEditForm[data-mode="edit"] [data-view-only-row]{display:none!important}
+.ov-pending-counter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid var(--ov-line);border-radius:9px;background:var(--ov-bg);color:var(--ov-ink);font-size:.9rem}.ov-pending-counter strong{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:9px;background:var(--esco-t-blue,#1769b3);color:#fff;font-size:1.1rem}
+.ov-detail-dialog #ovDetailEditForm[data-mode="edit"] :is(input[data-edit-control],select[data-edit-control],textarea[data-edit-control]){display:block!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:5px 0;padding:8px;border:1px solid #9ba9b8;border-radius:6px;background:#fff;color:#172333;font:inherit}
+.ov-detail-dialog #ovDetailEditForm[data-mode="edit"] span[data-edit-control]{display:inline-block!important;margin:0 6px}
+.ov-detail-dialog .ov-detail-edit-form .ov-detail-date-fields{display:flex;align-items:center;gap:8px;min-width:0}
+.ov-detail-dialog .ov-detail-edit-form .ov-detail-date-fields input{flex:1 1 0}
+.ov-detail-dialog .ov-detail-edit-form .ov-detail-other-control[hidden]{display:none!important}
+.ov-detail-dialog .ov-detail-edit-form .ov-detail-edit-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}
+.ov-detail-dialog .ov-detail-edit-form .ov-detail-edit-actions[hidden]{display:none!important}
+.ov-detail-dialog .ov-detail-edit-form .ov-toolbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}
+.ov-detail-status-panel form{display:grid;gap:9px}
+.ov-detail-status-panel .ov-review-fieldset{min-width:0;padding:8px 10px}
+.ov-detail-status-panel label{font-size:.9rem;font-weight:600}
+.ov-detail-status-panel select,.ov-detail-status-panel textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.ov-detail-status-panel .ov-detail-status-options{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:8px 0 10px}
+.ov-detail-status-panel .ov-detail-status-options label{width:100%;box-sizing:border-box}
+.ov-detail-status-panel textarea{resize:vertical;overflow-wrap:anywhere}
+@media(max-width:760px){.ov-page .ov-preview-actions{align-items:flex-start}.ov-page .ov-preview-primary{width:100%}.ov-page .ov-preview-actions .ov-add-button{margin-left:0}.ov-detail-dialog .ov-detail-layout{grid-template-columns:minmax(0,1fr)}.ov-detail-dialog #ovDetailEditForm,.ov-detail-dialog .ov-detail-status-panel{grid-column:1;grid-row:auto}.ov-detail-dialog .ov-detail-status-panel{order:-1}.ov-detail-heading-actions{gap:6px}.ov-detail-dialog .ov-request-document table{min-width:560px}.ov-detail-dialog .ov-detail-edit-form{padding:10px}}
+
+dialog.ov-dialog#ovEditor{width:min(720px,calc(100vw - 32px));max-width:720px;box-sizing:border-box}dialog.ov-dialog#ovReviewDialog{width:min(460px,calc(100vw - 32px));max-width:460px;box-sizing:border-box}dialog.ov-dialog#ovEditor .ov-toolbar,dialog.ov-dialog#ovReviewDialog .ov-toolbar{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:8px}dialog.ov-dialog#ovEditor .ov-toolbar button,dialog.ov-dialog#ovReviewDialog .ov-toolbar button{flex:0 0 auto;white-space:nowrap}@media(max-width:600px){dialog.ov-dialog#ovEditor,dialog.ov-dialog#ovReviewDialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px)}}
+
+/* Profile identity is separated from the editable overnight request details. */
+.ov-form-section{margin:14px 0;padding:14px 16px;border:1px solid var(--ov-line,#d5deea);border-radius:12px;background:color-mix(in srgb,var(--ov-bg,#fff) 92%,var(--ov-ink,#17283d) 8%)}
+.ov-form-section-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.ov-form-section-head h3{margin:0;color:var(--ov-ink,#17283d);font-size:1rem}
+.ov-form-section-head p{margin:3px 0 0;color:var(--muted,#68788c);font-size:.82rem;line-height:1.45}
+.ov-form-section-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--panel,#eaf1f8);font-size:18px}
+.ov-profile-lock{margin-left:auto;color:var(--muted,#68788c);font-size:15px}
+.ov-form-section .ov-grid{margin:10px 0 0}
+.ov-profile-grid input[data-ov-profile][readonly]{border-color:color-mix(in srgb,var(--ov-line,#d5deea) 75%,var(--ov-ink,#17283d));background:var(--panel,#eef2f7);color:var(--ov-ink,#17283d);opacity:1;cursor:default}
+html[data-theme="dark"] .ov-form-section{background:color-mix(in srgb,var(--ov-bg,#17283d) 92%,#fff 8%)}
+html[data-theme="dark"] .ov-profile-grid input[data-ov-profile][readonly]{background:#273950;color:#f0f5fc}
+@media(max-width:700px){.ov-form-section{padding:11px}.ov-form-section-head{align-items:flex-start}.ov-form-section-icon{width:32px;height:32px;flex-basis:32px}}
+.ov-bulk-edit-panel[hidden]{display:none!important}.ov-bulk-edit-panel{position:fixed;z-index:2147482000;inset:5vh 3vw;display:flex;flex-direction:column;max-width:1680px;max-height:90vh;margin:auto;padding:16px 18px;border:1px solid var(--ov-line);border-radius:12px;background:var(--card-bg,#fffaf3);box-shadow:0 0 0 100vmax #10182070,0 12px 42px #10182030;color:var(--text-color,inherit)}.ov-bulk-edit-panel.is-maximized{inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:14px 18px;border:0;border-radius:0;z-index:2147483000}.ov-bulk-edit-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--ov-line)}.ov-bulk-edit-heading h2{margin:0 0 4px}.ov-bulk-edit-heading p{margin:0}.ov-bulk-edit-heading-actions{display:flex;align-items:center;gap:8px;flex:none}.ov-bulk-edit-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.ov-bulk-edit-stats>strong{display:inline-grid;place-items:center;min-width:32px;height:30px;padding:0 8px;border-radius:7px;background:var(--esco-t-soft,#e7f0fb);color:var(--esco-t-blue,#1769b3)}.ov-bulk-scroll-top{height:19px;flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-color:#93a9bc transparent}.ov-bulk-scroll-top>div{height:1px}.ov-bulk-table-scroll{min-height:0;max-height:calc(100% - 155px);overflow:auto;border:1px solid var(--ov-line);border-radius:8px;overscroll-behavior:contain}.ov-bulk-edit-panel.is-maximized .ov-bulk-table-scroll{flex:1;max-height:none}.ov-bulk-table{width:max-content;min-width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}.ov-bulk-table th,.ov-bulk-table td{position:relative;min-width:145px;max-width:440px;padding:7px 10px;border-right:1px solid var(--ov-line);border-bottom:1px solid var(--ov-line);vertical-align:middle;background:var(--card-bg,#fffaf3)}.ov-bulk-table th{position:sticky;top:0;z-index:5;background:var(--panel-bg,#f2e7d8);text-align:left;font-size:.86rem;white-space:nowrap}.ov-bulk-table th:first-child,.ov-bulk-table td:first-child{position:sticky;left:0;z-index:6;min-width:72px;width:72px}.ov-bulk-table th:first-child{z-index:9}.ov-bulk-table th:nth-child(2),.ov-bulk-table td:nth-child(2){min-width:170px}.ov-bulk-table th:nth-child(3),.ov-bulk-table td:nth-child(3){min-width:190px}.ov-bulk-table th:nth-child(8),.ov-bulk-table td:nth-child(8){min-width:260px}.ov-bulk-table th:nth-child(12),.ov-bulk-table td:nth-child(12){min-width:240px}.ov-bulk-table td{height:54px}.ov-bulk-table .ov-bulk-locked{font-weight:650;color:var(--muted,#526070)}.ov-bulk-table input,.ov-bulk-table select,.ov-bulk-table textarea{display:block;width:100%;min-width:0;min-height:38px;padding:6px 8px;border:1px solid var(--ov-line);border-radius:6px;background:var(--card-bg,#fff);color:var(--text-color,inherit);font:inherit}.ov-bulk-table textarea{min-height:50px;max-height:130px;resize:vertical}.ov-bulk-other{margin-top:4px}.ov-bulk-other[hidden]{display:none}.ov-bulk-resizer{position:absolute;top:0;right:-8px;bottom:0;z-index:30;width:16px;cursor:ew-resize;touch-action:none;background:transparent}.ov-bulk-resizer:hover,.ov-bulk-resizer:focus-visible{background:linear-gradient(90deg,transparent 7px,#2873bd 7px 8px,transparent 8px);outline:0}.ov-bulk-edit-actions{display:flex;align-items:center;gap:8px;margin-top:10px}.ov-bulk-edit-spacer{flex:1}.ov-bulk-resizing,.ov-bulk-resizing *{cursor:ew-resize!important;user-select:none!important}@media(max-width:760px){.ov-bulk-edit-panel{inset:2vh 2vw;padding:10px}.ov-bulk-edit-panel.is-maximized{inset:0;padding:8px}.ov-bulk-edit-heading{align-items:stretch;flex-direction:column}.ov-bulk-edit-heading-actions{justify-content:flex-end}.ov-bulk-edit-stats .muted{flex-basis:100%}.ov-bulk-edit-actions{flex-wrap:nowrap}.ov-bulk-edit-actions button{white-space:nowrap;padding-inline:8px}.ov-bulk-table-scroll{max-height:calc(100% - 190px)}.ov-bulk-edit-panel.is-maximized .ov-bulk-table-scroll{max-height:none}}
+.ov-bulk-edit-panel{height:min(88vh,900px)}.ov-bulk-edit-panel form#ovBulkEditForm{display:flex;flex:1;flex-direction:column;min-height:0}.ov-bulk-table-scroll{flex:1;max-height:520px}.ov-bulk-edit-panel.is-maximized{height:100vh;height:100dvh}.ov-bulk-edit-panel.is-maximized .ov-bulk-table-scroll{max-height:none}@media(max-width:760px){.ov-bulk-edit-panel{height:96vh;max-height:96vh}.ov-bulk-table-scroll{max-height:none}}
+
+/* Match shared Tabler button components in every active theme. */
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-button:not(.ov-secondary),
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-button:not(.ov-secondary),
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-status-tab.is-active,
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-status-tab.is-active{
+ border:1px solid var(--esco-t-blue,#206bc4)!important;border-radius:6px!important;
+ background:var(--esco-t-blue,#206bc4)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ box-shadow:none!important;font-weight:600
+}
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-button:not(.ov-secondary):hover,
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-button:not(.ov-secondary):hover,
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-status-tab.is-active:hover,
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-status-tab.is-active:hover{
+ background:var(--esco-t-blue-hover,var(--esco-t-blue,#206bc4))!important;border-color:var(--esco-t-blue-hover,var(--esco-t-blue,#206bc4))!important;filter:none
+}
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-button.ov-secondary,
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-button.ov-secondary,
+html[data-theme] body.esco-tabler :is(.ov-page,.ov-dialog) .ov-status-tab:not(.is-active),
+html[data-theme] body.esco-tabler-public :is(.ov-page,.ov-dialog) .ov-status-tab:not(.is-active){
+ border:1px solid var(--esco-t-line,#dfe5ed)!important;border-radius:6px!important;
+ background:var(--esco-t-card,#fff)!important;color:var(--esco-t-ink,#243247)!important;
+ -webkit-text-fill-color:var(--esco-t-ink,#243247)!important;box-shadow:none!important
+}

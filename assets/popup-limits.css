@@ -1,0 +1,13 @@
+/* Shared maximum width for native dialog and Tabler modal windows. */
+:root{--esco-popup-max-width:760px}
+body dialog[open]{box-sizing:border-box!important;max-width:min(var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body .modal-dialog{box-sizing:border-box;max-width:min(var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body .modal-dialog.modal-fullscreen{width:min(var(--esco-popup-max-width,760px),calc(100vw - 24px))!important;height:auto!important;margin:12px auto!important}
+body dialog.quiz-dialog-small{max-width:min(560px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body dialog.ov-dialog.ov-small{max-width:min(540px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body dialog.med-status-dialog{max-width:min(510px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body dialog.employee-crop-dialog{max-width:min(720px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body .modal-dialog.modal-sm{max-width:min(300px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body .modal-dialog.modal-lg{max-width:min(800px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+body .modal-dialog.modal-xl{max-width:min(1140px,var(--esco-popup-max-width,760px),calc(100vw - 24px))!important}
+@media(max-width:575.98px){body .modal-dialog.modal-fullscreen{margin:12px auto!important}}

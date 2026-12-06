@@ -1,0 +1,82 @@
+/* Classic ESCO admin appearance inspired by traditional CMS control panels. */
+html[data-theme=classic] body.esco-tabler{--esco-t-bg:#f0f0f1;--esco-t-card:#fff;--esco-t-ink:#1d2327;--esco-t-muted:#646970;--esco-t-line:#c3c4c7;--esco-t-soft:#dcdcde;--esco-t-nav:#1d2327;--esco-t-input:#fff;--esco-t-blue:#2271b1;--esco-t-blue-hover:#135e96;--bg:#f0f0f1;--text:#1d2327;--card-bg:#fff;--border-color:#c3c4c7;--accent:#2271b1;--blue:#2271b1;color-scheme:light}
+html[data-theme=classic] body.esco-tabler .app-shell{background:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .sidebar{width:200px;background:#1d2327!important;color:#f0f0f1;border:0}
+html[data-theme=classic] body.esco-tabler .sidebar .logo{color:#f0f0f1;border-bottom:1px solid #32373c}
+html[data-theme=classic] body.esco-tabler .sidebar .logo strong{color:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .sidebar .nav{padding:8px 0;gap:0}
+html[data-theme=classic] body.esco-tabler .sidebar .nav-link{min-height:38px;padding:9px 13px;border-radius:0;color:#c3c4c7;font-weight:500}
+html[data-theme=classic] body.esco-tabler .sidebar .nav-link:hover{background:#2c3338;color:#72aee6}
+html[data-theme=classic] body.esco-tabler .sidebar .nav-link.active{background:#2271b1;color:#fff}
+/* Keep every sidebar menu state inside the Classic dark palette. */
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav{background:#1d2327!important;color:#f0f0f1!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-link,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>summary{background:transparent!important;color:#c3c4c7!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-link:hover,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>summary:hover,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group[open]>summary{background:#32373c!important;color:#fff!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-link.active{background:#2271b1!important;color:#fff!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>.nav-submenu{background:#252b30!important;border:1px solid #3c434a!important;border-radius:2px!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>.nav-submenu>.nav-sub-link{background:transparent!important;color:#c3c4c7!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>.nav-submenu>.nav-sub-link:hover{background:#32373c!important;color:#fff!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>.nav-submenu>.nav-sub-link.active{background:#2271b1!important;color:#fff!important}
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-link:focus-visible,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-menu-group>summary:focus-visible,
+html[data-theme=classic] body.esco-tabler #sidebar.esco-admin-sidebar .nav-sub-link:focus-visible{outline:2px solid #72aee6;outline-offset:-2px}
+html[data-theme=classic] body.esco-tabler .sidebar .nav-icon{font-size:16px;color:inherit}
+html[data-theme=classic] body.esco-tabler .sidebar .sidebar-bottom{background:transparent;border-top:1px solid #32373c;border-radius:0;color:#c3c4c7;padding:12px 10px}
+html[data-theme=classic] body.esco-tabler .sidebar .sidebar-bottom small{color:#a7aaad}
+html[data-theme=classic] body.esco-tabler .topbar{min-height:42px;height:42px;padding:0 18px;background:#1d2327!important;border:0;color:#f0f0f1;box-shadow:none}
+html[data-theme=classic] body.esco-tabler .topbar :is(strong,a,.admin-label){color:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .topbar .admin-home-shortcut{border-color:#4f555a;color:#f0f0f1;background:transparent}
+html[data-theme=classic] body.esco-tabler .topbar .admin-home-shortcut:hover{background:#32373c}
+html[data-theme=classic] body.esco-tabler .topbar .admin-appearance-toggle{color:#f0f0f1!important;border-color:#4f555a!important}
+html[data-theme=classic] body.esco-tabler .esco-admin-topnav{background:#1d2327;border-top:1px solid #32373c}
+html[data-theme=classic] body.esco-tabler .esco-admin-topnav .nav-link{color:#c3c4c7}
+html[data-theme=classic] body.esco-tabler .esco-admin-topnav .nav-link:hover,html[data-theme=classic] body.esco-tabler .esco-admin-topnav .nav-link.active{background:#2271b1;color:#fff}
+html[data-theme=classic] body.esco-tabler .content{max-width:1600px;padding:22px 24px;background:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .admin-content .admin-card,html[data-theme=classic] body.esco-tabler .admin-content .panel,html[data-theme=classic] body.esco-tabler .admin-content .stat,html[data-theme=classic] body.esco-tabler .admin-content .company-card{background:#fff!important;color:#1d2327;border:1px solid #c3c4c7!important;border-radius:2px!important;box-shadow:none!important}
+html[data-theme=classic] body.esco-tabler .admin-content :is(h1,h2,h3,label){color:#1d2327}
+html[data-theme=classic] body.esco-tabler .admin-content .muted{color:#646970}
+html[data-theme=classic] body.esco-tabler .admin-content :is(a:not(.button-main):not(.button-plain),.hrm-table a){color:#2271b1}
+html[data-theme=classic] body.esco-tabler .admin-content .hrm-table{background:#fff;color:#1d2327}
+html[data-theme=classic] body.esco-tabler .admin-content .hrm-table th{background:#f6f7f7;color:#50575e;border-color:#c3c4c7}
+html[data-theme=classic] body.esco-tabler .admin-content .hrm-table td{color:#1d2327;border-color:#dcdcde}
+html[data-theme=classic] body.esco-tabler .admin-content .hrm-table tbody tr:nth-child(odd){background:#f6f7f7}
+html[data-theme=classic] body.esco-tabler .admin-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#fff;color:#1d2327;border-color:#8c8f94;border-radius:2px;box-shadow:none}
+html[data-theme=classic] body.esco-tabler .admin-content .button-plain{background:#f6f7f7;color:#2271b1;border:1px solid #2271b1;border-radius:2px;box-shadow:none}
+html[data-theme=classic] body.esco-tabler .admin-content .button-main{background:#2271b1!important;border:1px solid #2271b1!important;color:#fff!important;border-radius:2px;box-shadow:none}
+html[data-theme=classic] body.esco-tabler .admin-content .button-danger{border-radius:2px}
+html[data-theme=classic] body.esco-tabler .admin-appearance-panel{background:#fff;color:#1d2327;border:1px solid #c3c4c7;border-radius:2px;box-shadow:0 8px 24px #0003}
+html[data-theme=classic] body.esco-tabler .admin-appearance-panel :is(strong,label,span){color:#1d2327}
+html[data-theme=classic] body.esco-tabler .admin-style-choice{border-radius:2px;background:#f6f7f7;color:#1d2327}
+html[data-theme=classic] body.esco-tabler .admin-style-choice[aria-pressed=true]{background:#e7f2fa;border-color:#2271b1;box-shadow:inset 0 0 0 1px #2271b1}
+html[data-theme=classic] body.esco-tabler .admin-language-flag-grid>a{border-radius:2px}
+html[data-theme=classic] body.esco-tabler .admin-device-footer{background:#f0f0f1;color:#646970}
+html[data-theme=classic] body.esco-tabler-public{--esco-t-bg:#f0f0f1;--esco-t-card:#fff;--esco-t-ink:#1d2327;--esco-t-muted:#646970;--esco-t-line:#c3c4c7;--esco-t-soft:#e7e8ea;--esco-t-blue:#2271b1;--esco-t-blue-hover:#135e96;color-scheme:light}
+html[data-theme=classic] body.esco-tabler-public :is(.header,.panel,.tile,.card){background:#fff!important;color:#1d2327;border-color:#c3c4c7;border-radius:2px;box-shadow:none}
+html[data-theme=classic] body.esco-tabler-public :is(a,.header nav a){color:#2271b1}
+html[data-theme=classic] body.esco-tabler-public .btn:not(.secondary){background:#2271b1;color:#fff}
+
+/* Keep the account popover readable on the dark Classic admin bar. */
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-trigger{color:#f0f0f1;background:transparent;border-color:#4f555a;border-radius:3px}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-trigger:hover,
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-menu[open]>.esco-admin-account-trigger{background:#32373c;border-color:#646b72}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-trigger :is(.esco-admin-account-avatar,.esco-admin-account-name,.esco-admin-account-caret){color:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-avatar{background:#32373c;border:1px solid #4f555a}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel{width:min(560px,calc(100vw - 24px));background:#fff;color:#1d2327;border:1px solid #8c8f94;border-radius:3px;box-shadow:0 8px 24px #0004}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel :is(strong,span,small,label){color:#1d2327}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel a{color:#2271b1;text-decoration:none}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-account-heading{border-color:#dcdcde}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-language-options>a{background:#f6f7f7;border-color:#c3c4c7;border-radius:3px}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-language-options>a[aria-current=true]{background:#e7f2fa;border-color:#2271b1}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-account-link{border-color:#dcdcde;color:#2271b1}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-account-link:hover{background:#f0f0f1}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .esco-admin-account-logout{color:#a52828}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel>.admin-appearance-panel{background:transparent;color:#1d2327;border-color:#dcdcde;box-shadow:none}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .admin-appearance-panel :is(strong,label,span){color:#1d2327}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .admin-style-choice{background:#f6f7f7;border-color:#c3c4c7;color:#1d2327}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .admin-style-choice[aria-pressed=true]{background:#e7f2fa;border-color:#2271b1;color:#1d2327}
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .admin-appearance-menu,
+html[data-theme=classic] body.esco-tabler .topbar .esco-admin-account-panel .admin-appearance-display{color:#1d2327}

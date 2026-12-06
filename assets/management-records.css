@@ -1,0 +1,80 @@
+/* v0.9.29 管理記録 — grid/card constraints match Tabler layout. */
+.mr-page{width:100%;max-width:1460px;min-width:0;margin:0 auto}
+.mr-page .admin-card{padding:20px 22px;box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+.mr-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:15px}
+.mr-head h1{margin:0 0 6px}
+.mr-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mr-fields label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:13px;min-width:0}
+.mr-fields input,.mr-fields select,.mr-fields textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:40px;padding:9px 10px}
+.mr-fields .mr-wide{grid-column:1 / -1}
+.mr-form-actions{display:flex;justify-content:flex-end;gap:9px;align-items:center;flex-wrap:wrap}
+.mr-filter{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0;max-width:100%}
+.mr-filter label{display:grid;gap:5px;font-size:12px;color:var(--esco-t-muted,#64748b);flex:1 1 150px;min-width:130px}
+.mr-filter input,.mr-filter select{width:100%;min-width:0;box-sizing:border-box;min-height:39px}
+.mr-table{min-width:900px;width:100%;border-collapse:collapse}
+.mr-table td,.mr-table th{padding:10px 12px;vertical-align:middle}
+.mr-row-actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+.mr-row-actions button,.mr-row-actions a{min-width:64px;text-align:center;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:34px}
+.mr-row-actions form{margin:0}
+.mr-pill{font-size:11px;font-weight:700;display:inline-flex;white-space:nowrap;padding:5px 9px;border-radius:7px;background:#e8eef8;color:#24446c}
+.mr-pill.mr-state-new{background:#e6f0ff;color:#1b54a1}.mr-pill.mr-state-progress{background:#fff1cc;color:#80560f}.mr-pill.mr-state-done{background:#dbf7e8;color:#12623a}
+.mr-pill.high{background:#ffe2e6;color:#a01932}.mr-pill.medium{background:#ffefcc;color:#86550a}.mr-pill.low{background:#e3f4ef;color:#176c55}
+.mr-pill.demo{background:#eee7fa;color:#64409b}
+.mr-dialog{border:0;padding:0;border-radius:12px;width:min(1050px,calc(100vw - 28px));max-height:94vh;overflow:auto;background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#111);box-shadow:0 20px 75px #0005}
+.mr-dialog::backdrop{background:#0e1c325c}
+.mr-dialog header{padding:19px 22px;border-bottom:1px solid var(--esco-t-line,#d9e1eb);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mr-dialog .mr-body{padding:20px 22px;display:grid;gap:15px}
+.mr-dialog footer{padding:13px 22px;border-top:1px solid var(--esco-t-line,#d9e1eb);display:flex;justify-content:end;gap:9px}
+.mr-rich{border:1px solid var(--esco-t-line,#cbd5e1);border-radius:8px;overflow:hidden;min-width:0}
+.mr-tools{display:flex;flex-wrap:wrap;gap:6px;padding:7px;background:var(--esco-t-soft,#eef2f6);border-bottom:1px solid var(--esco-t-line,#cbd5e1)}
+.mr-tools button{min-width:32px;min-height:32px;padding:5px 9px;border-radius:5px;border:1px solid var(--esco-t-line,#cbd5e1);background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#1e293b);font-weight:700}
+.mr-editor{min-height:95px;max-height:300px;overflow:auto;padding:12px;background:var(--esco-t-input,#fff);color:var(--esco-t-ink,#172033);outline-offset:-2px;line-height:1.6}
+.mr-editor:empty:before{content:attr(data-placeholder);color:#8793a2}
+.mr-display{line-height:1.65;overflow-wrap:anywhere;max-width:100%}
+.mr-display p{margin:0 0 8px}
+.mr-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mr-detail-grid>div{min-width:0;padding:10px;border-radius:7px;background:var(--esco-t-soft,#f3f5f8)}
+.mr-detail-grid small{display:block;color:var(--esco-t-muted,#64748b);margin-bottom:4px}
+.mr-detail-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mr-detail-blocks>section{padding:14px;border:1px solid var(--esco-t-line,#ddd);border-radius:8px;min-width:0}
+.mr-comments{display:grid;gap:10px}
+.mr-comment{padding:13px;border:1px solid var(--esco-t-line,#ddd);border-radius:8px;background:var(--esco-t-card,#fff)}
+.mr-comment header{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:0;border:0;margin:0 0 7px}
+.mr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.mr-stat{border:1px solid var(--esco-t-line,#ddd);border-radius:9px;padding:16px;background:var(--esco-t-card,#fff)}
+.mr-stat strong{display:block;font-size:25px;font-weight:750}
+.mr-bars{display:grid;gap:7px}.mr-bars .bar{height:12px;min-width:2px;background:var(--esco-t-blue,#206bc4);border-radius:4px}
+@media(max-width:950px){.mr-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-detail-blocks{grid-template-columns:1fr}.mr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mr-fields,.mr-detail-grid{grid-template-columns:1fr}.mr-page .admin-card{padding:14px}.mr-dialog .mr-body,.mr-dialog header,.mr-dialog footer{padding:13px}.mr-row-actions{gap:4px}}
+
+/* v0.9.30 — accessible native pie charts, aligned statistic filters. */
+.mr-stat-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:100%}
+.mr-stat-filter select,.mr-stat-filter input{min-height:39px;max-width:100%;min-width:0}
+.mr-pie-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.mr-pie-grid>.admin-card{min-width:0}
+.mr-pie-grid h2{font-size:16px;margin:0 0 15px}
+.mr-pie-layout{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mr-pie-disc{width:min(180px,100%);aspect-ratio:1;flex:0 0 auto;border-radius:50%;border:2px solid var(--esco-t-card,#fff);box-shadow:0 0 0 1px var(--esco-t-line,#e2e8f0)}
+.mr-pie-legend{display:grid;gap:9px;width:100%;min-width:0}
+.mr-pie-legend-item{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px}
+.mr-pie-legend-item>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.mr-pie-legend-item strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mr-pie-legend-item small{font-weight:400;color:var(--esco-t-muted,#64748b)}
+.mr-pie-swatch{width:12px;height:12px;border-radius:3px}
+.mr-sort-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none;white-space:nowrap}
+.mr-sort-link:hover{text-decoration:underline;color:var(--esco-t-blue,#206bc4)}
+.mr-sort-arrow{font-size:12px;opacity:.75}
+@media(max-width:1100px){.mr-pie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.mr-pie-grid{grid-template-columns:1fr}.mr-stat-filter>*{flex:1 1 130px}.mr-stat-filter button{flex:0 0 auto}}
+
+/* v0.9.31: status labels use namespaced classes, never Tabler's .progress.
+   Reserve enough vertical space but do not inherit progress-bar dimensions. */
+.mr-page .mr-pill[class*="mr-state-"]{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:max-content;max-width:100%;height:auto;min-height:26px;
+ overflow:visible;line-height:1.35;flex:0 0 auto;
+ padding:5px 10px;border-radius:7px;white-space:nowrap;
+ font-size:11px;font-weight:700;
+}
+html[data-theme="dark"] .mr-page .mr-pill.mr-state-progress{background:#654616;color:#ffe8a6}
+html[data-theme="wood"] .mr-page .mr-pill.mr-state-progress{background:#f4dfae;color:#694116}

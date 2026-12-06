@@ -1,0 +1,56 @@
+/* v0.9.4: per-account appearance + system default. Admin CSS legacy values are
+   overridden without editing existing modules. Light remains exactly as v0.9.3. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.theme-switcher{margin:0;flex:none}
+.theme-switcher select{background:#fff;border:1px solid #cbd6e5;border-radius:8px;padding:7px 9px;color:#243b57;max-width:172px;font-size:12px;cursor:pointer}
+.top-right{flex-wrap:wrap}
+.account-row-actions{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.account-row-actions form{margin:0}
+.account-dialog label{display:grid;gap:6px}
+.account-dialog input,.account-dialog select{min-width:0;width:100%;box-sizing:border-box;border:1px solid #b8cadb;border-radius:8px;padding:10px;background:#fff;color:#1e314d;font:inherit}
+.account-dialog .quiz-dialog-form{width:100%}
+.account-dialog .quiz-dialog-body{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.account-dialog .quiz-dialog-body{grid-template-columns:1fr}.theme-switcher select{max-width:120px}.topbar{height:auto;min-height:72px;padding:11px}.top-right{gap:9px}}
+html[data-theme=dark]{color-scheme:dark;--bg:#0e1725;--navy:#0b1421;--text:#e5edf8;--muted:#a5b6cb;--border:#2b4059;--blue:#6a9ff3;--mint:#43cdb2;background:#0e1725;color:#e5edf8}
+html[data-theme=dark] body{background:#0e1725;color:#e5edf8}
+html[data-theme=dark] .sidebar,html[data-theme=dark] .topbar,html[data-theme=dark] .header,html[data-theme=dark] .panel,html[data-theme=dark] .tile,html[data-theme=dark] .company-card,html[data-theme=dark] .stat-card,html[data-theme=dark] .admin-card,html[data-theme=dark] .tabs a{background:#172538;border-color:#2b4059;color:#e5edf8;box-shadow:none}
+html[data-theme=dark] .header nav a,html[data-theme=dark] .header .brand,html[data-theme=dark] a,html[data-theme=dark] .logo,html[data-theme=dark] .person strong,html[data-theme=dark] .tile,html[data-theme=dark] .stat,html[data-theme=dark] .logo strong{color:#dceaff}
+html[data-theme=dark] a:hover{color:#90bcff}
+html[data-theme=dark] .nav-link,html[data-theme=dark] .nav-menu-group summary,html[data-theme=dark] .portal-nav-link{color:#b7c9df}
+html[data-theme=dark] .nav-link:hover,html[data-theme=dark] .nav-link.active,html[data-theme=dark] .nav-menu-group summary:hover,html[data-theme=dark] .portal-nav-link:hover{background:#29435f;color:#fff}
+html[data-theme=dark] .workspace,html[data-theme=dark] .sidebar-bottom,html[data-theme=dark] .box-note,html[data-theme=dark] .notice,html[data-theme=dark] .quiz-explanation-output,html[data-theme=dark] .reply{background:#20334a;border-color:#354b65;color:#dce9f8}
+html[data-theme=dark] .workspace strong,html[data-theme=dark] .sidebar-bottom p,html[data-theme=dark] .notice strong,html[data-theme=dark] .notice p{color:#bfd2eb}
+html[data-theme=dark] .muted,html[data-theme=dark] .subtitle,html[data-theme=dark] .small-desc,html[data-theme=dark] .menu-tree-label small,html[data-theme=dark] .stat-foot{color:#a8bad0}
+html[data-theme=dark] .panel h2,html[data-theme=dark] .admin-content h1,html[data-theme=dark] .admin-content h2,html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .admin-label{color:#f1f6fc}
+html[data-theme=dark] .hrm-table th,html[data-theme=dark] th{background:#20334a;color:#b8cbe2;border-color:#344961}
+html[data-theme=dark] .hrm-table td,html[data-theme=dark] td{color:#d5e5f7;border-color:#2d435c}
+html[data-theme=dark] tbody tr:hover,html[data-theme=dark] .menu-child-row{background:#1b3048}
+html[data-theme=dark] .menu-parent-row,html[data-theme=dark] .grouped-menu-table .menu-parent-row{background:#264266;border-color:#37577c}
+html[data-theme=dark] input:not([type=radio]):not([type=checkbox]),html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] .quiz-dialog-body input,html[data-theme=dark] .account-dialog input,html[data-theme=dark] .account-dialog select{background:#17283f!important;color:#f0f6fc!important;border-color:#45607e!important}
+html[data-theme=dark] ::placeholder{color:#9cb1cb}
+html[data-theme=dark] .button-plain,html[data-theme=dark] .outline-btn,html[data-theme=dark] .quiz-icon-close{background:#243850;color:#ecf4ff;border-color:#49627e}
+html[data-theme=dark] .button-main,html[data-theme=dark] .btn:not(.secondary){color:#fff;background:#336dc2}
+html[data-theme=dark] .btn.secondary{background:#264262;color:#eaf3ff}
+html[data-theme=dark] .sitefoot{border-color:#2a405a;color:#aec0d7}
+html[data-theme=dark] .portal-nav-group>.nav-submenu,html[data-theme=dark] .exam-actions-popover,html[data-theme=dark] .quiz-dialog{background:#182b42;border-color:#3a536e;color:#f0f7ff}
+html[data-theme=dark] .portal-nav-group>.nav-submenu a,html[data-theme=dark] .exam-actions-popover>a,html[data-theme=dark] .exam-actions-popover>button{color:#e4f0ff}
+html[data-theme=dark] .quiz-dialog-heading,html[data-theme=dark] .quiz-dialog-footer{background:#20334a;border-color:#3a536e}
+html[data-theme=dark] .quiz-dialog-body label,html[data-theme=dark] .quiz-dialog-body label:not(.quiz-enabled-line):not(.quiz-rich-toolbar label){color:#dfedfc}
+html[data-theme=dark] .quiz-rich-content{background:#182b42;border-color:#3c5978;color:#eaf4ff}
+html[data-theme=dark] .quiz-rich-toolbar{background:#243b54;border-color:#3c5978}
+html[data-theme=dark] .quiz-rich-toolbar button{background:#2c4765;border-color:#476789;color:#f2f6ff}
+html[data-theme=dark] .quiz-image-preview{background:#20334a;border-color:#3c5978}
+html[data-theme=dark] .quiz-choice span{background:#233a55;color:#e3efff;border-color:#45617e}
+html[data-theme=dark] .quiz-choice:hover span{background:#305078}
+html[data-theme=dark] .quiz-choice-row.quiz-choice-compact .quiz-choice:first-child input:checked+span{background:#164b3c;color:#d5ffea;border-color:#3cc28b}
+html[data-theme=dark] .quiz-choice-row.quiz-choice-compact .quiz-choice:last-child input:checked+span{background:#5b2c37;color:#ffe0e5;border-color:#ec7783}
+html[data-theme=dark] .quiz-result-mark.correct{background:#184a36;color:#b5f6d7}
+html[data-theme=dark] .quiz-result-mark.wrong{background:#502531;color:#ffd1d8}
+html[data-theme=dark] .quiz-status.is-on{background:#204f3d;color:#b5eccc}
+html[data-theme=dark] .quiz-status.is-off{background:#3b3543;color:#d5c7dc}
+html[data-theme=dark] .quiz-result-card.is-correct{border-left-color:#43c990}
+html[data-theme=dark] .quiz-result-card.is-wrong{border-left-color:#ea6c78}
+html[data-theme=dark] .hero{background:linear-gradient(130deg,#182e55,#284c83)}
+html[data-theme=dark] .tabs .selected{background:#285f9e;color:#fff}
+/* Print views are always white and preserve original document styling. */
+@media print{html[data-theme=dark]{color-scheme:light}html[data-theme=dark] body{background:white;color:black}}

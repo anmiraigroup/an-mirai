@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(_.*\.php|visa\.php|workforce\.php|content\.php|quiz_dashboard\.php|users_dashboard\.php)$">
+ Require all denied
+</FilesMatch>

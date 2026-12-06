@@ -1,0 +1,344 @@
+/* ESCO medical - scoped Tabler-compatible responsive UI, v0.9.43 */
+.med-page{--med-border:var(--esco-t-line,var(--tblr-border-color,#dce2eb));--med-bg:var(--esco-t-card,var(--tblr-bg-surface,#fff));--med-fg:var(--esco-t-ink,var(--tblr-body-color,#263347));--med-muted:var(--esco-t-muted,var(--tblr-secondary-color,#64748b));color:var(--med-fg);padding-bottom:2rem}
+.med-page *{box-sizing:border-box}
+.med-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.15rem}
+.med-heading h1,.med-heading h2{margin:0;font-weight:700;line-height:1.3}
+.med-heading h1{font-size:1.45rem}.med-heading h2{font-size:1.2rem}
+.med-heading p,.med-muted{color:var(--med-muted);font-size:.89rem}.med-heading p{margin:.35rem 0 0}
+.med-card{margin:0 0 1rem;background:var(--med-bg);border:1px solid var(--med-border);border-radius:12px;padding:1.1rem;min-width:0;box-shadow:0 1px 2px rgba(21,35,58,.035)}
+.med-card h2,.med-card h3{font-size:1.08rem;font-weight:700;margin:0 0 .9rem}
+.med-form,.med-form-grid{display:grid;gap:.85rem}.med-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.med-page label{display:flex;flex-direction:column;gap:.35rem;font-size:.9rem;font-weight:600;min-width:0}
+.med-page input:not([type=file]):not([type=hidden]),.med-page select,.med-page textarea{width:100%;min-width:0;padding:.55rem .65rem;border:1px solid var(--med-border);background:var(--med-bg);color:var(--med-fg);border-radius:7px;font:inherit;font-weight:400}
+.med-page input:focus-visible,.med-page select:focus-visible,.med-page textarea:focus-visible,.med-btn:focus-visible{outline:2px solid #206bc4;outline-offset:2px}
+.med-page input[type=file]{width:100%;max-width:100%;font-size:.87rem}
+.med-page [hidden]{display:none!important}.med-full{grid-column:1/-1}
+.med-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:normal;gap:.4rem;border:1px solid var(--med-border);background:var(--med-bg);color:var(--med-fg);border-radius:7px;padding:.48rem .8rem;min-height:36px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;text-align:center;line-height:1.3}
+.med-btn:hover{filter:brightness(.94);text-decoration:none}.med-primary{background:var(--esco-t-blue,#206bc4);color:#fff;border-color:var(--esco-t-blue,#206bc4)}.med-primary:hover{background:var(--esco-t-blue-hover,#1c5da8);border-color:var(--esco-t-blue-hover,#1c5da8);filter:none}.med-danger{color:#bd3038;border-color:#bd3038}.med-small{padding:.35rem .62rem;min-height:30px}
+.med-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.med-back{display:inline-block;margin:.2rem 0 1rem;font-weight:600}
+.med-worker-label{margin:0 0 .9rem}
+.med-filter{display:grid;grid-template-columns:minmax(180px,2fr) minmax(160px,1fr) auto;gap:.8rem;align-items:end}.med-filter .med-btn{margin-bottom:0}
+.med-stat-filter{grid-template-columns:1fr 1fr minmax(180px,2fr) auto}
+.med-table-scroll{width:100%;overflow:auto}.med-table{width:100%;border-collapse:collapse;font-size:.86rem}.med-table th,.med-table td{padding:.63rem .55rem;vertical-align:middle;border-bottom:1px solid var(--med-border);text-align:left}.med-table thead th{white-space:nowrap;color:var(--med-muted);font-size:.79rem;font-weight:700}.med-table tfoot th{background:var(--tblr-bg-surface-secondary,rgba(120,130,160,.06))}.med-table .med-money{text-align:right;white-space:nowrap}.med-block{display:block}
+.med-pill{border-radius:99px;display:inline-flex;align-items:center;padding:.23rem .5rem;font-size:.77rem;white-space:nowrap;font-weight:700}
+.med-blue{background:rgba(30,108,205,.12);color:#1765b7}.med-cyan{background:rgba(0,130,152,.12);color:#077789}.med-orange{background:rgba(194,123,20,.14);color:#a16b11}.med-green{background:rgba(31,148,98,.12);color:#198553}.med-red{background:rgba(195,45,62,.13);color:#b52d45}.med-neutral{background:rgba(110,125,150,.12);color:#617082}
+.med-info{display:grid;grid-template-columns:155px minmax(0,1fr);gap:.6rem;margin:0}.med-info dt{color:var(--med-muted);font-weight:500}.med-info dd{margin:0;overflow-wrap:anywhere}
+.med-alert{border-radius:8px;padding:.9rem 1rem;margin:.7rem 0 1rem}.med-alert p{margin:.5rem 0 0}.med-alert-red{background:rgba(202,44,58,.09);border:1px solid rgba(202,44,58,.22)}.med-alert-green{background:rgba(32,164,98,.09);border:1px solid rgba(32,164,98,.22)}
+.med-details{border-top:1px solid var(--med-border);padding-top:.8rem;margin-top:.8rem}.med-details summary{cursor:pointer;font-weight:600;margin-bottom:.7rem}.med-details .med-form-grid{margin-top:.8rem}
+.med-upload{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1rem 0 0}.med-files{display:flex;gap:.5rem;flex-wrap:wrap}.med-file{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:.45rem .65rem;border:1px solid var(--med-border);border-radius:7px;font-size:.85rem}
+.med-delete{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--med-border)}.med-events{display:grid;gap:.45rem;font-size:.84rem}.med-events time{font-variant-numeric:tabular-nums;color:var(--med-muted)}
+.med-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 0 1rem}.med-tile{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.35rem;background:var(--med-bg);border:1px solid var(--med-border);border-radius:10px;padding:.9rem;min-height:85px;min-width:0}.med-tile small{color:var(--med-muted);font-weight:500}.med-tile strong{font-size:1.17rem;overflow-wrap:anywhere;line-height:1.35}.med-dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.med-dashboard-stats .med-tile strong{font-size:1.55rem}.med-stat-dot{position:absolute;width:7px;height:7px;border-radius:50%;right:1rem;top:1.1rem}
+.med-dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.med-progress-row{margin:0 0 .8rem}.med-progress-title{display:flex;justify-content:space-between;gap:.5rem;font-size:.84rem;margin-bottom:.25rem}.med-progress{height:9px;background:rgba(120,135,160,.13);border-radius:9px;overflow:hidden}.med-progress>span{display:block;height:100%;border-radius:9px;min-width:0;background:#206bc4}.med-progress>span.med-red{background:#ca3447}.med-progress>span.med-orange{background:#d89a34}.med-progress>span.med-green{background:#25946a}.med-progress>span.med-cyan{background:#0784a3}
+.med-trend{display:flex;align-items:end;justify-content:space-between;gap:.8rem;height:180px;padding:.6rem .1rem .1rem}.med-trend-item{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:.25rem;font-size:.8rem}.med-trend-bar{height:125px;width:100%;max-width:55px;display:flex;align-items:flex-end;background:rgba(120,135,160,.09);border-radius:6px 6px 0 0;overflow:hidden}.med-trend-bar span{display:block;background:#206bc4;width:100%;min-height:0;border-radius:5px 5px 0 0}.med-trend-item small{color:var(--med-muted)}
+.med-public{max-width:1080px;margin:1.25rem auto;padding:0 1rem 2rem}.med-public .med-card{background:var(--med-bg)}.med-privacy{margin:1.2rem 0;font-size:.79rem}
+@media(max-width:850px){.med-dashboard-grid{grid-template-columns:1fr}.med-stat-filter{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.med-page .med-heading{gap:.65rem}.med-page .med-heading h1{font-size:1.26rem}.med-page .med-form-grid,.med-page .med-filter,.med-page .med-stat-filter{grid-template-columns:1fr}.med-page .med-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.med-page .med-card{padding:.85rem}.med-page .med-actions{width:100%}.med-page .med-actions .med-btn{flex:1}.med-page .med-btn{font-size:.84rem}.med-page .med-info{grid-template-columns:1fr;gap:.2rem}.med-page .med-info dd{margin-bottom:.6rem}.med-page .med-table th,.med-page .med-table td{padding:.58rem .45rem}.med-page .med-heading p{font-size:.83rem}}
+.med-inline-edit{min-width:90px;position:relative}.med-inline-edit summary{cursor:pointer;color:#206bc4;font-weight:600}.med-visit-edit{position:relative;width:210px;max-width:75vw;padding:.7rem 0}.med-visit-edit label{font-size:.8rem}.med-visit-edit input,.med-visit-edit textarea{font-size:.83rem}
+/* v0.9.44: compact responsive per-receipt timeline */
+.med-page .med-summary-grid .med-tile:first-child strong{font-size:clamp(.97rem,2vw,1.23rem);font-variant-numeric:tabular-nums}
+.med-page .med-summary-grid .med-progress{margin-top:.4rem}
+.med-page .med-alert-yellow{background:rgba(229,170,45,.12);border:1px solid rgba(220,156,36,.35)}
+.med-page .med-create-timeline{background:var(--tblr-bg-surface-secondary,rgba(120,135,160,.055));box-shadow:none;margin:.3rem 0 .5rem;padding:1rem}
+.med-page .med-create-timeline h3{margin:0 0 .35rem}
+.med-page .med-create-timeline .med-muted{margin:.25rem 0 .8rem}
+.med-page .med-timeline{display:grid;gap:.35rem;padding-left:.4rem;min-width:0}
+.med-page .med-timeline-entry{display:grid;grid-template-columns:15px minmax(0,1fr);gap:.35rem;position:relative;min-width:0}
+.med-page .med-timeline-entry:not(:last-child):before{content:"";position:absolute;top:1.25rem;bottom:-.6rem;left:6px;width:2px;background:var(--med-border)}
+.med-page .med-timeline-dot{position:relative;z-index:1;width:12px;height:12px;border:3px solid #206bc4;background:var(--med-bg);border-radius:50%;margin-top:1rem}
+.med-page .med-timeline-box{border:1px solid var(--med-border);border-radius:10px;background:var(--med-bg);padding:.8rem;min-width:0;margin-bottom:.6rem}
+.med-page .med-entry-heading{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin-bottom:.65rem}
+.med-page .med-entry-heading strong{font-size:.86rem}
+.med-page .med-entry-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.med-page .med-entry-fields label{font-size:.79rem;gap:.25rem;font-weight:600}
+.med-page .med-entry-fields input,.med-page .med-entry-fields select{font-size:.84rem!important;padding:.43rem .48rem!important;min-height:34px}
+.med-page .med-entry-fields .med-full{grid-column:1/-1}
+.med-page .med-entry-readonly{display:flex;align-items:center;gap:.4rem .9rem;flex-wrap:wrap;font-size:.84rem}
+.med-page .med-entry-readonly strong{font-variant-numeric:tabular-nums}
+.med-page .med-timeline-actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.25rem 0 .5rem}
+.med-page .med-upload-message{font-size:.78rem;color:var(--med-muted)}
+.med-page .med-upload button:disabled{opacity:.55;cursor:wait}
+.med-page .med-card .med-entry-fields input[type=number]{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.med-page .med-entry-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.med-page .med-entry-fields{grid-template-columns:1fr 1fr;gap:.5rem}.med-page .med-timeline-box{padding:.6rem}.med-page .med-entry-fields label:nth-child(3),.med-page .med-entry-fields label:last-child{grid-column:1/-1}.med-page .med-create-timeline{padding:.6rem}.med-page .med-timeline-actions{flex-direction:column;align-items:stretch}.med-page .med-timeline-actions .med-btn{width:100%}}
+@media(max-width:370px){.med-page .med-entry-fields{grid-template-columns:1fr}}
+
+/* v0.9.48 - compact expense editor and document/log tables */
+.med-page .med-filter{grid-template-columns:minmax(180px,2fr) minmax(145px,1fr) minmax(145px,1fr) minmax(110px,.8fr) auto}
+.med-page .med-entry-fields.med-entry-compact{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,1fr) minmax(190px,2fr);align-items:end;gap:.65rem}
+.med-page .med-entry-fields.med-entry-compact .med-note-field{grid-column:auto}
+.med-page .med-expense-status-readonly{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.med-page .med-expense-status-readonly small,.med-page .med-entry-summary small{font-size:.78rem;color:var(--med-muted);display:block;margin-bottom:.2rem}
+.med-page .med-entry-summary{display:grid;grid-template-columns:1fr 1fr 2fr;align-items:start;gap:.75rem}
+.med-page .med-entry-summary>div{min-width:0}.med-page .med-entry-note{overflow-wrap:anywhere}
+.med-page .med-documents-table th,.med-page .med-log-table th{white-space:nowrap}
+.med-page .med-documents-table .med-doc-name{font-weight:600;min-width:200px;max-width:340px;overflow-wrap:anywhere}
+.med-page .med-documents-table td:nth-child(2),.med-page .med-documents-table td:nth-child(3),.med-page .med-log-table td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.med-page .med-file-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.med-page .med-file-actions form{margin:0}
+.med-page .med-file-replace{position:relative}
+.med-page .med-file-replace summary{list-style:none;cursor:pointer}
+.med-page .med-file-replace summary::-webkit-details-marker{display:none}
+.med-page .med-file-replace[open] form{position:relative;min-width:220px;display:grid;gap:.5rem;margin-top:.4rem;padding:.55rem;border:1px solid var(--med-border);border-radius:8px;background:var(--med-bg)}
+.med-page .med-log-table td:nth-child(2){white-space:nowrap}
+.med-page .med-log-table td:last-child{min-width:200px;overflow-wrap:anywhere}
+.med-page .med-log-detail{display:block;color:var(--med-muted);font-size:.8rem;margin-top:.2rem;white-space:normal}
+@media(max-width:1050px){.med-page .med-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.med-page .med-filter>label:first-child{grid-column:1/-1}}
+@media(max-width:700px){.med-page .med-entry-fields.med-entry-compact{grid-template-columns:repeat(2,minmax(0,1fr))}.med-page .med-entry-fields.med-entry-compact .med-note-field{grid-column:1/-1}.med-page .med-entry-summary{grid-template-columns:1fr 1fr}.med-page .med-entry-summary .med-entry-note{grid-column:1/-1}}
+@media(max-width:640px){.med-page .med-filter{grid-template-columns:1fr}.med-page .med-filter>label:first-child{grid-column:auto}}
+@media(max-width:390px){.med-page .med-entry-fields.med-entry-compact{grid-template-columns:1fr}}
+
+/* v0.9.222: align expense title, amount, status and note in one row */
+.med-page .med-timeline-box{container-type:inline-size}
+.med-page .med-expense-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.45fr);align-items:stretch;gap:.55rem;min-width:0}
+.med-page .med-expense-row>*{min-width:0;margin:0}
+.med-page .med-expense-row>label{display:flex;flex-direction:column;justify-content:flex-end;gap:.28rem;font-size:.77rem;font-weight:650}
+.med-page .med-expense-row>label input,.med-page .med-expense-row>label select{width:100%;min-width:0;min-height:36px}
+.med-page .med-expense-title{display:flex;align-items:flex-end;justify-content:flex-start;gap:.45rem;min-width:0;padding-bottom:.5rem}
+.med-page .med-expense-title strong{font-size:.84rem;line-height:1.35;overflow-wrap:anywhere}
+.med-page .med-expense-title .med-btn{flex:none;padding:.28rem .42rem;font-size:.74rem}
+.med-page .med-expense-row>div:not(.med-expense-title){display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.28rem;min-width:0}
+.med-page .med-expense-row>div>small{color:var(--med-muted);font-size:.76rem;line-height:1.3}
+.med-page .med-expense-row>div>strong,.med-page .med-expense-row .med-entry-note>span{font-size:.86rem;line-height:1.4;overflow-wrap:anywhere}
+.med-page .med-expense-row .med-expense-subvalue{font-size:.72rem}
+.med-page .med-expense-row .med-expense-status-readonly{align-items:flex-start;justify-content:flex-end}
+.med-page .med-expense-row .med-received-field{grid-column:1/-1;max-width:420px}
+.med-page .med-expense-row .med-received-field[hidden]{display:none!important}
+@media(max-width:800px){.med-page .med-expense-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:460px){.med-page .med-expense-row{grid-template-columns:minmax(0,1fr)}.med-page .med-expense-title{min-height:34px}}
+
+/* v0.9.223: compact status control and right-aligned remove action */
+.med-page .med-expense-row-edit{grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.45fr) 30px;align-items:end;gap:.45rem}
+.med-page .med-expense-row-edit .med-expense-status-label{position:relative}
+.med-page .med-expense-row-edit .med-expense-status-label>.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.med-page .med-expense-row-edit .med-expense-status-label select{margin-top:auto}
+.med-page .med-expense-row-action{display:flex;align-items:flex-end;justify-content:flex-end}
+.med-page .med-expense-row-action .med-btn{white-space:nowrap}
+.med-page .med-expense-row-action .med-expense-remove{display:grid;place-items:center;width:28px;min-width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font-size:21px;font-weight:500;line-height:1}
+.med-page .med-expense-status-readonly{min-height:36px}
+@media(max-width:800px){.med-page .med-expense-row-edit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.med-page .med-expense-row-action{grid-column:2;justify-content:flex-end}}
+@media(max-width:460px){.med-page .med-expense-row-edit{grid-template-columns:minmax(0,1fr)}.med-page .med-expense-row-action{grid-column:1;justify-content:flex-end}}
+@container (min-width:461px) and (max-width:740px){.med-page .med-expense-row{gap:.4rem}.med-page .med-expense-row-edit{grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.45fr) 28px}.med-page .med-expense-row>label{font-size:.72rem}.med-page .med-expense-row>label input,.med-page .med-expense-row>label select{font-size:.76rem!important;padding:.35rem .4rem!important}.med-page .med-expense-title strong{font-size:.77rem}.med-page .med-expense-row-action .med-expense-remove{width:25px;min-width:25px;height:25px;min-height:25px}}
+/* v0.9.226: group each expense row into a heading and aligned fields. */
+.med-page .med-expense-card{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;min-width:0}
+.med-page .med-expense-row-edit{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:.65rem}
+.med-page .med-expense-card-heading{display:flex;align-items:center;justify-content:flex-start;gap:.65rem;min-width:0}
+.med-page .med-expense-card-heading>strong{font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+.med-page .med-expense-new-status{flex:none}
+.med-page .med-expense-card-heading .med-expense-remove{display:grid;place-items:center;flex:none;width:30px;min-width:30px;height:30px;min-height:30px;margin-left:auto;padding:0;border-radius:8px}
+.med-page .med-expense-fields-grid{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(120px,.75fr) minmax(200px,1.5fr);align-items:end;gap:.7rem;min-width:0}
+.med-page .med-expense-fields-grid>*{min-width:0;margin:0}
+.med-page .med-expense-fields-grid>label{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;font-size:.78rem;font-weight:650}
+.med-page .med-expense-fields-grid>label input,.med-page .med-expense-fields-grid>label select{width:100%;min-width:0;min-height:38px}
+.med-page .med-expense-fields-grid .med-expense-status-readonly{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:calc(38px + 1.2em);padding:0}
+.med-page .med-expense-fields-grid .med-expense-status-readonly:before,.med-page .med-expense-status-label:before{content:"";display:block;flex:none;height:1.2em}
+.med-page .med-expense-fields-grid .med-entry-note{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem}
+.med-page .med-expense-fields-grid .med-entry-note>span,.med-page .med-expense-fields-grid .med-expense-value>strong{font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
+.med-page .med-expense-fields-grid .med-entry-note>small,.med-page .med-expense-fields-grid .med-expense-value>small{color:var(--med-muted);font-size:.77rem;line-height:1.3}
+.med-page .med-expense-fields-grid .med-expense-subvalue{font-size:.72rem!important}
+.med-page .med-expense-status-label>.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.med-page .med-expense-status-label select{margin:0!important}
+.med-page .med-entry-fields .med-received-field{grid-column:1/-1;max-width:420px}
+.med-page .med-entry-fields .med-received-field[hidden]{display:none!important}
+.med-page .med-form-readonly input:disabled,.med-page .med-form-readonly select:disabled,.med-page .med-form-readonly textarea:disabled{opacity:1;color:var(--med-fg);background:var(--tblr-bg-surface-secondary,rgba(120,130,160,.055));cursor:default}
+@container (min-width:461px) and (max-width:740px){.med-page .med-expense-fields-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.med-page .med-expense-fields-grid .med-note-field,.med-page .med-expense-fields-grid .med-entry-note{grid-column:1/-1}}
+@media(max-width:460px){.med-page .med-expense-fields-grid{grid-template-columns:minmax(0,1fr)}.med-page .med-expense-fields-grid .med-note-field,.med-page .med-expense-fields-grid .med-entry-note{grid-column:1}.med-page .med-expense-fields-grid .med-expense-status-readonly{min-height:unset;padding:0}.med-page .med-expense-fields-grid .med-expense-status-readonly:before,.med-page .med-expense-status-label:before{display:none}}
+.med-page .med-expense-fields-simple{grid-template-columns:minmax(150px,.9fr) minmax(200px,1.5fr)}
+.med-page .med-expense-fields-simple .med-expense-value{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem}
+@container (min-width:461px) and (max-width:740px){.med-page .med-expense-fields-simple{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.med-page .med-expense-fields-simple .med-entry-note{grid-column:auto}}
+@media(max-width:460px){.med-page .med-expense-fields-simple{grid-template-columns:minmax(0,1fr)}}
+
+/* v0.9.221: structured member medical report form */
+.med-page .med-new-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.34fr);align-items:start;gap:1rem}
+.med-page .med-new-form-card{padding:1.15rem;min-width:0}
+.med-page .med-new-form-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.95rem;padding-bottom:.75rem;border-bottom:1px solid var(--med-border)}
+.med-page .med-new-form-heading h2{margin:0 0 .25rem;font-size:1.2rem}
+.med-page .med-new-form-heading p{margin:0;overflow-wrap:anywhere}
+.med-page .med-new-report-form{gap:.9rem}
+.med-page .med-new-section{border:1px solid var(--med-border);border-radius:11px;padding:.95rem;background:var(--med-bg);min-width:0}
+.med-page .med-new-section-heading{display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem}
+.med-page .med-new-section-heading>span{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;background:rgba(32,107,196,.12);color:#206bc4;font-size:.82rem;font-weight:800}
+.med-page .med-new-section-heading h3{margin:0;font-size:1rem;font-weight:750}
+.med-page .med-new-section>.med-muted{margin:-.3rem 0 .75rem;font-size:.82rem}
+.med-page .med-new-section .med-form-grid{gap:.75rem}
+.med-page .med-new-section textarea{min-height:92px;resize:vertical}
+.med-page .med-treatment-picker{margin:.85rem 0 0;padding:0;border:0;min-width:0}
+.med-page .med-treatment-picker legend{margin-bottom:.45rem;font-size:.88rem;font-weight:700}
+.med-page .med-treatment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.med-page .med-treatment-card{position:relative;display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:.6rem!important;padding:.75rem;border:1px solid var(--med-border);border-radius:9px;background:var(--med-bg);cursor:pointer}
+.med-page .med-treatment-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.med-page .med-treatment-radio{display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border:1.5px solid #8b98a9;border-radius:50%}
+.med-page .med-treatment-card input:checked+.med-treatment-radio{border-color:#206bc4}
+.med-page .med-treatment-card input:checked+.med-treatment-radio:after{content:"";width:8px;height:8px;border-radius:50%;background:#206bc4}
+.med-page .med-treatment-card:has(input:checked){border-color:#206bc4;background:rgba(32,107,196,.055);box-shadow:0 0 0 1px rgba(32,107,196,.12)}
+.med-page .med-treatment-card strong,.med-page .med-treatment-card small{display:block}
+.med-page .med-treatment-card strong{font-size:.87rem}
+.med-page .med-treatment-card small{margin-top:.2rem;color:var(--med-muted);font-size:.78rem;font-weight:400;line-height:1.4}
+.med-page .med-new-upload{display:grid;gap:.45rem;padding:.85rem;border:1px dashed var(--med-border);border-radius:10px;background:var(--tblr-bg-surface-secondary,rgba(120,135,160,.04))}
+.med-page .med-new-upload label{font-weight:700}
+.med-page .med-new-upload small{font-size:.79rem}
+.med-page .med-new-form-actions{padding-top:.15rem}
+.med-page .med-new-form-actions .med-primary{min-width:150px}
+.med-page .med-new-sidebar{display:grid;gap:1rem;min-width:0}
+.med-page .med-new-process-card,.med-page .med-new-privacy-card{padding:1rem}
+.med-page .med-new-process-card h3,.med-page .med-new-privacy-card h3{margin:0 0 .75rem;font-size:.98rem}
+.med-page .med-process-steps{list-style:none;display:grid;gap:.9rem;margin:0;padding:0}
+.med-page .med-process-steps li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:.6rem;align-items:start}
+.med-page .med-process-steps li:not(:last-child):after{content:"";position:absolute;left:13px;top:29px;bottom:-12px;width:2px;background:var(--med-border)}
+.med-page .med-process-steps li>span{z-index:1;display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--med-border);border-radius:50%;background:var(--med-bg);color:var(--med-muted);font-size:.78rem;font-weight:750}
+.med-page .med-process-steps li.is-current>span{border-color:#206bc4;background:#206bc4;color:#fff}
+.med-page .med-process-steps strong,.med-page .med-process-steps small{display:block}
+.med-page .med-process-steps strong{padding-top:.15rem;font-size:.84rem}
+.med-page .med-process-steps small{margin-top:.2rem;color:var(--med-muted);font-size:.77rem;line-height:1.45}
+.med-page .med-new-privacy-card{border-color:rgba(32,107,196,.2);background:rgba(32,107,196,.035)}
+.med-page .med-new-privacy-card h3{color:#206bc4}
+.med-page .med-new-privacy-card p{margin:0;color:var(--med-muted);font-size:.81rem;line-height:1.55}
+@media(max-width:900px){.med-page .med-new-layout{grid-template-columns:minmax(0,1fr)}.med-page .med-new-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.med-page .med-new-form-card{padding:.8rem}.med-page .med-new-section{padding:.75rem}.med-page .med-new-sidebar{grid-template-columns:1fr}.med-page .med-treatment-options{grid-template-columns:1fr}.med-page .med-new-form-actions .med-primary{min-width:0}}
+
+/* ESCO medical v0.9.49: section toggle and privacy-safe in-page preview */
+.med-page .med-detail-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem;margin:0 0 .15rem}
+.med-page .med-detail-left,.med-page .med-detail-right{min-width:0}
+.med-page .med-detail-timeline{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.med-page .med-detail-timeline>.med-section-head{flex:none}
+.med-page .med-detail-timeline>.med-collapsible-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+@media(max-width:850px){.med-page .med-detail-columns{grid-template-columns:minmax(0,1fr)}.med-page .med-detail-timeline{height:auto!important;min-height:0}.med-page .med-detail-timeline>.med-collapsible-body{overflow:visible;max-height:none}}
+.med-page .med-progress-link{color:inherit;text-decoration:none;align-self:flex-start;cursor:pointer}
+.med-page .med-progress-link:hover{text-decoration:underline}
+.med-page .med-section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;margin:0 0 .9rem}
+.med-page .med-section-head h3{margin:0;min-width:0}
+.med-page .med-section-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.med-page .med-collapse-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;background:var(--med-bg);color:var(--med-fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--med-border);border-radius:7px;min-height:34px;min-width:90px;padding:.3rem .55rem}
+.med-page .med-collapse-toggle:hover{background:var(--tblr-bg-surface-secondary,rgba(120,130,160,.10))}
+.med-page .med-collapse-toggle:focus-visible{outline:2px solid #206bc4;outline-offset:2px}
+.med-page .med-collapsible-body[hidden]{display:none!important}
+.med-page .med-entry-fields.med-entry-compact .med-received-field{grid-column:1/-1;max-width:360px;background:var(--tblr-bg-surface-secondary,rgba(120,130,160,.05));border-radius:8px;padding:.55rem}
+.med-page .med-checkline{flex-direction:row;align-items:center;gap:.6rem}
+.med-page .med-checkline input[type=checkbox]{width:auto;min-width:16px;height:16px}
+.med-page .med-preview-dialog{box-sizing:border-box;width:min(96vw,960px);max-width:960px;height:min(90dvh,850px);max-height:90dvh;overflow:hidden;position:fixed;margin:auto;padding:0;border:1px solid var(--med-border);border-radius:12px;background:var(--med-bg);color:var(--med-fg);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.med-page .med-preview-dialog::backdrop{background:rgba(13,22,37,.75)}
+.med-page .med-preview-dialog[open]{display:flex;flex-direction:column}
+.med-page .med-preview-head{display:flex;align-items:center;gap:.6rem;justify-content:space-between;padding:.7rem .85rem;border-bottom:1px solid var(--med-border);min-height:52px}
+.med-page .med-preview-head strong{font-size:.86rem;overflow-wrap:anywhere;min-width:0;line-height:1.4}
+.med-page .med-preview-content{display:flex;flex:1;min-height:0;align-items:center;justify-content:center;background:var(--tblr-bg-surface-secondary,rgba(120,130,160,.05))}
+.med-page .med-preview-content img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
+.med-page .med-preview-content iframe{display:block;border:0;height:100%;width:100%;background:#fff}
+.med-page .med-preview-content [hidden]{display:none!important}
+@media(max-width:640px){.med-page .med-section-head h3{font-size:.94rem}.med-page .med-section-controls{margin-left:auto}.med-page .med-collapse-toggle{min-width:78px}.med-page .med-preview-dialog{width:98vw;max-height:94dvh;height:94dvh}}
+
+/* v0.9.50: workflow popup and icon-only collapsible panels. */
+.med-page .med-status-trigger{border:1px solid currentColor;cursor:pointer;align-self:flex-start;gap:.4rem;font:inherit;font-size:.81rem;font-weight:700;min-height:33px}
+.med-page .med-status-trigger:hover{filter:brightness(.93)}
+.med-page .med-status-trigger:focus-visible{outline:2px solid #206bc4;outline-offset:2px}
+.med-page .med-status-dialog{width:min(92vw,510px);max-width:510px;margin:auto;padding:1.15rem;border:1px solid var(--med-border);border-radius:12px;background:var(--med-bg);color:var(--med-fg);box-shadow:0 24px 65px rgba(0,0,0,.26)}
+.med-page .med-status-dialog::backdrop{background:rgba(15,23,42,.60)}
+.med-page .med-status-form h3{margin:0}
+.med-page .med-status-form{min-width:0}
+.med-page .med-collapse-toggle{min-width:34px!important;width:34px;height:34px;padding:0!important;gap:0}
+.med-page .med-collapse-toggle [data-med-toggle-icon]{font-size:1.15rem;line-height:1}
+.med-page .med-gallery-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.5rem 0 1rem}
+.med-page .med-gallery-toolbar label{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.82rem}
+.med-page .med-gallery-toolbar input[type=range]{width:140px;accent-color:#206bc4;cursor:pointer;padding:0;border:none}
+.med-page .med-gallery-toolbar output{min-width:52px;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--med-muted)}
+.med-page .med-thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(114px,var(--med-thumb-size)),1fr));gap:.65rem;align-items:stretch}
+.med-page .med-thumb-card{min-width:0;display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--med-border);border-radius:9px;padding:.55rem;background:var(--med-bg)}
+.med-page .med-thumb-open{border:1px solid var(--med-border);background:var(--tblr-bg-surface-secondary,rgba(120,135,160,.07));border-radius:7px;width:100%;height:var(--med-thumb-size);min-width:0;display:flex;justify-content:center;align-items:center;cursor:zoom-in;overflow:hidden;padding:0}
+.med-page .med-thumb-open:hover{outline:2px solid #206bc4;outline-offset:1px}
+.med-page .med-thumb-open img{display:block;width:100%;height:100%;object-fit:contain}
+.med-page .med-thumb-pdf{display:flex;flex-direction:column;gap:.25rem;align-items:center;font-size:1.3rem;font-weight:700;color:#c44747}
+.med-page .med-thumb-meta{display:flex;flex-direction:column;gap:.25rem;min-width:0;font-size:.78rem;overflow-wrap:anywhere}
+.med-page .med-thumb-meta strong{font-size:.76rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.med-page .med-thumb-meta small{font-size:.71rem;color:var(--med-muted)}
+.med-page .med-thumb-delete{margin-top:auto}.med-page .med-thumb-delete .med-btn{width:100%}
+.med-page .med-preview-controls{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+.med-page .med-preview-controls [data-med-preview-count]{min-width:44px;text-align:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+.med-page .med-preview-content{overflow:auto;min-height:0}
+.med-page .med-preview-content img{max-width:100%;max-height:100%;object-fit:contain;flex-shrink:0}
+.med-page .med-preview-footer{display:flex;justify-content:flex-end;padding:.35rem .85rem;border-top:1px solid var(--med-border)}
+.med-page .med-preview-footer label{display:flex;flex-direction:row;align-items:center;gap:.4rem;font-size:.78rem;font-weight:500}
+.med-page .med-preview-footer input[type=range]{width:130px;padding:0;border:none}
+.med-page .med-preview-footer output{font-variant-numeric:tabular-nums;min-width:36px}
+.med-page .med-received-confirm{display:flex;align-items:flex-end;gap:.7rem;flex-wrap:wrap;padding:.8rem;margin:.8rem 0;border:1px solid var(--med-border);border-radius:8px}
+.med-page .med-received-confirm>span{font-size:.85rem;align-self:center;flex:1 1 140px}
+.med-page .med-received-confirm label{flex:1 1 180px;font-size:.8rem}
+.med-page .med-received-confirm select{min-width:150px}
+@media(max-width:640px){.med-page .med-gallery-toolbar label{width:100%}.med-page .med-thumb-grid{grid-template-columns:repeat(auto-fill,minmax(max(108px,var(--med-thumb-size)),1fr))}.med-page .med-preview-head{gap:.3rem}.med-page .med-preview-controls{gap:.2rem}.med-page .med-preview-controls .med-btn{padding:.25rem .4rem;min-height:30px}.med-page .med-preview-head strong{font-size:.76rem}}
+
+/* v0.9.51 – responsive tables, quick treatment, document upload and filtered logs */
+.med-page .med-symptom-short{min-width:180px;max-width:300px;overflow-wrap:anywhere;line-height:1.45;font-size:.84rem}
+.med-page .med-treatment-quick{display:flex;align-items:end;flex-wrap:wrap;gap:.7rem;padding:.85rem;margin:0 0 1rem;border:1px solid var(--med-border);border-radius:9px}
+.med-page .med-treatment-quick label{flex:1 1 200px}.med-page .med-treatment-quick .med-btn{flex:0 0 auto}
+.med-page .med-upload-split{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.8rem;padding:1rem;border:1px dashed var(--med-border);border-radius:10px}
+.med-page .med-upload-split .med-upload-file-label{min-width:0}.med-page .med-upload-split .med-upload-submit{align-self:end}
+.med-page .med-upload-split .med-upload-message{grid-column:1/-1}
+.med-page .med-log-filter{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr)) auto auto;gap:.6rem;align-items:end;margin:0 0 1rem}
+.med-page .med-log-detail{display:inline;color:inherit;font-size:inherit;margin:0;white-space:normal}
+.med-page .med-log-table td:last-child{line-height:1.45;overflow-wrap:anywhere}
+.med-page .med-log-pager{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 .2rem}
+@media(max-width:920px){.med-page .med-log-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.med-page .med-upload-split{grid-template-columns:1fr}.med-page .med-upload-split .med-btn{width:100%}.med-page .med-log-filter{grid-template-columns:1fr 1fr}.med-page .med-log-filter label:nth-child(3){grid-column:1/-1}.med-page .med-log-filter .med-btn{width:100%}}
+
+/* v0.9.51: keep the workflow status dialog compact on desktop and mobile */
+.med-page .med-status-dialog{box-sizing:border-box;width:min(88vw,420px)!important;max-width:420px!important;max-height:75dvh;overflow-y:auto;padding:1rem}
+.med-page .med-status-dialog .med-form{min-width:0}
+@media(max-width:550px){.med-page .med-status-dialog{width:min(90vw,380px)!important;max-width:380px!important;padding:.85rem}}
+
+/* v0.9.121: themed medical dashboard, clearer case list, and compact settings. */
+.med-page .med-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.med-page .med-dashboard-stats .med-tile{border-radius:11px;box-shadow:0 2px 8px #1529430a;transition:transform .15s,box-shadow .15s}
+.med-page .med-dashboard-stats .med-tile:hover{transform:translateY(-1px);box-shadow:0 5px 14px #15294314}
+.med-page .med-dashboard-stats .med-tile.med-blue{background:#edf5ff;border-color:#cfe2fb}
+.med-page .med-dashboard-stats .med-tile.med-red{background:#fff0f1;border-color:#f3cbd0}
+.med-page .med-dashboard-stats .med-tile.med-orange{background:#fff6e8;border-color:#f0dfbf}
+.med-page .med-dashboard-stats .med-tile.med-green{background:#edf8f1;border-color:#cde8d6}
+.med-page .med-dashboard-stats .med-tile strong{color:var(--med-fg);font-variant-numeric:tabular-nums}
+.med-page .med-filter-card{padding:0;overflow:hidden}
+.med-page .med-filter-card>.med-filter{padding:1rem 1.1rem;background:var(--esco-t-soft,#f3f6fa);grid-template-columns:minmax(210px,2fr) repeat(3,minmax(135px,1fr)) auto;gap:.7rem}
+.med-page .med-case-list-card{padding:0;overflow:hidden}
+.med-page .med-list-heading{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:1rem 1.1rem;border-bottom:1px solid var(--med-border)}
+.med-page .med-list-heading h2{margin:0;font-size:1rem;font-weight:700;color:var(--med-fg)}
+.med-page .med-list-heading span{font-size:.8rem;color:var(--med-muted);font-weight:600}
+.med-page .med-case-list-card>.med-table-scroll{padding:0 1.1rem}
+.med-page .med-case-table{border-collapse:separate;border-spacing:0}
+.med-page .med-case-table thead th{background:var(--esco-t-soft,#f3f6fa);border-bottom:1px solid var(--med-border);padding:.8rem .65rem}
+.med-page .med-case-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--med-bg) 94%,var(--esco-t-blue,#206bc4))}
+.med-page .med-case-table tbody tr:hover{background:var(--esco-t-soft,#f3f6fa)}
+.med-page .med-case-table td{padding:.72rem .65rem;line-height:1.45}
+.med-page .med-case-table .med-symptom-short{min-width:170px;max-width:280px}
+.medical-settings-page{max-width:900px;margin:0 auto}
+.medical-settings-page .med-heading{align-items:center;padding:1.1rem 1.25rem;margin-bottom:1rem;border:1px solid var(--med-border);border-radius:12px;background:var(--med-bg);box-shadow:0 2px 10px #15294308}
+.medical-settings-page .med-heading h1{font-size:1.35rem}
+.medical-settings-page .med-settings-card{padding:1.2rem}
+.medical-settings-page .med-settings-form{display:grid;gap:1rem}
+.medical-settings-page .medical-upload-setting{display:flex;align-items:center;gap:.9rem;padding:1rem;border:1px solid var(--med-border);border-radius:11px;background:var(--esco-t-soft,#f3f6fa);cursor:pointer}
+.medical-settings-page .medical-upload-setting input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;accent-color:var(--esco-t-blue,#206bc4)}
+.medical-settings-page .med-settings-copy{display:grid;gap:.25rem;flex:1;min-width:0}
+.medical-settings-page .med-settings-copy strong{font-size:.98rem;color:var(--med-fg)}
+.medical-settings-page .med-settings-copy small,.medical-settings-page .med-settings-help{color:var(--med-muted);font-size:.83rem;line-height:1.55}
+.medical-settings-page .med-settings-help{margin:0;padding:.85rem 1rem;border-left:3px solid var(--esco-t-blue,#206bc4);background:color-mix(in srgb,var(--med-bg) 92%,var(--esco-t-blue,#206bc4));border-radius:0 8px 8px 0}
+.medical-settings-page .med-settings-state{flex:0 0 auto;padding:.35rem .65rem;border-radius:99px;background:#eaf7ef;color:#197548;font-size:.76rem;font-weight:700}
+.medical-settings-page .medical-upload-setting:has(input:not(:checked)) .med-settings-state{background:#f1f2f4;color:#626b78}
+@media(max-width:1000px){.med-page .med-dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.med-page .med-case-list-card>.med-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.med-page .med-case-list-card>.med-filter>label:first-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .med-page .med-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .med-page .med-filter-card>.med-filter{padding:.8rem;grid-template-columns:1fr}
+ .med-page .med-filter-card>.med-filter>label:first-child{grid-column:auto}
+ .med-page .med-case-list-card>.med-table-scroll{padding:0 .7rem .7rem;overflow:visible}
+ .med-page .med-case-table,.med-page .med-case-table tbody{display:block;width:100%;min-width:0}
+ .med-page .med-case-table thead{display:none}
+ .med-page .med-case-table tbody{display:grid;gap:.75rem}
+ .med-page .med-case-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .7rem;padding:.8rem;border:1px solid var(--med-border);border-radius:10px;background:var(--med-bg);box-shadow:0 2px 8px #1529430a}
+ .med-page .med-case-table tbody tr:nth-child(even){background:var(--med-bg)}
+ .med-page .med-case-table tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;min-width:0;padding:.2rem 0;border:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+ .med-page .med-case-table tbody td:before{content:attr(data-label);font-size:.7rem;font-weight:700;color:var(--med-muted)}
+ .med-page .med-case-table tbody td[data-label="ID"],.med-page .med-case-table tbody td:nth-child(2),.med-page .med-case-table tbody td:nth-child(3),.med-page .med-case-table tbody td:last-child{grid-column:1/-1}
+ .med-page .med-case-table tbody td[colspan]{display:block;grid-column:1/-1}
+ .med-page .med-case-table .med-symptom-short{max-width:none;min-width:0}
+ .medical-settings-page .med-heading{align-items:stretch;padding:.9rem;flex-direction:column}
+ .medical-settings-page .medical-upload-setting{align-items:flex-start;flex-wrap:wrap}
+ .medical-settings-page .med-settings-state{margin-left:2rem}
+}
+
+/* v0.9.284: keep medical primary actions aligned with the active ESCO theme. */
+body.esco-tabler .med-page :is(a,button,input[type=submit]).med-btn.med-primary{background:var(--esco-t-blue,#206bc4)!important;background-image:none!important;border:1px solid var(--esco-t-blue,#206bc4)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+body.esco-tabler .med-page :is(a,button,input[type=submit]).med-btn.med-primary:hover{background:var(--esco-t-blue-hover,#1c5da8)!important;border-color:var(--esco-t-blue-hover,#1c5da8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+

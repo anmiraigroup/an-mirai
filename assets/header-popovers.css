@@ -1,0 +1,332 @@
+/* Shared header controls and popovers for every ESCO theme (admin + portal). */
+html[data-theme] body.esco-tabler .topbar{
+  --esco-header-control-bg:var(--esco-t-card,var(--card-bg,#fff));
+  --esco-header-control-fg:var(--esco-t-blue,var(--blue,#2873b9));
+  --esco-header-control-border:var(--esco-t-line,var(--border-color,#dbe3ed));
+  --esco-header-control-hover:var(--esco-t-soft,#edf3fa);
+}
+.esco-topbar-actions{
+  align-items:center!important;
+}
+html[data-theme] body.esco-tabler .esco-topbar-actions>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle),
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification>.esco-notification-trigger{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  inline-size:40px!important;
+  block-size:40px!important;
+  min-inline-size:40px!important;
+  min-block-size:40px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid var(--esco-header-control-border)!important;
+  border-radius:10px!important;
+  background:var(--esco-header-control-bg)!important;
+  color:var(--esco-header-control-fg)!important;
+  box-shadow:0 1px 3px rgba(20,35,55,.12)!important;
+  text-decoration:none!important;
+}
+html[data-theme] body.esco-tabler .esco-topbar-actions>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle):hover,
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification>.esco-notification-trigger:hover,
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification>.esco-notification-trigger[aria-expanded=true]{
+  background:var(--esco-header-control-hover)!important;
+  border-color:var(--esco-header-control-fg)!important;
+  color:var(--esco-header-control-fg)!important;
+}
+html[data-theme] body.esco-tabler .esco-topbar-actions>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle):focus-visible,
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification>.esco-notification-trigger:focus-visible{
+  outline:2px solid var(--esco-header-control-fg)!important;
+  outline-offset:2px!important;
+}
+html[data-theme] body.esco-tabler .esco-topbar-actions>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle) svg,
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification>.esco-notification-trigger svg{
+  inline-size:20px!important;block-size:20px!important;flex:none!important
+}
+html[data-theme] body.esco-tabler .esco-topbar-actions>.esco-notification{z-index:1305}
+html[data-theme] body.esco-tabler .topbar .esco-sidebar-pin,
+html[data-theme] body.esco-tabler .topbar .mobile-menu{
+  box-sizing:border-box!important;inline-size:40px!important;block-size:40px!important;
+  min-inline-size:40px!important;min-block-size:40px!important;flex:0 0 40px!important;
+  padding:0!important;border:1px solid var(--esco-header-control-border)!important;
+  border-radius:10px!important;background:var(--esco-header-control-bg)!important;
+  color:var(--esco-header-control-fg)!important;box-shadow:0 1px 3px rgba(20,35,55,.12)!important;
+}
+html[data-theme] body.esco-tabler .topbar .esco-sidebar-pin:hover,
+html[data-theme] body.esco-tabler .topbar .mobile-menu:hover{
+  background:var(--esco-header-control-hover)!important;border-color:var(--esco-header-control-fg)!important;
+  color:var(--esco-header-control-fg)!important;
+}
+html[data-theme] body.esco-tabler .topbar .esco-sidebar-pin:focus-visible,
+html[data-theme] body.esco-tabler .topbar .mobile-menu:focus-visible{outline:2px solid var(--esco-header-control-fg)!important;outline-offset:2px!important}
+html[data-theme] body.esco-tabler-public .header .esco-notification-trigger{
+  box-sizing:border-box!important;inline-size:40px!important;block-size:40px!important;
+  min-inline-size:40px!important;min-block-size:40px!important;flex:0 0 40px!important;
+  border-radius:10px!important;background:var(--esco-public-action-bg,var(--esco-t-card,var(--card-bg,#fff)))!important;
+  color:var(--esco-public-action-fg,var(--esco-t-blue,var(--blue,#2873b9)))!important;
+}
+html[data-theme] body.esco-tabler-public .header{
+  --esco-public-action-bg:var(--esco-t-card,var(--card-bg,#fff));
+  --esco-public-action-fg:var(--esco-t-blue,var(--blue,#2873b9));
+  --esco-public-action-text:var(--esco-t-ink,var(--text,#24344d));
+  --esco-public-action-line:var(--esco-t-line,var(--border-color,#dbe3ed));
+  --esco-public-action-hover:var(--esco-t-soft,#edf3fa);
+  --esco-public-button-bg:var(--esco-t-blue,var(--blue,#1466ac));
+  --esco-public-button-text:#fff;
+}
+html[data-theme] body.esco-tabler-public .header>.links{align-items:center}
+html[data-theme] body.esco-tabler-public .header>.links>.esco-member-account>.esco-member-account-menu>.esco-member-account-trigger{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:7px!important;
+  height:40px!important;min-height:40px!important;padding:3px 9px 3px 4px!important;
+  border:1px solid var(--esco-public-action-line)!important;border-radius:10px!important;
+  background:var(--esco-public-action-bg)!important;color:var(--esco-public-action-text)!important;
+  box-shadow:0 1px 3px rgba(20,35,55,.1)!important;
+}
+html[data-theme] body.esco-tabler-public .header .esco-member-avatar{width:32px;height:32px;flex:0 0 32px}
+html[data-theme] body.esco-tabler-public .header .esco-member-account-trigger:hover,
+html[data-theme] body.esco-tabler-public .header .esco-member-account-menu[open]>.esco-member-account-trigger{
+  background:var(--esco-public-action-hover)!important;border-color:var(--esco-public-action-fg)!important;
+}
+html[data-theme] body.esco-tabler-public .header>.links>.language-flags .flag-link{
+  box-sizing:border-box;width:40px!important;height:40px!important;margin:0!important;
+  border:1px solid var(--esco-public-action-line)!important;border-radius:10px!important;
+  background:var(--esco-public-action-bg)!important;
+}
+html[data-theme] body.esco-tabler-public .header>.links>.language-flags .flag-link:hover,
+html[data-theme] body.esco-tabler-public .header>.links>.language-flags .flag-link.selected{
+  background:var(--esco-public-action-hover)!important;border-color:var(--esco-public-action-fg)!important;
+}
+html[data-theme] body.esco-tabler-public .header>.links>.btn.small{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+  padding:0 12px;margin:0;border:1px solid var(--esco-public-action-fg);
+  border-radius:10px;background:var(--esco-public-button-bg);color:var(--esco-public-button-text)!important;
+  -webkit-text-fill-color:var(--esco-public-button-text);font-weight:650;
+}
+html[data-theme] body.esco-tabler-public .header>.links>.btn.small:hover{filter:brightness(.94)}
+html[data-theme="sunset"] body.esco-tabler-public .header{
+  --esco-public-action-bg:rgba(255,255,255,.13);--esco-public-action-fg:#fff;
+  --esco-public-action-text:#fff;--esco-public-action-line:rgba(255,255,255,.5);
+  --esco-public-action-hover:rgba(255,255,255,.22);
+  --esco-public-button-bg:rgba(255,255,255,.13);--esco-public-button-text:#fff;
+}
+html[data-theme="dark"] body.esco-tabler-public .header{
+  --esco-public-action-bg:#243850;--esco-public-action-fg:#ecf4ff;
+  --esco-public-action-text:#ecf4ff;--esco-public-action-line:#49627e;
+  --esco-public-action-hover:#305078;
+  --esco-public-button-bg:#336dc2;--esco-public-button-text:#fff;
+}
+
+/* Account menu: opaque, theme-aware surface with readable nested settings. */
+html[data-theme] body.esco-tabler .esco-admin-account-panel,
+html[data-theme] body.esco-tabler-public .esco-member-account-panel{
+  box-sizing:border-box;
+  width:min(520px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 16px)!important;
+  max-height:calc(100dvh - 72px)!important;
+  overflow:auto!important;
+  overscroll-behavior:contain;
+  background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border:1px solid var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  border-radius:14px!important;
+  box-shadow:0 16px 42px rgba(20,35,55,.24)!important;
+  isolation:isolate;
+}
+html[data-theme] body.esco-tabler .esco-admin-account-heading,
+html[data-theme] body.esco-tabler .esco-admin-account-heading small,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-head,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-head strong,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-menu,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-menu label,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-display,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-display strong,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-display-options label,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-appearance-style>strong,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-choice,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-choice span{
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+}
+html[data-theme] body.esco-tabler .esco-admin-account-panel>.admin-appearance-panel{
+  position:static!important;inset:auto!important;z-index:auto!important;
+  width:auto!important;max-width:none!important;max-height:none!important;
+  overflow:visible!important;margin:8px 0 2px!important;
+  padding:12px 2px 2px!important;border:0!important;
+  border-top:1px solid var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  border-radius:0!important;background:transparent!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;box-shadow:none!important;
+}
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-choice{
+  min-width:0;min-height:48px;background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  border:1px solid var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  border-radius:9px!important;white-space:normal;overflow-wrap:anywhere;
+}
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-choice:hover,
+html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-choice[aria-pressed=true]{
+  background:var(--esco-t-soft,#edf3fa)!important;border-color:var(--esco-t-blue,var(--blue,#2873b9))!important;
+}
+html[data-theme] body.esco-tabler .esco-admin-account-panel :is(.esco-admin-account-link,.esco-admin-language-options>a){
+  color:var(--esco-t-ink,var(--text,#24344d));border-color:var(--esco-t-line,var(--border-color,#dbe3ed));
+}
+html[data-theme] body.esco-tabler .esco-admin-account-panel .esco-admin-account-logout,
+html[data-theme] body.esco-tabler-public .esco-member-account-panel .esco-member-account-logout{color:#a52828!important}
+html[data-theme] body.esco-tabler-public .esco-member-account-panel{width:min(360px,calc(100vw - 24px))!important}
+
+/* Each header popover receives the same visual surface and stacking layer. */
+html[data-theme] body.esco-tabler .esco-admin-account-menu[open],
+html[data-theme] body.esco-tabler .esco-notification:has(.esco-notification-panel:not([hidden])),
+html[data-theme] body.esco-tabler .esco-admin-menu-search:has(.esco-menu-search-panel:not([hidden])),
+html[data-theme] body.esco-tabler-public .esco-member-account-menu[open],
+html[data-theme] body.esco-tabler-public .esco-notification:has(.esco-notification-panel:not([hidden])),
+html[data-theme] body.esco-tabler-public .header .esco-overflow:has(.esco-overflow-panel:not([hidden])){z-index:1306}
+html[data-theme] body.esco-tabler .esco-admin-account-panel,
+html[data-theme] body.esco-tabler .esco-notification-panel,
+html[data-theme] body.esco-tabler .esco-menu-search-panel,
+html[data-theme] body.esco-tabler-public .esco-member-account-panel,
+html[data-theme] body.esco-tabler-public .esco-notification-panel{
+  z-index:1307!important;
+  background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border-color:var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+}
+html[data-theme] body.esco-tabler-public .header .esco-overflow-panel{
+  z-index:1307!important;background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border-color:var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  box-shadow:0 16px 42px rgba(20,35,55,.24)!important;
+}
+html[data-theme] body.esco-tabler-public .header .esco-overflow-panel :is(a,summary){color:var(--esco-t-ink,var(--text,#24344d))!important}
+html[data-theme] body.esco-tabler-public .header .esco-overflow-panel :is(a:hover,summary:hover){background:var(--esco-t-soft,#edf3fa)!important}
+html[data-theme="dark"] body.esco-tabler .esco-admin-account-panel,
+html[data-theme="dark"] body.esco-tabler .esco-notification-panel,
+html[data-theme="dark"] body.esco-tabler .esco-menu-search-panel,
+html[data-theme="dark"] body.esco-tabler-public .esco-member-account-panel,
+html[data-theme="dark"] body.esco-tabler-public .esco-notification-panel,
+html[data-theme="dark"] body.esco-tabler-public .header .esco-overflow-panel{
+  background:#172538!important;color:#e5edf8!important;border-color:#2b4059!important;
+}
+html[data-theme="dark"] body.esco-tabler .esco-admin-account-panel .admin-style-choice{
+  background:#243850!important;color:#ecf4ff!important;border-color:#49627e!important;
+}
+html[data-theme="dark"] body.esco-tabler .esco-admin-account-panel .admin-style-choice:hover,
+html[data-theme="dark"] body.esco-tabler .esco-admin-account-panel .admin-style-choice[aria-pressed=true],
+html[data-theme="dark"] body.esco-tabler-public .header .esco-overflow-panel :is(a:hover,summary:hover){background:#305078!important}
+html[data-theme] body.esco-tabler .esco-notification-panel :is(header,strong,.esco-notification-panel-count,.esco-notification-item,.esco-notification-item span,.esco-notification-item time,.esco-notification-empty),
+html[data-theme] body.esco-tabler-public .esco-notification-panel :is(header,strong,.esco-notification-panel-count,.esco-notification-item,.esco-notification-item span,.esco-notification-item time,.esco-notification-empty){color:inherit}
+
+/* Sunset and Classic use dark headers, so their icon buttons stay legible. */
+html[data-theme="sunset"] body.esco-tabler .topbar{
+  --esco-header-control-bg:rgba(255,255,255,.12);
+  --esco-header-control-fg:#fff;
+  --esco-header-control-border:rgba(255,255,255,.48);
+  --esco-header-control-hover:rgba(255,255,255,.2);
+}
+html[data-theme="classic"] body.esco-tabler .topbar{
+  --esco-header-control-bg:#2c3338;--esco-header-control-fg:#f0f0f1;
+  --esco-header-control-border:#646970;--esco-header-control-hover:#3c434a;
+}
+html[data-theme="dark"] body.esco-tabler .topbar{
+  --esco-header-control-bg:#243850;--esco-header-control-fg:#ecf4ff;
+  --esco-header-control-border:#49627e;--esco-header-control-hover:#305078;
+}
+html[data-theme] body.esco-tabler .topbar .esco-admin-account-trigger{color:var(--esco-t-ink,var(--text,#24344d))!important}
+html[data-theme="classic"] body.esco-tabler .topbar .esco-admin-account-trigger{color:#f0f0f1!important}
+
+/* Theme-aware titles and descriptions used outside cards across admin modules. */
+@media screen{
+html[data-theme] body.esco-tabler .admin-content h1{
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+}
+html[data-theme] body.esco-tabler .admin-content>:is(.esco-ui-page-header,.esco-dashboard-heading,.employee-page-heading,.employee-import-heading,.member-page-heading,.pf-heading,.photo-admin-head,.page-heading,.module-heading,.admin-page-heading,.admin-title) :is(p,.muted,.subtitle,.small-desc,.eyebrow,.member-eyebrow,.esco-dashboard-eyebrow){
+  color:var(--esco-t-muted,var(--muted,#66758a))!important;
+}
+html[data-theme] body.esco-tabler .admin-content>.esco-dashboard-heading .esco-dashboard-eyebrow{
+  color:var(--esco-t-blue,var(--blue,#2873b9))!important;
+}
+html[data-theme] body.esco-tabler .admin-content>.esco-dashboard-heading h1{
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+}
+html[data-theme] body.esco-tabler .admin-content>.esco-dashboard-heading p{
+  color:var(--esco-t-muted,var(--muted,#66758a))!important;
+}
+}
+
+@media(max-width:760px){
+  html[data-theme] body.esco-tabler .esco-admin-account-panel{
+    position:fixed!important;top:64px!important;right:8px!important;left:auto!important;
+    width:min(520px,calc(100vw - 16px))!important;max-height:calc(100dvh - 76px)!important;
+  }
+  html[data-theme] body.esco-tabler-public .esco-member-account-panel{
+    right:0!important;width:min(360px,calc(100vw - 16px))!important;
+    max-height:calc(100dvh - 76px)!important;
+  }
+  html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html[data-theme] body.esco-tabler .esco-admin-account-panel .admin-display-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Portal account language picker mirrors the compact flag row in Admin. */
+html[data-theme] body.esco-tabler-public .esco-member-account-panel{
+  background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border-color:var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  box-shadow:0 16px 42px rgba(20,35,55,.24)!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-account-heading{
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border-color:var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-language-options{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  gap:9px!important;padding:8px 2px!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-language-options>a{
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  width:46px!important;height:36px!important;min-height:36px!important;padding:0!important;
+  border:1px solid var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+  border-radius:8px!important;background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-language-options>a:hover,
+html[data-theme] body.esco-tabler-public .esco-member-language-options>a[aria-current=true]{
+  border-color:var(--esco-t-blue,var(--blue,#2873b9))!important;
+  background:var(--esco-t-soft,#edf3fa)!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-language-options>a[aria-current=true]{
+  box-shadow:0 0 0 1px var(--esco-t-blue,var(--blue,#2873b9))!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-language-options img{
+  display:block;width:30px!important;height:21px!important;object-fit:contain!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-account-panel .esco-member-account-link{
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  border-color:var(--esco-t-line,var(--border-color,#dbe3ed))!important;
+}
+html[data-theme] body.esco-tabler-public .esco-member-account-panel .esco-member-account-link:hover{
+  background:var(--esco-t-soft,#edf3fa)!important;
+}
+
+/* Shared framed page titles for public modules; modules can also use this class in new pages. */
+html[data-theme] body.esco-tabler-public .esco-public-page-header,
+html[data-theme] body.esco-tabler-public .wrap>:is(.ct-head,.med-heading,.fy-public-title,.ov-head,.pl-heading,.tx-heading,.photo-heading){
+  box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  width:100%;min-width:0;margin:0 0 18px;padding:18px 22px;
+  border:1px solid var(--esco-t-line,var(--border-color,#dfe5ed));border-radius:12px;
+  background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  box-shadow:var(--esco-t-shadow,0 4px 14px rgba(38,30,28,.08));
+}
+html[data-theme] body.esco-tabler-public .wrap>h1:first-child{
+  box-sizing:border-box;display:block;width:100%;min-width:0;margin:0 0 18px;padding:18px 22px;
+  border:1px solid var(--esco-t-line,var(--border-color,#dfe5ed));border-radius:12px;
+  background:var(--esco-t-card,var(--card-bg,#fff))!important;
+  color:var(--esco-t-ink,var(--text,#24344d))!important;
+  box-shadow:var(--esco-t-shadow,0 4px 14px rgba(38,30,28,.08));
+}
+html[data-theme] body.esco-tabler-public .wrap>:is(.fy-public-title,.photo-heading){flex-direction:column}
+html[data-theme] body.esco-tabler-public :is(.esco-public-page-header,.wrap>.ct-head,.wrap>.med-heading,.wrap>.fy-public-title,.wrap>.ov-head,.wrap>.pl-heading,.wrap>.tx-heading,.wrap>.photo-heading,.wrap>h1:first-child) :is(h1,h2,h3,strong,.public-home-eyebrow,.tx-eyebrow),
+html[data-theme] body.esco-tabler-public :is(.wrap>h1:first-child){color:var(--esco-t-ink,var(--text,#24344d))!important}
+html[data-theme] body.esco-tabler-public :is(.esco-public-page-header,.wrap>.ct-head,.wrap>.med-heading,.wrap>.fy-public-title,.wrap>.ov-head,.wrap>.pl-heading,.wrap>.tx-heading,.wrap>.photo-heading) :is(p,.muted,.subtitle){color:var(--esco-t-muted,var(--muted,#66758a))!important}
+@media screen and (max-width:760px){
+  html[data-theme] body.esco-tabler-public .esco-public-page-header,
+  html[data-theme] body.esco-tabler-public .wrap>:is(.ct-head,.med-heading,.fy-public-title,.ov-head,.pl-heading,.tx-heading,.photo-heading){flex-direction:column;align-items:stretch;gap:10px;padding:15px 16px}
+  html[data-theme] body.esco-tabler-public .wrap>h1:first-child{padding:15px 16px}
+}

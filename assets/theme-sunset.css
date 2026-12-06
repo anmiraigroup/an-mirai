@@ -1,0 +1,185 @@
+/* AnMirai Sunset theme. All selectors are isolated behind data-theme=sunset. */
+html[data-theme="sunset"] body.esco-tabler,
+html[data-theme="sunset"] body.esco-tabler-public{
+  --esco-t-bg:#fff0ea;
+  --esco-t-card:rgba(255,248,245,.93);
+  --esco-t-ink:#321d1c;
+  --esco-t-muted:#765b58;
+  --esco-t-line:#e9bcb1;
+  --esco-t-input:#fffaf8;
+  --esco-t-soft:#fbe0d8;
+  --esco-t-nav:#152039;
+  --esco-t-blue:#bd3028;
+  --esco-t-blue-hover:#96231f;
+  --esco-t-shadow:0 8px 26px rgba(92,24,22,.14);
+  --bg:#fff0ea;
+  --text:#321d1c;
+  --card-bg:rgba(255,248,245,.93);
+  --border-color:#e9bcb1;
+  --accent:#bd3028;
+  --blue:#bd3028;
+  color-scheme:light;
+  color:var(--esco-t-ink);
+  background-color:#fff;
+  background-image:linear-gradient(180deg,#84191d 0%,#aa2725 14%,#cb4436 32%,#e5745b 55%,#f2a18d 74%,#f8d8d0 88%,#fff 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+
+/* Keep the public backdrop on the document canvas so short body/content wrappers
+   cannot expose the default blue-gray root background as a horizontal band. */
+html[data-theme="sunset"]{
+  min-height:100%;background-color:#fff!important;
+  background-image:linear-gradient(180deg,#84191d 0%,#aa2725 14%,#cb4436 32%,#e5745b 55%,#f2a18d 74%,#f8d8d0 88%,#fff 100%)!important;
+  background-repeat:no-repeat;background-size:100% 100%;
+}
+html[data-theme="sunset"] body.esco-tabler-public{
+  display:flow-root;min-height:100vh;background-color:transparent!important;background-image:none!important;
+}
+html[data-theme="sunset"] body.esco-tabler-public>main,
+html[data-theme="sunset"] body.esco-tabler-public>main.wrap,
+html[data-theme="sunset"] body.esco-tabler-public>.wrap{background:transparent!important}
+
+/* Admin page canvas fades from deep red at the header to pale coral near the footer. */
+html[data-theme="sunset"] body.esco-tabler .app-shell,
+html[data-theme="sunset"] body.esco-tabler .main-wrap,
+html[data-theme="sunset"] body.esco-tabler .content,
+html[data-theme="sunset"] body.esco-tabler .page-body{background:transparent!important;color:var(--esco-t-ink)}
+html[data-theme="sunset"] body.esco-tabler .topbar,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav{
+  background:linear-gradient(105deg,#80171b,#a82022 48%,#c83c2e)!important;
+  color:#fff!important;border-color:rgba(255,255,255,.2)!important;
+  box-shadow:0 3px 14px rgba(73,14,18,.18)
+}
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-left>strong,
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle),
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-notification>.esco-notification-trigger,
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-admin-account-menu>.esco-admin-account-trigger,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav .nav-link{color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle),
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-notification>.esco-notification-trigger,
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-admin-account-menu>.esco-admin-account-trigger{
+  border-color:rgba(255,255,255,.48)!important;background:rgba(255,255,255,.12)!important
+}
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>:is(.admin-home-shortcut,.admin-appearance-toggle,.esco-menu-search-toggle):hover,
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-notification>.esco-notification-trigger:hover,
+html[data-theme="sunset"] body.esco-tabler .topbar>.top-right>.esco-admin-account-menu>.esco-admin-account-trigger:hover{background:rgba(255,255,255,.2)!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar{
+  background:#152039!important;color:#f8f3f1!important;border-color:#293652!important;
+  box-shadow:5px 0 24px rgba(43,13,18,.16)!important
+}
+html[data-theme="sunset"] body.esco-tabler .sidebar :is(.logo,.logo strong,.sidebar-bottom,.sidebar-bottom small){color:#f7eeee!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar .logo{border-color:#2d3954!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar .logo-mark{background:linear-gradient(145deg,#f27a55,#b62b27)!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar :is(.nav-link,.nav-menu-group>summary){color:#d3d9e4!important;background:transparent}
+html[data-theme="sunset"] body.esco-tabler .sidebar :is(.nav-link:hover,.nav-menu-group>summary:hover,.nav-menu-group[open]>summary){background:#ffffff14!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar :is(.nav-link.active,.nav-sub-link.active){background:linear-gradient(105deg,#b52c27,#e35e45)!important;color:#fff!important;box-shadow:0 3px 10px #7b171a44}
+html[data-theme="sunset"] body.esco-tabler .sidebar .nav-submenu{background:#202b45!important;border-color:#3c4964!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar .nav-submenu .nav-sub-link{color:#e0e5ed!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar .nav-submenu .nav-sub-link:hover{background:#ffffff12!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .sidebar .sidebar-bottom{border-color:#2d3954!important;background:transparent!important}
+
+/* Keep horizontal admin navigation legible on the sunset red header. */
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-link,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.admin-nav-more>summary{color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-link:hover,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-link.active,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary:hover,
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group[open]>summary{background:rgba(255,255,255,.16)!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav :is(.nav-menu-group>.nav-submenu,.admin-nav-more>.nav-submenu) :is(.nav-link,.nav-sub-link,.nav-menu-group>summary){color:#542321!important}
+html[data-theme="sunset"] body.esco-tabler .esco-admin-topnav :is(.nav-menu-group>.nav-submenu,.admin-nav-more>.nav-submenu) :is(.nav-link:hover,.nav-link.active,.nav-sub-link:hover,.nav-sub-link.active,.nav-menu-group[open]>summary){background:#fbe0d8!important;color:#8e211f!important}
+
+/* Shared panels, tables, controls and action buttons. */
+html[data-theme="sunset"] body.esco-tabler :is(.admin-card,.panel,.stat,.stat-card,.company-card,.card,.tile,.workspace,.notice),
+html[data-theme="sunset"] body.esco-tabler-public :is(.panel,.card,.tile,.company-card,.stat-card,.notice){
+  background:var(--esco-t-card)!important;color:var(--esco-t-ink)!important;
+  border-color:rgba(255,255,255,.75)!important;box-shadow:var(--esco-t-shadow)!important;
+  max-width:100%
+}
+html[data-theme="sunset"] body.esco-tabler :is(h1,h2,h3,h4,label,legend,.panel-title,.panel-heading),
+html[data-theme="sunset"] body.esco-tabler-public :is(h1,h2,h3,h4,label,legend){color:var(--esco-t-ink)}
+html[data-theme="sunset"] body.esco-tabler :is(.muted,.subtitle,.small-desc,.stat-foot,.panel-title p),
+html[data-theme="sunset"] body.esco-tabler-public :is(.muted,.subtitle,.small-desc){color:var(--esco-t-muted)}
+html[data-theme="sunset"] body.esco-tabler a:not(.button-main):not(.button-danger):not(.btn-primary),
+html[data-theme="sunset"] body.esco-tabler-public a:not(.btn-primary){color:#a52c27}
+html[data-theme="sunset"] body.esco-tabler :is(.hrm-table,.unified-table,.table),
+html[data-theme="sunset"] body.esco-tabler-public :is(.hrm-table,.table){background:rgba(255,250,248,.95);color:var(--esco-t-ink)}
+html[data-theme="sunset"] body.esco-tabler :is(.hrm-table th,.unified-table th,.table thead th),
+html[data-theme="sunset"] body.esco-tabler-public :is(.hrm-table th,.table thead th){background:#f8e3dd!important;color:#62403b!important;border-color:#e8c3ba!important}
+html[data-theme="sunset"] body.esco-tabler :is(.hrm-table td,.unified-table td,.table td),
+html[data-theme="sunset"] body.esco-tabler-public :is(.hrm-table td,.table td){color:var(--esco-t-ink);border-color:#edd6d0}
+html[data-theme="sunset"] body.esco-tabler :is(.hrm-table tbody tr:nth-child(even),.unified-table tbody tr:nth-child(even)),
+html[data-theme="sunset"] body.esco-tabler-public .hrm-table tbody tr:nth-child(even){background:#fff7f4}
+html[data-theme="sunset"] body.esco-tabler :is(.table-scroll,.table-responsive,.unified-table-wrap,.hrm-table-wrap),
+html[data-theme="sunset"] body.esco-tabler-public :is(.table-scroll,.table-responsive,.unified-table-wrap,.hrm-table-wrap){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html[data-theme="sunset"] body.esco-tabler :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html[data-theme="sunset"] body.esco-tabler-public :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  background:var(--esco-t-input);color:var(--esco-t-ink);border-color:#dba79b;border-radius:7px
+}
+html[data-theme="sunset"] body.esco-tabler :is(input,select,textarea):focus,
+html[data-theme="sunset"] body.esco-tabler-public :is(input,select,textarea):focus{border-color:#bd3028;box-shadow:0 0 0 3px #bd302826;outline:0}
+html[data-theme="sunset"] body.esco-tabler ::placeholder,
+html[data-theme="sunset"] body.esco-tabler-public ::placeholder{color:#92736e;opacity:1}
+html[data-theme="sunset"] body.esco-tabler :is(.button-main,.primary-btn,.btn-primary,.btn:not(.secondary)),
+html[data-theme="sunset"] body.esco-tabler-public :is(.button-main,.primary-btn,.btn-primary,.btn:not(.secondary)){
+  background:linear-gradient(110deg,#a92323,#d64b39)!important;border-color:#a92323!important;color:#fff!important;
+  box-shadow:0 4px 12px #8d201e28
+}
+html[data-theme="sunset"] body.esco-tabler :is(.button-main,.primary-btn,.btn-primary,.btn:not(.secondary)):hover,
+html[data-theme="sunset"] body.esco-tabler-public :is(.button-main,.primary-btn,.btn-primary,.btn:not(.secondary)):hover{background:#92201f!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler :is(.button-plain,.outline-btn,.btn.secondary),
+html[data-theme="sunset"] body.esco-tabler-public :is(.button-plain,.outline-btn,.btn.secondary){background:#fff8f5!important;border-color:#dca99d!important;color:#762722!important}
+html[data-theme="sunset"] body.esco-tabler :is(.button-danger,.btn-danger),
+html[data-theme="sunset"] body.esco-tabler-public :is(.button-danger,.btn-danger){background:#fff1ef!important;border-color:#d9897b!important;color:#9b211e!important}
+html[data-theme="sunset"] body.esco-tabler :is(.button-main,.button-plain,.button-danger,.btn,.primary-btn,.outline-btn),
+html[data-theme="sunset"] body.esco-tabler-public :is(.button-main,.button-plain,.button-danger,.btn,.primary-btn,.outline-btn){min-height:38px;display:inline-flex;align-items:center;justify-content:center;line-height:1.35}
+html[data-theme="sunset"] body.esco-tabler :is(.badge,.pill,.u-pill,.visa-chip){border-radius:999px}
+html[data-theme="sunset"] body.esco-tabler :is(.stat-icon,.company-icon,.mini-avatar,.time-marker){box-shadow:inset 0 0 0 1px #bd30281a}
+
+/* Menus, account/settings popups and module dialogs remain readable on light panels. */
+html[data-theme="sunset"] body.esco-tabler :is(.admin-appearance-panel,.esco-admin-account-panel,.esco-menu-search-panel,.exam-actions-popover,.quiz-dialog,.ov-dialog,.modal-content),
+html[data-theme="sunset"] body.esco-tabler dialog[open],
+html[data-theme="sunset"] body.esco-tabler-public :is(.esco-member-account-panel,.exam-actions-popover,.quiz-dialog,.ov-dialog,.modal-content),
+html[data-theme="sunset"] body.esco-tabler-public dialog[open]{
+  background:#fffaf8!important;color:#321d1c!important;border-color:#dba79b!important;
+  box-shadow:0 18px 48px rgba(70,17,17,.24)!important
+}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-appearance-panel,.esco-admin-account-panel,.esco-menu-search-panel,.exam-actions-popover,.quiz-dialog,.ov-dialog,.modal-content) :is(h1,h2,h3,p,strong,label,span,a,button),
+html[data-theme="sunset"] body.esco-tabler-public :is(.esco-member-account-panel,.exam-actions-popover,.quiz-dialog,.ov-dialog,.modal-content) :is(h1,h2,h3,p,strong,label,span,a,button){color:inherit}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-appearance-panel,.esco-admin-account-panel,.esco-menu-search-panel) :is(.admin-style-choice,.admin-language-options>a,.esco-admin-account-link){border-color:#ecc9c0}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-appearance-panel,.esco-admin-account-panel) :is(.admin-style-choice:hover,.admin-style-choice[aria-pressed="true"],a:hover){background:#fbe4de!important}
+html[data-theme="sunset"] body.esco-tabler-public .esco-member-account-panel a:hover{background:#fbe4de!important}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-card,.panel,.card,.tile,.stat-card,.company-card) :is(p,small,td,th){overflow-wrap:anywhere}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-content,.admin-card,.panel,.modal,.modal-content,.quiz-dialog,.ov-dialog) :is(label,legend,button,a){line-height:1.45}
+html[data-theme="sunset"] body.esco-tabler :is(.admin-device-footer,.sitefoot,.footer){color:#694b47;border-color:#dba79b}
+
+/* Public portal surfaces and active navigation share the sunset accent. */
+html[data-theme="sunset"] body.esco-tabler-public :is(.header,.portal-header,.portal-nav){background:linear-gradient(105deg,#80171b,#bd3028 62%,#d9523d)!important;color:#fff!important;border-color:#b84b40!important}
+html[data-theme="sunset"] body.esco-tabler-public .header>.brand,
+html[data-theme="sunset"] body.esco-tabler-public .header>.portal-menu :is(a,summary),
+html[data-theme="sunset"] body.esco-tabler-public .header>.esco-overflow>.esco-overflow-toggle,
+html[data-theme="sunset"] body.esco-tabler-public .header>.links>.esco-member-account>.esco-member-account-menu>.esco-member-account-trigger,
+html[data-theme="sunset"] body.esco-tabler-public .header>.links>.esco-notification>.esco-notification-trigger{color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler-public :is(.portal-nav-link:hover,.portal-nav-link.active,.portal-nav-group[open]>summary){background:#ffffff20!important;color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler-public .hero{background:linear-gradient(120deg,#8f1d21,#cc3e31 55%,#ed7e60)!important;color:#fff!important;border-color:#e58873!important}
+html[data-theme="sunset"] body.esco-tabler-public .hero :is(h1,h2,p,.eyebrow){color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler-public .public-home-hero{background:linear-gradient(112deg,#80171b 0%,#b52c27 52%,#e5745b 100%)!important;box-shadow:0 14px 36px rgba(92,24,22,.2)!important}
+html[data-theme="sunset"] body.esco-tabler-public .public-home-hero :is(.public-home-eyebrow,h1,p){color:#fff!important}
+html[data-theme="sunset"] body.esco-tabler :focus-visible,
+html[data-theme="sunset"] body.esco-tabler-public :focus-visible{outline-color:#f28d73}
+
+@media(max-width:760px){
+  html[data-theme="sunset"] body.esco-tabler .content{padding-left:14px;padding-right:14px}
+  html[data-theme="sunset"] body.esco-tabler .admin-actions :is(button,a){max-width:100%;white-space:normal}
+  html[data-theme="sunset"] body.esco-tabler :is(.admin-appearance-panel,.esco-admin-account-panel,.esco-menu-search-panel,.modal-content,.quiz-dialog,.ov-dialog),
+  html[data-theme="sunset"] body.esco-tabler-public :is(.esco-member-account-panel,.modal-content,.quiz-dialog,.ov-dialog){max-width:calc(100vw - 20px)}
+}
+@media print{
+  html[data-theme="sunset"] body.esco-tabler,html[data-theme="sunset"] body.esco-tabler-public{background:#fff!important;color:#000!important;color-scheme:light}
+}
+
+html[data-theme=sunset] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary{color:#fff!important}
+html[data-theme=sunset] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group[open]>summary,html[data-theme=sunset] body.esco-tabler .esco-admin-topnav>.nav>.nav-menu-group>summary:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
+
+

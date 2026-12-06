@@ -1,0 +1,122 @@
+/* AnMirai Japan-inspired Admin appearance. */
+html[data-theme="anmirai"] body.esco-tabler{--am-ink:#101d3b;--am-blue:#1769d2;--am-orange:#f47709;background:#f7f8fb;color:var(--am-ink)}
+html[data-theme="anmirai"] body.esco-tabler .app-shell{grid-template-columns:280px minmax(0,1fr);background:#f7f8fb}
+html[data-theme="anmirai"] body.esco-tabler .sidebar{position:relative;isolation:isolate;overflow:hidden;background:repeating-linear-gradient(90deg,#fff9ed30 0 1px,transparent 1px 43px),linear-gradient(180deg,#fff5e5 0%,#f8e6cc 48%,#f0d2a7 100%);border-right:1px solid #e7d2b5;box-shadow:3px 0 16px #59401c12}
+html[data-theme="anmirai"] body.esco-tabler .sidebar:before{position:absolute;z-index:0;top:0;left:0;right:0;height:155px;background:url("admin-sidebar-japanese.png") center top/100% auto no-repeat;content:"";pointer-events:none}
+html[data-theme="anmirai"] body.esco-tabler .sidebar>*{position:relative;z-index:1}
+html[data-theme="anmirai"] body.esco-tabler .sidebar:after{display:none;content:none}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .am-sidebar-mascot{display:block;flex:0 0 190px;min-height:190px;margin-top:auto;background:url("admin-sidebar-japanese.png") center bottom/100% auto no-repeat}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .sidebar-bottom{display:none}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .logo{min-height:92px;margin:0 0 13px;padding:15px 13px 13px;border-bottom:1px solid #b78b5a55;color:#102a5a}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .logo-mark{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .logo-mark img{display:block;width:100%;height:100%;object-fit:contain}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .logo strong{color:#0e2a61;font-size:21px;font-weight:900;letter-spacing:-.6px}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav{gap:4px;padding:4px 2px}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;scrollbar-width:thin;scrollbar-color:#bd9569 transparent}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav>.admin-dashboard-search-row{position:relative;z-index:4;display:flex;align-items:center;gap:6px;width:100%;margin:0 0 5px;padding:0 2px}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav>.admin-dashboard-search-row>.am-admin-overview{flex:1;min-width:0}
+html[data-theme="anmirai"] body.esco-tabler .am-admin-learning-nav~a.nav-link[href*="dashboard.php"]{display:none}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav .esco-admin-menu-search{margin-left:0}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav .esco-menu-search-toggle{width:38px;height:40px;border-color:#d7b994;border-radius:10px;background:#fff9;color:#174c90}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav .esco-menu-search-toggle:hover,html[data-theme="anmirai"] body.esco-tabler #sidebar-nav .esco-menu-search-toggle[aria-expanded=true]{background:#fff;color:#075fc7}
+html[data-theme="anmirai"] body.esco-tabler #sidebar-nav .esco-menu-search-panel{z-index:5;left:0;right:0;width:auto;min-width:220px;background:#fffdf8;border-color:#e5cfb1}
+html[data-theme="anmirai"] body.esco-tabler .am-learning-nav-caption{padding:8px 10px 4px;color:#866943;font-size:9px;font-weight:850;letter-spacing:.1em}
+html[data-theme="anmirai"] body.esco-tabler .am-learning-nav-caption.cms{margin-top:9px;padding-top:12px;border-top:1px solid #b78b5a55}
+html[data-theme="anmirai"] body.esco-tabler .am-learning-nav-item{display:flex;align-items:center;gap:11px;min-height:40px;padding:7px 10px;border:1px solid transparent;border-radius:10px;color:#14233f;font-size:13px;font-weight:650;text-shadow:0 1px #fff8}
+html[data-theme="anmirai"] body.esco-tabler .am-learning-nav-item>b{display:grid;place-items:center;width:22px;color:#14233f;font-size:20px;font-weight:600}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav>:is(a,.nav-link,.nav-menu-group>summary){min-height:42px;border:1px solid transparent;border-radius:11px;color:#14233f;font-size:14px;font-weight:650;text-shadow:0 1px #fff8}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav>:is(a,.nav-link,.nav-menu-group>summary):hover{border-color:#edc998;background:#fff8ebdb;color:#0e387a}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav>:is(a,.nav-link).active,html[data-theme="anmirai"] body.esco-tabler .sidebar .nav .nav-menu-group[open]>summary{border-color:#1f65bd;background:linear-gradient(100deg,#2375d3,#1556a7);color:#fff;text-shadow:none;box-shadow:0 4px 10px #1856a333}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav .nav-submenu{border-color:#d8b88e;background:#fff6e7ed}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav .nav-sub-link{color:#26334c}
+html[data-theme="anmirai"] body.esco-tabler .sidebar .nav .nav-sub-link:hover,html[data-theme="anmirai"] body.esco-tabler .sidebar .nav .nav-sub-link.active{background:#e7f1ff;color:#1059b0}
+html[data-theme="anmirai"] body.esco-tabler .sidebar-bottom{margin-top:auto;border-top:1px solid #b78b5a55;color:#5e4b33;text-shadow:0 1px #fff}
+html[data-theme="anmirai"] body.esco-tabler .main-wrap{background:#f7f8fb}
+html[data-theme="anmirai"] body.esco-tabler .topbar{min-height:66px;border-bottom:1px solid #e8eaf0;background:#ffffffed;box-shadow:0 2px 9px #10214308}
+html[data-theme="anmirai"] body.esco-tabler .content.page-body{padding:16px 17px 26px}
+html[data-theme="anmirai"] body.esco-tabler .admin-device-footer{background:#fff}
+html[data-theme="anmirai"] .am-admin-dashboard{max-width:1700px;margin:0 auto;display:grid;gap:15px;color:#111f41}
+html[data-theme="anmirai"] .am-admin-welcome{position:relative;display:flex;align-items:center;min-height:112px;overflow:hidden;padding:19px 27px;border:1px solid #dce8f7;border-radius:18px;background:linear-gradient(104deg,#eaf3ff 0%,#dbeaff 56%,#c6ddff 100%);box-shadow:0 4px 10px #1c3d620e}
+html[data-theme="anmirai"] .am-admin-welcome:after{position:absolute;right:0;bottom:-48px;width:48%;height:110px;border-radius:50% 0 0;background:linear-gradient(180deg,#fff7df9c,#fff0d37a);content:""}
+html[data-theme="anmirai"] .am-admin-eyebrow{color:#356497;font-size:9px;font-weight:850;letter-spacing:.14em}
+html[data-theme="anmirai"] .am-admin-welcome h1{position:relative;z-index:1;margin:3px 0;color:#101e43;font-size:clamp(23px,2.5vw,35px);font-weight:850;letter-spacing:-.7px}
+html[data-theme="anmirai"] .am-admin-welcome h1 b{color:#1763d0}
+html[data-theme="anmirai"] .am-admin-welcome p{position:relative;z-index:1;margin:0;color:#233c68;font-size:14px;font-weight:550}
+html[data-theme="anmirai"] .am-admin-demo-label{display:inline-block;margin-top:7px;color:#56729b;font-size:10px}
+html[data-theme="anmirai"] .am-admin-fuji{position:absolute;z-index:1;right:6%;bottom:-19px;width:250px;height:132px;overflow:hidden}
+html[data-theme="anmirai"] .am-admin-fuji:before{position:absolute;right:49px;bottom:-70px;width:170px;height:170px;border-radius:50% 50% 12% 12%;background:linear-gradient(135deg,#fff 0 32%,#dae6f6 32% 42%,#8ab0e8 43% 100%);content:"";clip-path:polygon(50% 0,100% 100%,0 100%)}
+html[data-theme="anmirai"] .am-admin-fuji>span{position:absolute;top:15px;right:0;color:#d66e86;font-size:24px;letter-spacing:9px}
+html[data-theme="anmirai"] .am-admin-fuji>b{position:absolute;right:7px;bottom:15px;font-size:68px;filter:drop-shadow(0 4px 3px #1a2e4a22)}
+html[data-theme="anmirai"] .am-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+html[data-theme="anmirai"] .am-admin-stat{position:relative;display:flex;align-items:flex-start;gap:13px;min-height:101px;overflow:hidden;padding:15px;border:1px solid #e1e7f1;border-radius:17px;background:#fff;box-shadow:0 4px 8px #172b4c0d}
+html[data-theme="anmirai"] .am-admin-stat.blue{background:linear-gradient(115deg,#f0f7ff,#e3efff)}html[data-theme="anmirai"] .am-admin-stat.amber{background:linear-gradient(115deg,#fffaf0,#fff1dc)}html[data-theme="anmirai"] .am-admin-stat.coral{background:linear-gradient(115deg,#fff6f1,#ffebe5)}html[data-theme="anmirai"] .am-admin-stat.violet{background:linear-gradient(115deg,#f1f7ff,#fff0ea)}
+html[data-theme="anmirai"] .am-admin-stat-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#d7e9ff;color:#1670dc;font-size:23px;font-weight:800}
+html[data-theme="anmirai"] .am-admin-stat.amber .am-admin-stat-icon{background:#ffebca;color:#e78108}html[data-theme="anmirai"] .am-admin-stat.coral .am-admin-stat-icon{background:#ffe0d5;color:#e95731}html[data-theme="anmirai"] .am-admin-stat.violet .am-admin-stat-icon{background:#dcecff;color:#2770d3}
+html[data-theme="anmirai"] .am-admin-stat small{display:block;color:#172746;font-size:12px;font-weight:700}
+html[data-theme="anmirai"] .am-admin-stat strong{display:block;margin:3px 0 1px;color:#111f49;font-size:25px;font-weight:850;line-height:1.1}
+html[data-theme="anmirai"] .am-admin-stat em{color:#18752b;font-size:11px;font-style:normal;font-weight:750}
+html[data-theme="anmirai"] .am-admin-stat-watermark{position:absolute;right:13px;bottom:-8px;color:#4d8bd91a;font-size:64px;font-weight:900}
+html[data-theme="anmirai"] .am-admin-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(315px,.9fr) minmax(0,1fr);gap:13px;align-items:start}
+html[data-theme="anmirai"] .am-admin-card{min-width:0;padding:14px;border:1px solid #e2e6ee;border-radius:17px;background:#fff;box-shadow:0 3px 8px #172b4c0a}
+html[data-theme="anmirai"] .am-admin-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+html[data-theme="anmirai"] .am-admin-card h2{margin:0;color:#102047;font-size:15px;font-weight:820}
+html[data-theme="anmirai"] .am-admin-card h2 small{color:#273854;font-size:11px;font-weight:500}
+html[data-theme="anmirai"] .am-admin-card h2>b{color:#176bd4;font-size:20px}
+html[data-theme="anmirai"] .am-admin-card>header>a{color:#0756ca;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+html[data-theme="anmirai"] .am-admin-chart{grid-column:1/3}
+html[data-theme="anmirai"] .am-admin-legend{display:flex;gap:15px;color:#243653;font-size:9px}
+html[data-theme="anmirai"] .am-admin-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+html[data-theme="anmirai"] .am-admin-legend i{width:15px;height:6px;border-radius:8px;background:#176be1}html[data-theme="anmirai"] .am-admin-legend span+span i{background:#fb7a19}
+html[data-theme="anmirai"] .am-admin-chart-area{display:grid;grid-template-columns:39px minmax(0,1fr);height:185px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#e9edf3 30px,#e9edf3 31px)}
+html[data-theme="anmirai"] .am-admin-y{display:flex;flex-direction:column;justify-content:space-between;padding:0 5px 0 0;color:#44516b;font-size:9px;text-align:right}
+html[data-theme="anmirai"] .am-admin-chart-area svg{width:100%;height:100%;overflow:visible}
+html[data-theme="anmirai"] .am-blue-area{fill:url(#amBlueFill)}html[data-theme="anmirai"] .am-orange-area{fill:url(#amOrangeFill)}html[data-theme="anmirai"] .am-blue-line,html[data-theme="anmirai"] .am-orange-line{fill:none;stroke:#176be1;stroke-width:3;vector-effect:non-scaling-stroke}html[data-theme="anmirai"] .am-orange-line{stroke:#fb7a19;stroke-width:2.5}
+html[data-theme="anmirai"] .am-admin-x{display:flex;justify-content:space-between;padding:5px 0 0 39px;color:#35415a;font-size:9px}
+html[data-theme="anmirai"] .am-admin-quick{grid-column:3;grid-row:1}
+html[data-theme="anmirai"] .am-admin-quick h2 b{color:#f59c08;font-size:24px}
+html[data-theme="anmirai"] .am-admin-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-theme="anmirai"] .am-admin-quick-grid a{display:flex;min-height:70px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 3px;border:1px solid #dae2f0;border-radius:12px;background:#fff;color:#142544;font-size:10px;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 2px 4px #172b4c08}
+html[data-theme="anmirai"] .am-admin-quick-grid a:hover{border-color:#8cb5ee;background:#f5f9ff;color:#075dc5}
+html[data-theme="anmirai"] .am-admin-quick-grid a span{color:#0964cf;font-size:24px;line-height:1}
+html[data-theme="anmirai"] .am-admin-table{grid-column:span 1;overflow:hidden}
+html[data-theme="anmirai"] .am-admin-table table{width:100%;border-collapse:collapse;color:#172342;font-size:9px}
+html[data-theme="anmirai"] .am-admin-table th{padding:7px 5px;background:#f3f5f8;color:#1c2946;font-weight:800;text-align:left;white-space:nowrap}
+html[data-theme="anmirai"] .am-admin-table td{padding:7px 5px;border-bottom:1px solid #edf0f4;white-space:nowrap}
+html[data-theme="anmirai"] .am-admin-table td:first-child,html[data-theme="anmirai"] .am-admin-table th:first-child{width:22px;color:#47536a}
+html[data-theme="anmirai"] .am-admin-avatar{display:inline-grid;place-items:center;width:19px;height:19px;margin-right:5px;border-radius:50%;background:#e3edff;color:#195bad;font-size:10px}
+html[data-theme="anmirai"] .am-admin-status{display:inline-block;padding:3px 7px;border-radius:20px;background:#dcf8dc;color:#176c28;font-size:8px;font-weight:700}
+html[data-theme="anmirai"] .am-admin-status.bad{background:#ffe0dc;color:#ad3429}
+html[data-theme="anmirai"] .am-admin-sample-note{display:block;margin-top:7px;color:#798398;font-size:9px}
+html[data-theme="anmirai"] .am-admin-system{grid-column:3;grid-row:2/4}
+html[data-theme="anmirai"] .am-admin-system>header{border-bottom:1px solid #edf0f4;padding-bottom:9px}
+html[data-theme="anmirai"] .am-admin-system>header h2>b{color:#27a23d}
+html[data-theme="anmirai"] .am-admin-system>p{display:flex;align-items:center;gap:8px;margin:13px 0 4px;color:#1b2944;font-size:11px;font-weight:650}
+html[data-theme="anmirai"] .am-admin-system>p i{width:9px;height:9px;border-radius:50%;background:#22ab36;box-shadow:0 0 0 3px #e5f7e8}
+html[data-theme="anmirai"] .am-admin-system>p strong{margin-left:auto;color:#137525}
+html[data-theme="anmirai"] .am-admin-system>p b{margin-left:auto;color:#152543;font-size:10px}
+html[data-theme="anmirai"] .am-admin-meter{height:9px;margin:6px 2px 12px 17px;overflow:hidden;border-radius:9px;background:#e9edf4}
+html[data-theme="anmirai"] .am-admin-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#159c37,#60ce59)}
+html[data-theme="anmirai"] .am-admin-calendar{grid-column:3;grid-row:4}
+html[data-theme="anmirai"] .am-admin-calendar h2>b{color:#1267cf}
+html[data-theme="anmirai"] .am-admin-calendar-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:4px 9px;border:1px solid #e6eaf0;border-radius:11px}
+html[data-theme="anmirai"] .am-admin-calendar-title button{width:25px;height:25px;border:0;border-radius:7px;background:transparent;color:#1a2a48;font-size:21px;line-height:1;cursor:pointer}
+html[data-theme="anmirai"] .am-admin-calendar-title strong{font-size:12px}
+html[data-theme="anmirai"] .am-admin-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:3px;color:#162440;font-size:11px}
+html[data-theme="anmirai"] .am-admin-calendar-grid>*{display:grid;place-items:center;width:29px;height:28px}
+html[data-theme="anmirai"] .am-admin-calendar-grid>b{font-weight:750}
+html[data-theme="anmirai"] .am-admin-calendar-grid>span.today{border-radius:9px;background:#f17a08;color:#fff;font-weight:850}
+html[data-theme="anmirai"] .am-admin-calendar>small{display:block;margin-top:8px;color:#798398;font-size:9px}
+@media(max-width:1350px){html[data-theme="anmirai"] body.esco-tabler .app-shell{grid-template-columns:245px minmax(0,1fr)}html[data-theme="anmirai"] .am-admin-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}html[data-theme="anmirai"] .am-admin-chart{grid-column:1/3}html[data-theme="anmirai"] .am-admin-quick{grid-column:1;grid-row:auto}html[data-theme="anmirai"] .am-admin-system{grid-column:2;grid-row:auto}html[data-theme="anmirai"] .am-admin-calendar{grid-column:2;grid-row:auto}}
+@media(max-width:850px){html[data-theme="anmirai"] .am-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-theme="anmirai"] .am-admin-grid{grid-template-columns:minmax(0,1fr)}html[data-theme="anmirai"] .am-admin-grid>*{grid-column:1!important;grid-row:auto!important}html[data-theme="anmirai"] .am-admin-welcome{min-height:125px;padding:16px}html[data-theme="anmirai"] .am-admin-fuji{right:-35px;transform:scale(.8);transform-origin:bottom right}html[data-theme="anmirai"] .am-admin-chart header{align-items:flex-start;flex-direction:column}html[data-theme="anmirai"] .am-admin-calendar-grid>*{width:34px}}
+@media(max-width:600px){html[data-theme="anmirai"] body.esco-tabler .app-shell{display:block}html[data-theme="anmirai"] body.esco-tabler .sidebar{background-size:auto 100%,100% auto}html[data-theme="anmirai"] body.esco-tabler .content.page-body{padding:10px}.am-admin-stats{gap:8px!important}.am-admin-stat{min-height:90px!important;padding:11px!important;gap:8px!important}.am-admin-stat strong{font-size:21px!important}.am-admin-stat small{font-size:10px!important}.am-admin-card{padding:11px!important}.am-admin-table{overflow-x:auto!important}.am-admin-table table{min-width:480px}.am-admin-x{font-size:7px!important}.am-admin-chart-area{height:155px!important}}
+
+/* Keep the AnMirai admin menu in a fixed-height drawer with its own scroll area.
+   admin-sidebar-fix.css gives the shared menu flex:0 0 auto, so this scoped,
+   higher-specificity override restores scrolling for the Japanese dashboard. */
+@media(min-width:801px){
+  html[data-theme="anmirai"] body.esco-tabler #sidebar.esco-admin-sidebar{height:100vh!important;min-height:0!important;max-height:100vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+  html[data-theme="anmirai"] body.esco-tabler #sidebar.esco-admin-sidebar>#sidebar-nav{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a77b4e #e9c99f;background-color:#efdbbd88;background-image:repeating-linear-gradient(90deg,#fff8e526 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,transparent 0 18px,#8b62331b 19px,#fff6e42a 20px,transparent 22px),linear-gradient(180deg,#f7e4ca9c,#e9c69a9c)}
+  html[data-theme="anmirai"] body.esco-tabler #sidebar.esco-admin-sidebar>#sidebar-nav::-webkit-scrollbar{width:8px}
+  html[data-theme="anmirai"] body.esco-tabler #sidebar.esco-admin-sidebar>#sidebar-nav::-webkit-scrollbar-track{background:#e9c99f88;border-radius:8px}
+  html[data-theme="anmirai"] body.esco-tabler #sidebar.esco-admin-sidebar>#sidebar-nav::-webkit-scrollbar-thumb{background:#b58b60;border:2px solid #ead0ad;border-radius:8px}
+}

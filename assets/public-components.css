@@ -1,0 +1,8 @@
+/* Shared public-page components; presentation continues to inherit portal.css. */
+.esco-public-hero h1{margin:10px 0 0}.esco-public-hero p{line-height:1.65}.esco-public-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:16px}
+.esco-public-hero-actions .btn{margin:0}.esco-public-tile{display:flex;min-width:0;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+.esco-public-tile:hover,.esco-public-tile:focus-visible{transform:translateY(-2px);border-color:#c8d8eb;box-shadow:0 9px 24px #12243b12;outline:none}
+.esco-public-tile-icon{display:inline-flex;align-items:center;justify-content:center;min-height:32px;width:max-content;max-width:100%}
+.esco-public-tile p{line-height:1.55}.esco-public-section h2{margin-top:0}.esco-public-news-item time{display:block;color:#718096;font-size:.82rem}
+.esco-public-news-item h3{overflow-wrap:anywhere}.esco-public-news-item p{overflow-wrap:anywhere}.esco-public-empty{padding:14px;border-radius:9px;background:#f5f8fc}
+@media(max-width:800px){.esco-public-hero-actions{gap:8px}.esco-public-hero-actions .btn{flex:1 1 auto;text-align:center}}

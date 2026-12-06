@@ -1,0 +1,33 @@
+html[data-theme=sky] body.esco-tabler{--esco-t-bg:#edf7ff;--esco-t-card:#fff;--esco-t-ink:#19394f;--esco-t-muted:#52748b;--esco-t-line:#cbe3f4;--esco-t-soft:#dff1ff;--esco-t-nav:#f1f9ff;--esco-t-input:#fff;--esco-t-blue:#1676b8;--esco-t-blue-hover:#105d93;--bg:#edf7ff;--text:#19394f;--card-bg:#fff;--border-color:#cbe3f4;--accent:#1676b8;--blue:#1676b8}
+html[data-theme=pink] body.esco-tabler{--esco-t-bg:#fff1f6;--esco-t-card:#fffafd;--esco-t-ink:#543047;--esco-t-muted:#91677d;--esco-t-line:#efd0e0;--esco-t-soft:#fce2ef;--esco-t-nav:#fff4f9;--esco-t-input:#fff;--esco-t-blue:#b73679;--esco-t-blue-hover:#94265f;--bg:#fff1f6;--text:#543047;--card-bg:#fffafd;--border-color:#efd0e0;--accent:#b73679;--blue:#b73679}
+html:is([data-theme=sky],[data-theme=pink]) body.esco-tabler{color-scheme:light}
+html:is([data-theme=sky],[data-theme=pink]) body.esco-tabler .topbar{background:linear-gradient(120deg,var(--esco-t-card),var(--esco-t-soft))!important}
+html:is([data-theme=sky],[data-theme=pink]) body.esco-tabler :is(.button-main,.primary-btn){background:var(--esco-t-blue)!important;border-color:var(--esco-t-blue)!important;color:#fff!important}
+.language-file-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px!important;padding:12px;background:var(--esco-t-soft);border-radius:12px;max-height:260px;overflow:auto}
+.language-file-list>a{display:flex;align-items:center;gap:8px;padding:12px!important;overflow-wrap:anywhere;white-space:normal!important;border:1px solid var(--esco-t-line);border-radius:9px;background:var(--esco-t-card);color:var(--esco-t-ink);font-weight:600}
+.language-file-list>a::before{content:'文';display:grid;place-items:center;flex:0 0 28px;height:30px;border-radius:6px;background:var(--esco-t-soft);color:var(--esco-t-blue)}
+.language-file-list>a[aria-current=page]{border-color:var(--esco-t-blue);box-shadow:0 0 0 1px var(--esco-t-blue);background:var(--esco-t-soft)!important;color:var(--esco-t-ink)!important}
+.language-editor-page>.admin-card>.admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.language-editor-page textarea{padding:10px;border:1px solid var(--esco-t-line);border-radius:8px;background:var(--esco-t-input);color:var(--esco-t-ink);resize:vertical;font:inherit;line-height:1.6;min-height:84px}
+.language-editor-page .hrm-table td{vertical-align:top;padding:14px!important}
+.language-editor-page .hrm-table code{font-size:12px;word-break:break-word;color:var(--esco-t-blue)}
+/* Larger transparent settings trigger and two-column style cards. */
+body.esco-tabler .admin-appearance-toggle,body.esco-tabler .admin-appearance-toggle:hover,body.esco-tabler .admin-appearance-toggle[aria-expanded="true"]{width:42px;height:42px;padding:7px;background:transparent!important;background-image:none!important;color:var(--esco-t-ink,#24344d)!important;border:0!important;box-shadow:none!important;opacity:.82}
+body.esco-tabler .admin-appearance-toggle:hover{opacity:1}
+body.esco-tabler .admin-appearance-toggle:focus-visible{outline:2px solid var(--esco-t-blue);outline-offset:2px}
+.admin-style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.esco-tabler .admin-style-choice{display:flex;align-items:center;gap:8px;min-width:0;min-height:54px;padding:9px;text-align:left;white-space:normal;font:600 12px/1.4 inherit;border:1px solid var(--esco-t-line);border-radius:9px;background:var(--esco-t-card);color:var(--esco-t-ink)}
+body.esco-tabler .admin-style-choice:hover,body.esco-tabler .admin-style-choice[aria-pressed="true"]{background:var(--esco-t-soft);border-color:var(--esco-t-blue);box-shadow:inset 0 0 0 1px var(--esco-t-blue)}
+.admin-style-icon{font-size:23px;line-height:1;flex:0 0 27px;text-align:center}
+/* Match the Home shortcut: visible line icon inside a transparent bordered square. */
+body.esco-tabler .admin-appearance-toggle,body.esco-tabler .admin-appearance-toggle:hover,body.esco-tabler .admin-appearance-toggle[aria-expanded="true"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;padding:6px!important;border:1px solid var(--esco-t-line,#cbd5e1)!important;border-radius:6px!important;background:transparent!important;color:var(--esco-t-ink,#24344d)!important;opacity:1!important;box-shadow:none!important}
+body.esco-tabler .admin-appearance-toggle>svg{display:block!important;visibility:visible!important;opacity:1!important;flex:none!important;width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;overflow:visible}
+.admin-language-picker{position:relative;color:var(--esco-t-ink);font-size:12px}
+.admin-language-picker>summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;border:1px solid var(--esco-t-line);border-radius:6px;padding:8px 10px;background:transparent;white-space:nowrap}
+.admin-language-picker>summary::-webkit-details-marker{display:none}
+.admin-language-options{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;max-height:60vh;overflow:auto;z-index:150;padding:6px;background:var(--esco-t-card);color:var(--esco-t-ink);border:1px solid var(--esco-t-line);border-radius:9px;box-shadow:0 12px 28px #14233d30}
+.admin-language-picker:not([open])>.admin-language-options{display:none}
+.admin-language-options>a{display:flex;align-items:center;gap:8px;padding:10px;border-radius:6px;white-space:nowrap;color:inherit}
+.admin-language-options>a:hover,.admin-language-options>a[aria-current=true]{background:var(--esco-t-soft);color:var(--esco-t-blue)}
+.admin-language-settings{border-top:1px solid var(--esco-t-line);margin-top:13px;padding-top:12px}.admin-language-flag-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:8px}.admin-language-flag-grid>a{display:grid;place-items:center;width:46px;height:36px;border:1px solid var(--esco-t-line);border-radius:7px;background:transparent}.admin-language-flag-grid>a[aria-current=true]{border-color:var(--esco-t-blue);box-shadow:0 0 0 1px var(--esco-t-blue)}.admin-language-flag-grid img{object-fit:contain}
+.fy-worker-detail-link{color:var(--esco-t-blue,#206bc4);text-decoration:none}.fy-worker-detail-link:hover{text-decoration:underline}.fy-worker-detail-link:focus-visible{outline:2px solid var(--esco-t-blue,#206bc4);outline-offset:3px;border-radius:3px}

@@ -1,0 +1,63 @@
+.esco-member-account{position:relative;display:flex;align-items:center;margin-left:auto}
+.esco-member-account-menu{position:relative}
+.esco-member-account-menu>summary{list-style:none}
+.esco-member-account-menu>summary::-webkit-details-marker{display:none}
+.esco-member-account-trigger{display:flex;align-items:center;gap:9px;max-width:260px;min-height:44px;padding:4px 10px 4px 5px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:650;cursor:pointer}
+.esco-member-account-trigger:hover,.esco-member-account-menu[open]>.esco-member-account-trigger{background:var(--esco-t-card,#fff);border-color:var(--esco-t-line,#dbe3ed);box-shadow:0 3px 12px #1d355414}
+.esco-member-avatar{width:36px;height:36px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--esco-t-line,#dbe3ed);background:#e8eef4}
+.esco-member-account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.esco-member-account-caret{font-size:15px;color:var(--esco-t-muted,#66758a)}
+.esco-member-account-panel{position:absolute;z-index:1000;right:0;top:calc(100% + 8px);width:264px;padding:9px;border:1px solid var(--esco-t-line,#dbe3ed);border-radius:14px;background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#19304e);box-shadow:0 16px 36px #14233d26}
+.esco-member-account-heading{padding:9px 10px 11px;border-bottom:1px solid var(--esco-t-line,#e3e8ef);font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esco-member-menu-label{display:block;padding:10px 10px 5px;color:var(--esco-t-muted,#66758a);font-size:12px;font-weight:700}
+.esco-member-language-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:4px;padding:0 3px 8px}
+.esco-member-language-options>a,.esco-member-account-link{display:flex;align-items:center;gap:9px;min-height:38px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;font-size:13px}
+.esco-member-language-options>a{justify-content:center;padding:7px}
+.esco-member-language-options>a:hover,.esco-member-account-link:hover{background:var(--esco-t-soft,#f0f4f8)}
+.esco-member-language-options>a[aria-current=true]{background:var(--esco-t-soft,#edf3fa);font-weight:700}
+.esco-member-language-options img{display:block;width:23px;height:16px;object-fit:cover;border:1px solid #00000012;border-radius:2px}
+.esco-member-language-current{margin-left:auto;color:var(--esco-t-blue,#2873b9)}
+.esco-member-account-link{border-top:1px solid var(--esco-t-line,#e3e8ef);border-radius:0}
+.esco-member-account-link>span{width:19px;text-align:center;font-size:17px;color:var(--esco-t-muted,#66758a)}
+.esco-member-account-logout{color:#a83d36}
+@media(max-width:800px){.esco-member-account{margin-left:0}.esco-member-account-trigger{max-width:200px;min-height:40px}.esco-member-account-panel{right:0;width:min(264px,calc(100vw - 28px))}.esco-member-account-name{max-width:112px}}
+.esco-admin-account-menu{position:relative;order:4;flex:none}
+.esco-admin-account-menu>summary{list-style:none}
+.esco-admin-account-menu>summary::-webkit-details-marker{display:none}
+.esco-admin-account-trigger{display:flex;align-items:center;gap:8px;min-height:40px;padding:3px 7px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--esco-t-ink,#24344d);font:inherit;cursor:pointer}
+.esco-admin-account-trigger:hover,.esco-admin-account-menu[open]>.esco-admin-account-trigger{background:var(--esco-t-card,#fff);border-color:var(--esco-t-line,#dbe3ed)}
+.esco-admin-account-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--esco-t-soft,#e9f1fb);color:var(--esco-t-blue,#2873b9);font-size:17px}
+.esco-admin-account-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}
+.esco-admin-account-caret{color:var(--esco-t-muted,#66758a)}
+.esco-admin-account-panel{position:absolute;z-index:1100;right:0;top:calc(100% + 8px);width:min(280px,calc(100vw - 24px));padding:9px;border:1px solid var(--esco-t-line,#dbe3ed);border-radius:14px;background:var(--esco-t-card,#fff);color:var(--esco-t-ink,#19304e);box-shadow:0 16px 36px #14233d26}
+.esco-admin-account-heading{padding:8px 10px 11px;border-bottom:1px solid var(--esco-t-line,#e3e8ef);font-weight:750;overflow-wrap:anywhere}
+.esco-admin-account-heading small{display:block;margin-top:3px;color:var(--esco-t-muted,#66758a);font-size:11px;font-weight:500}
+.esco-admin-language-options{display:flex;justify-content:center;align-items:center;gap:9px;padding:8px 2px}
+.esco-admin-language-options>a{display:grid;place-items:center;width:46px;height:36px;border:1px solid var(--esco-t-line,#dbe3ed);border-radius:8px;color:inherit;text-decoration:none}
+.esco-admin-language-options>a[aria-current=true]{border-color:var(--esco-t-blue,#2873b9);background:var(--esco-t-soft,#edf3fa);box-shadow:0 0 0 1px var(--esco-t-blue,#2873b9)}
+.esco-admin-language-options img{display:block;width:30px;height:21px;object-fit:contain}
+.esco-admin-account-link{display:flex;align-items:center;gap:9px;min-height:39px;padding:8px 10px;border-top:1px solid var(--esco-t-line,#e3e8ef);color:inherit;text-decoration:none;font-size:13px}
+.esco-admin-account-link:hover{background:var(--esco-t-soft,#f0f4f8)}
+.esco-admin-account-link>span{width:19px;text-align:center;color:var(--esco-t-muted,#66758a);font-size:17px}
+.esco-admin-account-logout{color:#a83d36}
+.esco-topbar-actions>.esco-admin-menu-search{order:1}
+.esco-topbar-actions>.admin-home-shortcut{order:2}
+.esco-topbar-actions>.admin-appearance{order:3}
+@media(max-width:760px){.esco-admin-account-trigger{gap:5px;padding:3px}.esco-admin-account-name{max-width:72px;font-size:11px}.esco-admin-account-panel{right:-4px}}
+
+/* v0.9.223: display settings live inside the expanded account menu */
+.esco-admin-account-panel{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain}
+.esco-admin-account-settings-toggle{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;height:auto!important;min-height:42px!important;margin:3px 0 0;padding:8px 10px!important;border:1px solid var(--esco-t-line,#e3e8ef)!important;border-radius:8px!important;background:var(--esco-t-soft,#f5f7fa)!important;color:var(--esco-t-ink,#19304e)!important;text-align:left;font:600 13px/1.4 inherit}
+.esco-admin-account-settings-toggle:hover,.esco-admin-account-settings-toggle[aria-expanded=true]{background:var(--esco-t-soft,#edf3fa)!important;color:var(--esco-t-blue,#2873b9)!important}
+.esco-admin-account-settings-toggle>span:first-child{font-size:18px}
+.esco-admin-account-panel>.admin-appearance-panel{position:static!important;inset:auto!important;z-index:auto;width:auto!important;max-height:none!important;overflow:visible!important;margin:8px 0 2px;padding:12px 2px 2px;border:0;border-top:1px solid var(--esco-t-line,#e3e8ef);border-radius:0;background:transparent;color:inherit;box-shadow:none}
+.esco-admin-account-panel>.admin-appearance-panel[hidden]{display:none!important}
+body.esco-tabler .esco-admin-account-panel>.admin-appearance-panel{background:transparent;border:0;border-top:1px solid var(--esco-t-line,#e3e8ef);border-radius:0;box-shadow:none}
+body.admin-display-mobile .esco-admin-account-panel>.admin-appearance-panel{position:static!important;top:auto!important;right:auto!important;width:auto!important;max-height:none!important;overflow:visible!important}
+.esco-admin-account-panel .admin-appearance-head{margin-bottom:8px}
+.esco-admin-account-panel .admin-appearance-head strong{font-size:14px}
+.esco-admin-account-panel .admin-appearance-menu{grid-template-columns:minmax(80px,.7fr) repeat(2,minmax(75px,1fr));padding:9px 0}
+.esco-admin-account-panel .admin-appearance-menu label{white-space:normal}
+.esco-admin-account-panel .admin-display-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.esco-admin-account-panel .admin-style-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.esco-admin-account-panel{width:min(560px,calc(100vw - 16px));right:-4px}.esco-admin-account-panel .admin-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.esco-admin-account-panel .admin-display-options{grid-template-columns:1fr 1fr}}

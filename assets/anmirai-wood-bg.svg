@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1200" viewBox="0 0 560 1200" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6dfbf"/>
+      <stop offset=".16" stop-color="#fff0d9"/>
+      <stop offset=".37" stop-color="#f8e5c9"/>
+      <stop offset=".57" stop-color="#fff2de"/>
+      <stop offset=".79" stop-color="#f7e2c3"/>
+      <stop offset="1" stop-color="#ffefd7"/>
+    </linearGradient>
+    <linearGradient id="grain" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#9f673a" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#9f673a" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#9f673a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wood)" d="M0 0h560v1200H0z"/>
+  <path stroke="#a8794b" stroke-opacity=".10" d="M91 0v1200M276 0v1200M458 0v1200"/>
+  <path stroke="#fffaf0" stroke-opacity=".68" d="M96 0v1200M281 0v1200M463 0v1200"/>
+  <path stroke="url(#grain)" stroke-width="11" d="M31 0c-17 174 22 234 4 412S22 725 38 892s-14 207-8 308M153 0c17 135-15 250 3 382s-9 264 0 405-12 264 4 413M227 0c-10 173 10 266-4 409s17 256 1 401 2 280-4 390M336 0c12 154-12 271 2 414s-7 264 1 389-7 269 5 397M394 0c-7 158 15 256 0 413s9 263-1 407 10 263 1 380M520 0c-17 179 19 249 2 418s-6 266 3 399-9 252 1 383"/>
+  <path stroke="#ac7442" stroke-opacity=".08" stroke-width="2" d="M52 80c27 30 19 68-5 99m153 72c-20 28-17 51 3 76m190 101c23 32 20 61-4 95M102 597c23 32 20 62-3 95m284 97c-18 26-18 55 3 82M185 960c23 28 25 54 2 83m289 33c-20 25-16 53 2 81"/>
+  <ellipse cx="55" cy="130" rx="8" ry="19" fill="#c38d5b" fill-opacity=".09"/>
+  <ellipse cx="204" cy="266" rx="7" ry="17" fill="#c38d5b" fill-opacity=".08"/>
+  <ellipse cx="381" cy="457" rx="8" ry="20" fill="#c38d5b" fill-opacity=".08"/>
+  <ellipse cx="99" cy="645" rx="7" ry="18" fill="#c38d5b" fill-opacity=".08"/>
+  <ellipse cx="389" cy="741" rx="8" ry="18" fill="#c38d5b" fill-opacity=".09"/>
+  <ellipse cx="187" cy="1001" rx="7" ry="17" fill="#c38d5b" fill-opacity=".08"/>
+</svg>

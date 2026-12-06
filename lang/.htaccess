@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "^(_.*\.php)$">
+ Require all denied
+</FilesMatch>
+<FilesMatch "\.php$">
+ Require all denied
+</FilesMatch>

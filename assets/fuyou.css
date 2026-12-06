@@ -1,0 +1,128 @@
+/* Scoped Tabler-friendly admin layout for 扶養家族管理 — v0.9.36 */
+.fy-page{width:100%;max-width:100%;padding-bottom:24px;display:grid;gap:16px}
+.fy-page .fy-card{padding:18px 20px;border-radius:10px;min-width:0;max-width:100%;box-sizing:border-box}
+.fy-page h1{margin:0 0 5px;font-size:1.35rem;line-height:1.35;font-weight:700}
+.fy-page h2{margin:0 0 4px;font-size:1.07rem;font-weight:700}
+.fy-page p{margin:0}
+.fy-heading,.fy-footer,.fy-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fy-heading{margin-bottom:15px}.fy-actions,.fy-inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fy-page .fy-smallbtn{font-size:.78rem;padding:5px 9px;white-space:nowrap;min-height:28px}
+.fy-page .fy-muted{display:block;max-width:220px;overflow-wrap:anywhere;color:var(--tblr-secondary-color,var(--text-muted,#667085));font-size:.75rem;margin-top:2px}
+.fy-filter,.fy-year{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.fy-filter{margin-bottom:15px}.fy-filter label,.fy-year label{min-width:110px;display:flex;flex-direction:column;gap:4px;font-size:.8rem}.fy-filter input,.fy-filter select{min-height:34px}.fy-year input{width:102px}
+.fy-page input:not([type=checkbox]):not([type=radio]),.fy-page select{font:inherit;padding:7px 9px;border:1px solid var(--tblr-border-color,#d1d5db);border-radius:6px;max-width:100%;min-width:0;color:var(--tblr-body-color,inherit);background:var(--tblr-bg-surface,transparent)}
+.fy-page .fy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px 14px;min-width:0}.fy-page .fy-grid label{display:grid;gap:5px;font-size:.86rem;min-width:0}.fy-page .fy-grid small{font-size:.74rem;color:var(--tblr-secondary-color,#667085)}.fy-page .fy-grid .fy-full{grid-column:1/-1}
+.fy-page .fy-check{display:flex!important;align-items:center;gap:8px!important;align-self:center}.fy-page input[type=checkbox]{width:17px;height:17px;accent-color:#206bc4;cursor:pointer}
+.fy-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.fy-summary>div{padding:10px 13px;background:var(--tblr-bg-surface-secondary,rgba(100,116,139,.065));border-radius:8px;min-width:0}.fy-summary span{display:block;font-size:.74rem;color:var(--tblr-secondary-color,#667085)}.fy-summary strong{font-size:1rem}
+.fy-page .table-scroll{width:100%;overflow-x:auto}.fy-page .fy-table{width:100%;border-collapse:collapse;line-height:1.35;font-size:.82rem}.fy-page .fy-table td,.fy-page .fy-table th{vertical-align:middle;padding:9px 10px;white-space:normal}.fy-page .fy-table td:first-child{min-width:48px}.fy-page .fy-table th{white-space:nowrap;font-weight:650}.fy-page .fy-table .fy-note{max-width:190px;min-width:110px}.fy-page .fy-table select{width:68px;min-width:60px}.fy-page .fy-table td:last-child{min-width:105px}
+.fy-pill{display:inline-flex;padding:3px 7px;line-height:1.3;border-radius:5px;font-size:.75rem;font-weight:600;white-space:nowrap}.fy-ok{background:rgba(34,160,100,.12);color:#128259}.fy-ng{background:rgba(214,61,61,.12);color:#c0392b}.fy-none{background:rgba(110,118,133,.10);color:var(--tblr-secondary-color,#667085)}.fy-warning{background:rgba(226,152,24,.13);color:#a16c08}
+.fy-page details{min-width:0}.fy-page summary{cursor:pointer;font-size:.83rem;user-select:none;max-width:100%}.fy-pad{padding:14px 0 0}.fy-page .fy-mini{display:grid;gap:8px;min-width:190px;padding:12px 0}.fy-page .fy-mini label{display:grid;gap:4px}.fy-page .fy-status-form{display:flex;gap:5px}.fy-page .fy-add{margin-top:12px}.fy-page .fy-upload{padding:10px 0 14px}
+.fy-back a{font-size:.83rem;text-decoration:none}.fy-footer{margin-top:12px}.fy-pager{justify-content:center;margin-top:12px}.fy-alert{padding:10px 14px;border-radius:7px}.fy-success{background:rgba(34,160,100,.11);color:#11794d}.fy-error{background:rgba(217,48,64,.11);color:#bc2840}
+@media (max-width:1000px){.fy-page .fy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fy-page .fy-card{padding:15px}}
+@media (max-width:660px){.fy-page{gap:10px}.fy-page .fy-card{padding:12px}.fy-page .fy-grid{grid-template-columns:minmax(0,1fr)}.fy-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.fy-page .fy-heading{align-items:flex-start}.fy-page .fy-actions{width:100%}.fy-page .fy-actions>a{flex:1;text-align:center}.fy-page .fy-table{min-width:710px}.fy-filter label{flex:1 1 140px}.fy-page .fy-year{align-items:center}}
+
+/* v0.9.37: clearer person detail layout & single-click status buttons. Scoped to fuyou. */
+.fy-page .fy-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;min-width:0}
+.fy-page .fy-info{background:var(--tblr-bg-surface-secondary,rgba(125,135,150,.065));padding:10px 12px;border-radius:8px;min-width:0}
+.fy-page .fy-info span{display:block;color:var(--tblr-secondary-color,#667085);font-size:.74rem;margin-bottom:3px}
+.fy-page .fy-info strong{display:block;font-size:.88rem;overflow-wrap:anywhere}
+.fy-page .fy-spouse-summary{padding-top:16px;margin-top:16px;border-top:1px solid var(--tblr-border-color,#dde0e5)}
+.fy-page .fy-profile-editor{margin-top:14px;padding-top:12px;border-top:1px solid var(--tblr-border-color,#dde0e5)}
+.fy-page .fy-form-title{font-size:.94rem;padding:8px 0 4px;margin:4px 0 0;border-bottom:1px solid var(--tblr-border-color,#dde0e5)}
+.fy-page .fy-status-button{border:1px solid transparent;padding:5px 10px;border-radius:7px;min-width:61px;font-size:.83rem;font-weight:700;line-height:1.4;cursor:pointer;white-space:nowrap}
+.fy-page .fy-status-button:hover{filter:brightness(.94);outline:1px solid currentColor}
+.fy-page .fy-status-button:focus-visible{outline:2px solid #206bc4;outline-offset:2px}
+.fy-page .fy-status-form{display:inline-flex;margin:0}
+.fy-page .fy-delete-btn{color:#b62d3b;border-color:rgba(180,45,60,.25)}
+.fy-page .fy-delete-btn:hover{background:rgba(180,45,60,.08)}
+.fy-page .fy-upload-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.81rem;color:var(--tblr-secondary-color,#667085)}
+.fy-page .fy-table td form{margin:0}
+.fy-page .fy-table .fy-inline{gap:8px}
+@media(max-width:660px){.fy-page .fy-info-grid{grid-template-columns:minmax(0,1fr)}.fy-page .fy-status-button{min-width:55px}.fy-page .fy-upload-meta{gap:8px}}
+
+/* v0.9.38 relationship selector: scoped so other HRM modules are unaffected. */
+.fy-page .fy-relation-field{display:grid;gap:8px;min-width:0}
+.fy-page .fy-relation-field label{display:grid;gap:4px;min-width:0}
+.fy-page .fy-relation-field select{width:100%;min-width:0}
+.fy-page .fy-relation-other[hidden]{display:none!important}
+.fy-page .fy-relation-other input{width:100%;box-sizing:border-box}
+.fy-page .fy-mini .fy-relation-field{min-width:210px}
+
+/* v0.9.39: prominent completed/registered count, without affecting other modules. */
+.fy-page .fy-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fy-page .fy-table td.fy-confirm-count{font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;border-radius:6px;padding:7px 11px}
+.fy-page .fy-table .fy-count-value{display:block;font-size:.94rem;font-weight:750;line-height:1.3}
+.fy-page .fy-table .fy-count-note{display:block;font-size:.7rem;line-height:1.2;margin-top:2px}
+.fy-page .fy-table td.fy-count-pending{background:rgba(236,171,44,.19);color:var(--tblr-warning-text-emphasis,#835007);box-shadow:inset 3px 0 0 rgba(198,126,10,.8)}
+.fy-page .fy-table td.fy-count-complete{background:rgba(33,153,98,.11);color:var(--tblr-success-text-emphasis,#13764b)}
+@media(max-width:660px){.fy-page .fy-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v0.9.40 - selected-year age and remittance guidance. Scoped to annual table only. */
+.fy-page .fy-tax-note{margin-top:6px!important;font-size:.76rem;line-height:1.5;color:var(--tblr-secondary-color,#667085);max-width:870px}
+.fy-page .fy-dependent-year-cell{min-width:230px}
+.fy-page .fy-person-line{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap}
+.fy-page .fy-person-line strong{font-weight:650;overflow-wrap:anywhere}
+.fy-page .fy-age{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;white-space:nowrap;color:var(--tblr-body-color,inherit)}
+.fy-page .fy-age b{font-variant-numeric:tabular-nums;font-weight:750}
+.fy-page .fy-age-missing{color:var(--tblr-secondary-color,#667085)}
+.fy-page .fy-remit-requirement{display:inline-block;border-radius:5px;padding:3px 7px;margin-top:5px;font-size:.73rem;line-height:1.4;max-width:100%}
+.fy-page .fy-remit-38{background:rgba(219,143,22,.13);color:var(--tblr-warning-text-emphasis,#96570b);font-weight:650}
+.fy-page .fy-remit-standard{background:rgba(58,131,204,.09);color:var(--tblr-body-color,#384d6b)}
+.fy-page .fy-remit-minor{background:rgba(123,128,138,.11);color:var(--tblr-secondary-color,#667085)}
+@media(max-width:660px){.fy-page .fy-dependent-year-cell{min-width:205px}.fy-page .fy-tax-note{font-size:.73rem}}
+
+
+/* v0.9.41: bulk selection, compact toolbar and visibly separated person/spouse cards. */
+.fy-page .fy-bulk-actions{margin-left:auto;justify-content:flex-end;gap:8px}
+.fy-page .fy-bulk-actions form{display:none}
+.fy-page .fy-bulk-actions .fy-selected-count{font-size:.79rem;color:var(--tblr-secondary-color,#667085);white-space:nowrap}
+.fy-page .fy-bulk-actions button{min-height:34px;padding:6px 10px;white-space:nowrap;font-size:.8rem;box-sizing:border-box}
+.fy-page .fy-bulk-actions button:disabled{opacity:.45;cursor:not-allowed}
+.fy-page .fy-table .fy-select-cell{min-width:54px;width:60px;padding:8px 6px;text-align:center}
+.fy-page .fy-list-table td:first-child{min-width:54px}
+.fy-page .fy-check-all{font-size:.74rem;display:flex;align-items:center;gap:5px;justify-content:center;white-space:nowrap;cursor:pointer}
+.fy-page .fy-person-summary,.fy-page .fy-spouse-summary{padding:14px;border:1px solid var(--tblr-border-color,#dde0e5);border-radius:9px;margin:10px 0 0;background:var(--tblr-bg-surface,transparent)}
+.fy-page .fy-person-summary h2,.fy-page .fy-spouse-summary h2{font-size:.98rem;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--tblr-border-color,#dde0e5)}
+.fy-page .fy-spouse-summary{margin-top:12px}
+.fy-page .fy-person-summary .fy-info,.fy-page .fy-spouse-summary .fy-info{min-height:60px}
+.fy-page .fy-profile-card>.fy-heading .fy-actions form{margin:0}
+@media(max-width:740px){.fy-page .fy-bulk-actions{justify-content:flex-start}.fy-page .fy-bulk-actions button{flex:1;min-width:165px}.fy-page .fy-person-summary,.fy-page .fy-spouse-summary{padding:11px}}
+
+/* v0.9.42 inline profile editing: fields occupy existing summary cards (no second form). */
+.fy-page .fy-profile-edit-head{display:flex;justify-content:flex-end;margin:5px 0 3px}
+.fy-page .fy-inline-editor .fy-edit{display:none!important}
+.fy-page .fy-inline-editor[data-editing="true"] .fy-view{display:none!important}
+.fy-page .fy-inline-editor[data-editing="true"] .fy-edit{display:block!important;width:100%;margin-top:4px}
+.fy-page .fy-inline-editor[data-editing="true"] .fy-spouse-switch{display:flex!important;align-items:center;gap:9px}
+.fy-page .fy-inline-editor .fy-info{display:block;font-weight:normal;margin:0}
+.fy-page .fy-inline-editor .fy-info input:not([type="checkbox"]),.fy-page .fy-inline-editor .fy-info select{min-height:36px;box-sizing:border-box}
+.fy-page .fy-inline-edit-actions{display:flex;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.fy-page .fy-inline-edit-actions[hidden]{display:none!important}
+.fy-page .fy-inline-editor[data-editing="true"] .fy-info{outline:1px solid var(--tblr-border-color,#d1d5db)}
+
+/* v0.9.42: outside-user portal, responsive, isolated to fuyou page. */
+.fy-public-page{display:grid;gap:14px;max-width:1100px;margin:18px auto 38px}
+.fy-public-page .fy-public-title{padding:2px 0 0}
+.fy-public-page .fy-public-title h1{margin:0 0 7px;font-size:1.45rem}
+.fy-public-page .fy-panel{background:var(--esco-t-card,var(--card,#fff));color:var(--esco-t-ink,inherit);border:1px solid var(--esco-t-line,var(--border,#dde1e5));border-radius:11px;box-shadow:0 1px 3px #00000008;padding:18px;margin:0;min-width:0}
+.fy-public-page .fy-panel h2{font-size:1.1rem;margin:0 0 14px}
+.fy-public-page .fy-panel p{font-size:.88rem;line-height:1.55}
+.fy-public-page .fy-dependent-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fy-public-page .fy-dependent-card{background:var(--esco-t-soft,rgba(110,120,130,.065));border:1px solid var(--esco-t-line,#dce1e7);border-radius:9px;padding:13px;min-width:0}
+.fy-public-page .fy-dependent-card .fy-heading{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.fy-public-page .fy-dependent-card .fy-heading small{display:block;margin-top:5px;font-size:.77rem;overflow-wrap:anywhere}
+.fy-public-page .fy-dependent-card details{margin-top:10px}
+.fy-public-page .fy-member-edit .fy-mini{min-width:0;padding:10px 0}
+.fy-public-page .fy-member-delete{margin:8px 0}
+.fy-public-page .fy-dependent-card .fy-pill{margin-left:auto}
+.fy-public-page .fy-panel .fy-table{min-width:500px}
+.fy-public-page .fy-panel .fy-grid label{font-weight:500}
+.fy-public-page .fy-year{margin-left:auto}
+.fy-public-page .fy-panel .fy-upload-meta{padding:6px 0}
+.fy-public-page .fy-panel button{cursor:pointer}
+@media(max-width:740px){
+ .fy-public-page{padding:0 10px;gap:10px}
+ .fy-public-page .fy-panel{padding:13px}
+ .fy-public-page .fy-dependent-cards{grid-template-columns:minmax(0,1fr)}
+ .fy-public-page .fy-panel .fy-grid{grid-template-columns:minmax(0,1fr)}
+ .fy-public-page .fy-year{margin-left:0}
+}

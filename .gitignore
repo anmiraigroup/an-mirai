@@ -1,0 +1,31 @@
+# Local credentials and environment
+/config.php
+/.env
+/.env.*
+!/.env.example
+
+# User data, uploaded files, and private records
+/storage/**
+!/storage/**/
+!/storage/**/.htaccess
+!/storage/**/.gitkeep
+/uploads/**
+!/uploads/**/
+!/uploads/**/.htaccess
+!/uploads/**/.gitkeep
+
+# Local full-site and update archives (may include private data)
+/admin.zip
+/AnMirai-Update-*.zip
+/update-build-*/
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local backups and database dumps
+*.bak
+*.backup
+*.sql.gz
+*.dump
