@@ -17,6 +17,7 @@
 # Local full-site and update archives (may include private data)
 /admin.zip
 /AnMirai-Update-*.zip
+/AnMirai-Admin-GitHub-Connector.zip
 /update-build-*/
 
 # Local editor and operating-system files

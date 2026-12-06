@@ -17,6 +17,65 @@ function update_store():string {
 function update_pending_file():string {
     return update_store().'/pending_'.hash('sha256',session_id()).'.zip';
 }
+/** Make a fixed-host GitHub API request without exposing credentials in URLs or logs. */
+function update_github_request(string $url,array $headers,bool $follow=true):array {
+    if(!function_exists('curl_init'))throw new RuntimeException('PHP cURL is not available on this hosting.');
+    $location='';$ch=curl_init($url);
+    curl_setopt_array($ch,[
+        CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>$follow,CURLOPT_MAXREDIRS=>3,
+        CURLOPT_CONNECTTIMEOUT=>10,CURLOPT_TIMEOUT=>60,CURLOPT_HTTPHEADER=>$headers,
+        CURLOPT_USERAGENT=>'AnMirai-Update/1.0',CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS=>CURLPROTO_HTTPS,
+        CURLOPT_HEADERFUNCTION=>static function($handle,string $line)use(&$location):int{
+            if(stripos($line,'Location:')===0)$location=trim(substr($line,9));
+            return strlen($line);
+        },
+    ]);
+    $body=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);$failed=$body===false;
+    curl_close($ch);
+    if($failed)throw new RuntimeException('Không kết nối được GitHub. Kiểm tra cURL và kết nối mạng của hosting.');
+    return ['body'=>(string)$body,'status'=>$status,'location'=>$location];
+}
+/** Fetch and inspect only the latest AnMirai update package published as a GitHub Release asset. */
+function update_fetch_github_package(string $pendingFile,string $token=''):array {
+    $token=trim($token);
+    if(strlen($token)>500||preg_match('/[\r\n]/',$token))throw new RuntimeException('GitHub token không hợp lệ.');
+    $headers=['Accept: application/vnd.github+json','X-GitHub-Api-Version: 2022-11-28'];
+    if($token!=='')$headers[]='Authorization: Bearer '.$token;
+    $api='https://api.github.com/repos/anmiraigroup/an-mirai/releases/latest';
+    $response=update_github_request($api,$headers);
+    if($response['status']===401)throw new RuntimeException('GitHub từ chối token. Hãy dùng token chỉ có quyền đọc repository.');
+    if($response['status']===404)throw new RuntimeException('Không tìm thấy GitHub Release. Repo riêng tư cần token đọc repo; đồng thời phải có Release mới nhất.');
+    if($response['status']!==200)throw new RuntimeException('GitHub API trả về HTTP '.$response['status'].'.');
+    try{$release=json_decode($response['body'],true,32,JSON_THROW_ON_ERROR);}catch(Throwable $ex){throw new RuntimeException('GitHub trả về dữ liệu Release không hợp lệ.');}
+    $tag=(string)($release['tag_name']??'');
+    if(!preg_match('/^v?(\d+\.\d+\.\d+)$/D',$tag,$tagMatch))throw new RuntimeException('Release cần có tag dạng 0.9.410 hoặc v0.9.410.');
+    $releaseVersion=$tagMatch[1];$asset=null;
+    foreach(($release['assets']??[]) as $candidate){
+        $name=(string)($candidate['name']??'');
+        if(preg_match('/^AnMirai-Update-(\d+\.\d+\.\d+)\.zip$/D',$name,$assetMatch)&&$assetMatch[1]===$releaseVersion){$asset=$candidate;break;}
+    }
+    if(!$asset)throw new RuntimeException('Release chưa có tệp AnMirai-Update-'.$releaseVersion.'.zip.');
+    $assetId=(int)($asset['id']??0);$assetSize=(int)($asset['size']??0);
+    if($assetId<1||$assetSize<1||$assetSize>5*1024*1024)throw new RuntimeException('Gói GitHub không hợp lệ hoặc vượt giới hạn 5 MB.');
+    $assetUrl='https://api.github.com/repos/anmiraigroup/an-mirai/releases/assets/'.$assetId;
+    $assetHeaders=['Accept: application/octet-stream','X-GitHub-Api-Version: 2022-11-28'];
+    if($token!=='')$assetHeaders[]='Authorization: Bearer '.$token;
+    $download=update_github_request($assetUrl,$assetHeaders,false);
+    if($download['status']===302&&$download['location']!==''){
+        $parts=parse_url($download['location']);$host=strtolower((string)($parts['host']??''));
+        if(($parts['scheme']??'')!=='https'||!in_array($host,['release-assets.githubusercontent.com','objects.githubusercontent.com','github-releases.githubusercontent.com'],true))throw new RuntimeException('GitHub chuyển gói tới địa chỉ không được phép.');
+        $download=update_github_request($download['location'],['Accept: application/octet-stream'],true);
+    }
+    if($download['status']!==200||strlen($download['body'])<4||strlen($download['body'])>5*1024*1024)throw new RuntimeException('Không tải được gói cập nhật từ GitHub hoặc gói vượt giới hạn 5 MB.');
+    if(file_put_contents($pendingFile,$download['body'],LOCK_EX)!==strlen($download['body'])){@unlink($pendingFile);throw new RuntimeException('Không ghi được gói GitHub vào vùng lưu cập nhật.');}
+    try{
+        $package=update_inspect($pendingFile);
+        if((string)$package['manifest']['version']!==$releaseVersion)throw new RuntimeException('Phiên bản trong ZIP không khớp tag GitHub Release.');
+        if(version_compare($releaseVersion,hrm_version(),'<='))throw new RuntimeException('Bản GitHub Release không mới hơn phiên bản đang chạy.');
+        return $package;
+    }catch(Throwable $ex){@unlink($pendingFile);throw $ex;}
+}
 function update_valid_path(string $name):bool {
     if(strlen($name)>180 || str_contains($name,'\\') || str_starts_with($name,'/') || str_contains($name,'..') || str_contains($name,'//') || str_contains($name,':'))return false;
     $rootAppFiles=['core.php','login.php','menu.php'];

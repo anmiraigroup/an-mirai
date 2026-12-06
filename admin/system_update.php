@@ -18,6 +18,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
             if(!move_uploaded_file($file['tmp_name'],$pending))throw new RuntimeException('Storage upload failed.');
             try{$package=update_inspect($pending);}catch(Throwable $ex){@unlink($pending);throw $ex;}
             $message=t('update_ready');
+        }elseif($action==='github'){
+            if(!$zipSupport)throw new RuntimeException(t('update_zip_missing'));
+            $pending=update_pending_file();if(is_file($pending))@unlink($pending);
+            $package=update_fetch_github_package($pending,(string)($_POST['github_token']??''));
+            $message=t('update_ready');
         }elseif($action==='install'){
             if(!isset($_POST['confirm'])||$_POST['confirm']!=='1')throw new RuntimeException(t('update_confirm'));
             $pending=update_pending_file();$package=update_inspect($pending);
@@ -46,6 +51,12 @@ require __DIR__.'/_layout.php';admin_begin('system_update','system_update'); ?>
 <form class="admin-form" method="post" enctype="multipart/form-data"><?=csrf_field()?>
 <input type="hidden" name="action" value="upload"><label><?=e(t('update_zip'))?><input type="file" name="package" accept=".zip,application/zip" required></label>
 <button type="submit" class="button-main"><?=e(t('upload_package'))?></button></form>
+<hr><h2>Lấy bản cập nhật từ GitHub</h2>
+<p>Kiểm tra GitHub Release mới nhất của AnMirai và tải gói ZIP qua bước kiểm tra SHA-256 hiện có.</p>
+<form class="admin-form" method="post"><?=csrf_field()?>
+<input type="hidden" name="action" value="github"><label>GitHub token <span class="muted">(để trống nếu repo công khai; chỉ cần khi repo riêng tư)</span><input type="password" name="github_token" autocomplete="new-password" maxlength="500"></label>
+<p class="muted">Repo: anmiraigroup/an-mirai · Release cần đính kèm tệp AnMirai-Update-x.y.z.zip. Token chỉ dùng cho lần kiểm tra này, không được lưu.</p>
+<button type="submit" class="button-main">Kiểm tra và tải bản mới</button></form>
 <?php if($package):?><hr><h2><?=e(t('update_ready'))?></h2>
 <p><strong><?=e($package['manifest']['version'])?></strong> — <?=count($package['files'])?> files</p>
 <div class="table-scroll"><table class="hrm-table"><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>
